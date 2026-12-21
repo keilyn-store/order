@@ -517,6 +517,33 @@ html.theme-original .footer-note img{border-color:#fff}
 .struk .foot{text-align:center;font-size:11.5px;line-height:1.7;margin-top:6px;color:#6b5578}
 .struk-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
 .struk-btns .btn{min-height:50px;font-size:14px;padding:11px 8px}
+
+/* ===== Tukar stamp loyalty: pilih 1 app gratis ===== */
+.tukar-card{margin-top:16px}
+.tukar-steps{display:grid;gap:8px;margin:12px 0 14px}
+.tukar-steps .tstep{display:flex;gap:10px;align-items:flex-start;background:var(--t-card-rgba);border:1.5px solid var(--t-line);border-radius:15px;padding:10px 12px;font-size:13px;line-height:1.5}
+.tukar-steps .num{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--grad);color:var(--t-on-accent);font-weight:800;display:grid;place-items:center;font-size:13px}
+.countdown-box{text-align:center;border-radius:18px;padding:14px 14px 12px;margin-bottom:14px;background:linear-gradient(120deg,var(--t-soft-rgba),var(--t-card-rgba));border:1.5px dashed var(--t-accent);font-size:13px;line-height:1.55}
+.countdown-box .cd-big{display:block;font-size:24px;font-weight:800;color:var(--t-accent-ink);letter-spacing:.02em;margin:2px 0}
+.countdown-box.urgent{border-color:#e11d48;background:linear-gradient(120deg,rgba(255,228,235,.95),rgba(255,243,214,.95))}
+.countdown-box.urgent .cd-big{color:#be123c}
+.countdown-box.locked{border-color:var(--t-line)}
+.reward-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:380px){.reward-grid{grid-template-columns:1fr}}
+.reward-opt{position:relative;text-align:left;background:var(--t-input);border:2px solid var(--t-line);border-radius:19px;padding:13px 13px 12px;color:var(--t-text);font-family:inherit;min-height:96px;transition:border-color .18s ease,background .18s ease,transform .15s ease}
+.reward-opt:active{transform:scale(.97)}
+.reward-opt .rava{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;margin-bottom:8px}
+.reward-opt b{display:block;font-size:13.5px;line-height:1.35}
+.reward-opt .rprice{display:block;margin-top:6px;font-size:12.5px;color:var(--t-muted)}
+.reward-opt .rprice s{font-weight:600}
+.reward-opt .rprice .gratis{color:var(--t-accent-ink);font-weight:800;font-size:13.5px}
+.reward-opt .rcek{position:absolute;top:9px;right:9px;width:25px;height:25px;border-radius:50%;display:none;place-items:center;background:var(--grad);color:var(--t-on-accent);font-size:13px;font-weight:800}
+.reward-opt.sel{border-color:var(--t-accent);background:var(--t-soft-rgba);box-shadow:0 12px 26px rgba(var(--t-accent-rgb),.24)}
+.reward-opt.sel .rcek{display:grid}
+.reward-opt:disabled{opacity:.55;cursor:not-allowed}
+.reward-opt:disabled:active{transform:none}
+.tukar-note{color:var(--t-muted);font-size:12.5px;line-height:1.6;margin:12px 2px 0;text-align:center}
+.claim-row .status.done{background:#dcf7e7;color:#137a43}
 </style>
 </head>
 <body>
@@ -561,9 +588,9 @@ html.theme-original .footer-note img{border-color:#fff}
           </div>
           <div class="reward-row">
             <span class="reward-chip">4 stamp<br><b>diskon 10%</b></span>
-            <span class="reward-chip">8 stamp full<br><b>gratis apprem</b></span>
+            <span class="reward-chip">8 stamp full<br><b>pilih 1 app gratis</b></span>
           </div>
-          <div class="loyal-foot"><span>Berlaku 4 bulan sejak kartu dibuat</span><span>♡</span></div>
+          <div class="loyal-foot"><span>Klaim max 3 hari setelah full, lewat hangus</span><span>♡</span></div>
         </div>
         <button class="btn btn-primary btn-block rise d4" data-goto="3">Daftar &amp; dapat QR kartu saya ♡</button>
         <h2 class="section-title rise d3">Payment</h2>
@@ -626,14 +653,14 @@ html.theme-original .footer-note img{border-color:#fff}
           <div class="stamp-grid" id="previewStamps"></div>
           <div class="reward-row">
             <span class="reward-chip" id="chipDiscount">4 stamp<br><b>diskon 10%</b></span>
-            <span class="reward-chip" id="chipFree">8 stamp full<br><b>gratis apprem</b></span>
+            <span class="reward-chip" id="chipFree">8 stamp full<br><b>pilih 1 app gratis</b></span>
           </div>
-          <div class="loyal-foot"><span id="previewFoot">Berlaku 4 bulan sejak kartu dibuat</span><span>♡</span></div>
+          <div class="loyal-foot"><span id="previewFoot">Kartu 4 bulan · klaim max 3 hari setelah full</span><span>♡</span></div>
         </div>
         <div class="steps" style="margin-bottom:16px">
           <div class="step"><div class="num">1</div><div><b>Daftar &amp; simpan QR kamu</b><span>Isi nama + nomer WhatsApp, kartu dan QR member langsung jadi.</span></div></div>
           <div class="step"><div class="num">2</div><div><b>Tunjukkan QR tiap selesai order</b><span>Setelah pembayaran terkonfirmasi, admin tambah 1 stamp ke kartu kamu.</span></div></div>
-          <div class="step"><div class="num">3</div><div><b>Klaim hadiahnya</b><span>4 stamp = diskon 10% untuk order berikutnya. Full 8 stamp = gratis 1 apprem pilihan admin. Kartu berlaku 4 bulan yaa.</span></div></div>
+          <div class="step"><div class="num">3</div><div><b>Tukar stamp &amp; klaim hadiahnya</b><span>4 stamp = diskon 10%. Full 8 stamp = kamu sendiri yang pilih 1 app gratis di bawah, terus klaim ke WhatsApp. Klaimnya max 3 hari setelah stamp full yaa, lewat itu hangus.</span></div></div>
         </div>
         <div class="form-card" id="loyalRegister">
           <h3>Daftar loyalty card ୨୧</h3>
@@ -657,11 +684,22 @@ html.theme-original .footer-note img{border-color:#fff}
         </div>
         <div class="form-card" style="margin-top:16px">
           <h3>Sudah punya kartu?</h3>
-          <p class="hint">Masukin kode kartu kamu buat lihat stamp yang sudah terkumpul.</p>
+          <p class="hint">Masukin nomor member / kode kartu kamu buat lihat stamp — kalau sudah 8, langsung bisa tukar di bawah ♡</p>
           <div class="field"><label for="lCheckCode">Kode kartu</label><input id="lCheckCode" type="text" placeholder="cth: KLY-ABC123" autocomplete="off" style="text-transform:uppercase"></div>
           <button class="btn btn-ghost btn-block" id="loyalCheckBtn">Cek stamp saya</button>
         </div>
-        <div class="note-box">Stamp ditambahkan admin setelah pembayaran terkonfirmasi — 1 stamp per order. Diskon 10% &amp; gratis apprem diklaim lewat WhatsApp admin dengan menunjukkan QR / kode kartu kamu.</div>
+        <div class="form-card tukar-card" id="tukarCard">
+          <h3>Tukar stamp jadi app gratis 🎁</h3>
+          <p class="hint">Full 8 stamp? Kamu yang milih sendiri 1 app gratisnya, bukan di-roll yaa ♡</p>
+          <div class="tukar-steps">
+            <div class="tstep"><span class="num">1</span><span><b>Masukin nomor member</b> / kode kartu kamu di kotak &ldquo;Sudah punya kartu?&rdquo; di atas, terus pencet <b>Cek stamp saya</b>.</span></div>
+            <div class="tstep"><span class="num">2</span><span>Kalau stamp kamu sudah <b>8</b>, 8 pilihan app gratis di bawah langsung kebuka.</span></div>
+            <div class="tstep"><span class="num">3</span><span><b>Klik 1 app</b> yang kamu mau, terus pencet tombol <b>Klaim ke WhatsApp</b> — stamp kamu langsung balik 0.</span></div>
+            <div class="tstep"><span class="num">4</span><span>Klaimnya <b>max 3 hari</b> setelah stamp full yaa. Lewat 3 hari belum diklaim, hadiahnya <b>hangus</b> dan stamp balik 0.</span></div>
+          </div>
+          <div id="tukarBox"></div>
+        </div>
+        <div class="note-box" style="margin-top:16px">Stamp ditambahkan admin setelah pembayaran terkonfirmasi — 1 stamp per order. Diskon 10% diklaim lewat WhatsApp admin dengan menunjukkan QR / kode kartu kamu.</div>
       </section>
 
       <section class="page" aria-label="Garansi">
@@ -794,9 +832,19 @@ buy what makes your heart happy 🍓✨</div>
       <div class="field"><label for="aMemberName">Nama customer <small>(kalau member baru)</small></label><input id="aMemberName" type="text" placeholder="cth: Keilyn"></div>
       <button class="btn btn-primary btn-block" id="findMemberBtn">Cari / daftarkan member</button>
       <div id="adminMember" style="margin-top:16px"></div>
+      <h3 style="font-size:16px;margin:22px 0 4px">🎁 Klaim tukar stamp masuk</h3>
+      <p class="sub">Buyer stamp 8 yang sudah pilih app gratis di web tercatat di sini. Kirim app-nya lewat WhatsApp, lalu tandai sudah dikirim.</p>
+      <button class="btn btn-ghost btn-block" id="refreshClaimsBtn" style="margin-bottom:12px">Muat ulang klaim</button>
+      <div id="claimList"></div>
+      <div class="empty" id="claimEmpty"><span class="big">🎁</span>Belum ada klaim tukar stamp.<br>Buyer full 8 stamp yang tukar di web akan muncul di sini.</div>
       <h3 style="font-size:16px;margin:22px 0 12px">Member loyalty</h3>
       <div id="memberList"></div>
       <div class="empty" id="memberEmpty"><span class="big">🎀</span>Belum ada member loyalty.<br>Customer daftar dari tab Loyalty, kartunya langsung tersimpan permanen.</div>
+      <h3 style="font-size:16px;margin-top:26px">🗄️ Sekali saja: SQL Tukar Stamp</h3>
+      <p class="sub">Biar tukar stamp + hitung mundur 3 hari + daftar klaim di atas jalan permanen, Run SQL ini <b>sekali</b> di Supabase → SQL Editor project keilyn-store. Aman di-Run ulang, data lama tidak dihapus. Member yang sudah full 8 dikasih waktu 3 hari mulai SQL ini dijalankan.</p>
+      <textarea class="sql-box" id="setupSqlTukar" readonly aria-label="SQL tukar stamp Supabase"></textarea>
+      <button class="btn btn-ghost btn-block" id="copySqlTukarBtn" style="margin-top:10px">Salin SQL Tukar Stamp</button>
+      <a class="btn btn-ghost btn-block" href="data:text/plain;charset=utf-8;base64,LS0ga2VpbHluIGthd2FpIHN0b3JlIC0gU1FMIFR1a2FyIFN0YW1wIExveWFsdHkgKHRhbWJhaGFuLCBhbWFuIGRpLVJ1biB1bGFuZykKLS0gQ2FyYSBwYWthaTogU3VwYWJhc2UgRGFzaGJvYXJkIHByb2plY3Qga2VpbHluLXN0b3JlIC0+IFNRTCBFZGl0b3IKLS0gLT4gcGFzdGUgc2VtdWEgLT4gUnVuLiBDdWt1cCBTRUtBTEkuCi0tIEZpdHVyOiBzdGFtcCBmdWxsIDggPSBidXllciBwaWxpaCAxIGRhcmkgOCBhcHAgZ3JhdGlzIGRpIHdlYiwKLS0ga2xhaW0ga2UgV2hhdHNBcHAsIHN0YW1wIGJhbGlrIDAuIEtsYWltIG1heCAzIGhhcmkgc2VqYWsgc3RhbXAKLS0ga2UtOCBtYXN1ayAoa29sb20gc3RhbXBfZnVsbF9hdCksIGxld2F0IGl0dSBoYWRpYWggSEFOR1VTIGRhbgotLSBzdGFtcCBvdG9tYXRpcyBiYWxpayAwLiBCdWthbiByb2xsL3JhbmRvbSwgYnV5ZXIgeWFuZyBtaWxpaC4KLS0gTWVtYmVyIHlhbmcgU1VEQUggZnVsbCA4IHNlYmVsdW0gU1FMIGluaSBkaS1SdW4gZGlrYXNpaCB3YWt0dQotLSAzIGhhcmkgbXVsYWkgZGFyaSBTUUwgaW5pIGRpamFsYW5rYW4gKHRpZGFrIGxhbmdzdW5nIGhhbmd1cykuCi0tIFRpZGFrIG1lbmdoYXB1cyBkYXRhIGxhbWE6IG9yZGVycy9wcm9kdWN0cy90ZW1hIHRpZGFrIGRpc2VudHVoLgoKYWx0ZXIgdGFibGUgcHVibGljLmxveWFsdHlfbWVtYmVycwogIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyBzdGFtcF9mdWxsX2F0IHRpbWVzdGFtcHR6OwphbHRlciB0YWJsZSBwdWJsaWMubG95YWx0eV9tZW1iZXJzCiAgYWRkIGNvbHVtbiBpZiBub3QgZXhpc3RzIHJld2FyZF9hcHAgdGV4dDsKYWx0ZXIgdGFibGUgcHVibGljLmxveWFsdHlfbWVtYmVycwogIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyByZXdhcmRfY2xhaW1lZF9hdCB0aW1lc3RhbXB0ejsKCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy5sb3lhbHR5X2NsYWltcyAoCiAgaWQgdXVpZCBwcmltYXJ5IGtleSBkZWZhdWx0IGdlbl9yYW5kb21fdXVpZCgpLAogIG1lbWJlcl9jb2RlIHRleHQgbm90IG51bGwsCiAgbWVtYmVyX25hbWUgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICcnLAogIGFwcCB0ZXh0IG5vdCBudWxsLAogIG5vcm1hbF9wcmljZSBiaWdpbnQgbm90IG51bGwgZGVmYXVsdCAwIGNoZWNrIChub3JtYWxfcHJpY2UgPj0gMCksCiAgc3RhdHVzIHRleHQgbm90IG51bGwgZGVmYXVsdCAncGVuZGluZycKICAgIGNoZWNrIChzdGF0dXMgaW4gKCdwZW5kaW5nJywnZG9uZScpKSwKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKCmFsdGVyIHRhYmxlIHB1YmxpYy5sb3lhbHR5X2NsYWltcyBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwpyZXZva2UgYWxsIG9uIHB1YmxpYy5sb3lhbHR5X2NsYWltcyBmcm9tIGFub247CmdyYW50IHNlbGVjdCwgdXBkYXRlLCBkZWxldGUgb24gcHVibGljLmxveWFsdHlfY2xhaW1zIHRvIGF1dGhlbnRpY2F0ZWQ7Cgpkcm9wIHBvbGljeSBpZiBleGlzdHMgImNsYWltcyBhZG1pbiByZWFkIiBvbiBwdWJsaWMubG95YWx0eV9jbGFpbXM7CmNyZWF0ZSBwb2xpY3kgImNsYWltcyBhZG1pbiByZWFkIiBvbiBwdWJsaWMubG95YWx0eV9jbGFpbXMKICBmb3Igc2VsZWN0IHRvIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAobG93ZXIoYXV0aC5qd3QoKSAtPj4gJ2VtYWlsJykgPSAna2VpbHlua2VpbHlua2VpbHluMTZAZ21haWwuY29tJyk7CmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiY2xhaW1zIGFkbWluIHVwZGF0ZSIgb24gcHVibGljLmxveWFsdHlfY2xhaW1zOwpjcmVhdGUgcG9saWN5ICJjbGFpbXMgYWRtaW4gdXBkYXRlIiBvbiBwdWJsaWMubG95YWx0eV9jbGFpbXMKICBmb3IgdXBkYXRlIHRvIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAobG93ZXIoYXV0aC5qd3QoKSAtPj4gJ2VtYWlsJykgPSAna2VpbHlua2VpbHlua2VpbHluMTZAZ21haWwuY29tJykKICB3aXRoIGNoZWNrIChsb3dlcihhdXRoLmp3dCgpIC0+PiAnZW1haWwnKSA9ICdrZWlseW5rZWlseW5rZWlseW4xNkBnbWFpbC5jb20nKTsKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJjbGFpbXMgYWRtaW4gZGVsZXRlIiBvbiBwdWJsaWMubG95YWx0eV9jbGFpbXM7CmNyZWF0ZSBwb2xpY3kgImNsYWltcyBhZG1pbiBkZWxldGUiIG9uIHB1YmxpYy5sb3lhbHR5X2NsYWltcwogIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChsb3dlcihhdXRoLmp3dCgpIC0+PiAnZW1haWwnKSA9ICdrZWlseW5rZWlseW5rZWlseW4xNkBnbWFpbC5jb20nKTsKCi0tIFlhbmcgc3VkYWggZnVsbCBzZWJlbHVtIGZpdHVyIGluaSBhZGE6IGhpdHVuZyBtdW5kdXIgbXVsYWkgc2VrYXJhbmcuCnVwZGF0ZSBwdWJsaWMubG95YWx0eV9tZW1iZXJzCnNldCBzdGFtcF9mdWxsX2F0ID0gbm93KCkKd2hlcmUgc3RhbXBzID49IDggYW5kIGZyZWVfdXNlZCA9IGZhbHNlIGFuZCBzdGFtcF9mdWxsX2F0IGlzIG51bGw7CgotLSBCZWdpdHUgc3RhbXAgbWVueWVudHVoIDggKGFkbWluIHRhbWJhaCBzdGFtcCksIHdha3R1IGZ1bGwgZGljYXRhdAotLSBvdG9tYXRpcy4gU3RhbXAgdHVydW4gZGkgYmF3YWggOCA9IGhpdHVuZyBtdW5kdXIgZGliYXRhbGthbi4KY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmxveWFsdHlfc3RhbXBfZnVsbF90cmlnZ2VyKCkKcmV0dXJucyB0cmlnZ2VyCmxhbmd1YWdlIHBscGdzcWwKYXMgJCQKYmVnaW4KICBpZiBuZXcuc3RhbXBzID49IDggdGhlbgogICAgaWYgbmV3LnN0YW1wX2Z1bGxfYXQgaXMgbnVsbAogICAgICAgYW5kICh0Z19vcCA9ICdJTlNFUlQnIG9yIGNvYWxlc2NlKG9sZC5zdGFtcHMsIDApIDwgOCkgdGhlbgogICAgICBuZXcuc3RhbXBfZnVsbF9hdCA6PSBub3coKTsKICAgIGVuZCBpZjsKICBlbHNlCiAgICBuZXcuc3RhbXBfZnVsbF9hdCA6PSBudWxsOwogIGVuZCBpZjsKICByZXR1cm4gbmV3OwplbmQ7CiQkOwoKZHJvcCB0cmlnZ2VyIGlmIGV4aXN0cyBsb3lhbHR5X3N0YW1wX2Z1bGwgb24gcHVibGljLmxveWFsdHlfbWVtYmVyczsKY3JlYXRlIHRyaWdnZXIgbG95YWx0eV9zdGFtcF9mdWxsCiAgYmVmb3JlIGluc2VydCBvciB1cGRhdGUgb2Ygc3RhbXBzIG9uIHB1YmxpYy5sb3lhbHR5X21lbWJlcnMKICBmb3IgZWFjaCByb3cgZXhlY3V0ZSBmdW5jdGlvbiBwdWJsaWMubG95YWx0eV9zdGFtcF9mdWxsX3RyaWdnZXIoKTsKCi0tIENlayBrYXJ0dSBidXllcjogc2VrYWxpYW4gbWVuZWdha2thbiBoYW5ndXMuIEZ1bGwgOCB0YXBpIGxld2F0Ci0tIDMgaGFyaSBiZWx1bSBkaWtsYWltID0gc3RhbXAgYmFsaWsgMCBzYWF0IGthcnR1IGRpY2VrLgpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMuZ2V0X2xveWFsdHkocF9jb2RlIHRleHQpCnJldHVybnMganNvbmIKbGFuZ3VhZ2UgcGxwZ3NxbApzZWN1cml0eSBkZWZpbmVyCnNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYwphcyAkJApkZWNsYXJlCiAgdl9yb3cgcHVibGljLmxveWFsdHlfbWVtYmVyczsKICB2X2hhbmd1cyBib29sZWFuIDo9IGZhbHNlOwpiZWdpbgogIHNlbGVjdCAqIGludG8gdl9yb3cgZnJvbSBwdWJsaWMubG95YWx0eV9tZW1iZXJzCiAgICB3aGVyZSBjb2RlID0gdXBwZXIodHJpbShjb2FsZXNjZShwX2NvZGUsICcnKSkpCiAgICBmb3IgdXBkYXRlOwogIGlmIG5vdCBmb3VuZCB0aGVuCiAgICByZXR1cm4gbnVsbDsKICBlbmQgaWY7CiAgaWYgdl9yb3cuc3RhbXBzID49IDggYW5kIG5vdCB2X3Jvdy5mcmVlX3VzZWQKICAgICBhbmQgdl9yb3cuc3RhbXBfZnVsbF9hdCBpcyBub3QgbnVsbAogICAgIGFuZCBub3coKSA+IHZfcm93LnN0YW1wX2Z1bGxfYXQgKyBpbnRlcnZhbCAnMyBkYXlzJyB0aGVuCiAgICB1cGRhdGUgcHVibGljLmxveWFsdHlfbWVtYmVycwogICAgICBzZXQgc3RhbXBzID0gMCwgZGlzY291bnRfdXNlZCA9IGZhbHNlLCBmcmVlX3VzZWQgPSBmYWxzZSwKICAgICAgICAgIHN0YW1wX2Z1bGxfYXQgPSBudWxsCiAgICAgIHdoZXJlIGlkID0gdl9yb3cuaWQKICAgICAgcmV0dXJuaW5nICogaW50byB2X3JvdzsKICAgIHZfaGFuZ3VzIDo9IHRydWU7CiAgZW5kIGlmOwogIHJldHVybiBqc29uYl9idWlsZF9vYmplY3QoCiAgICAnY29kZScsIHZfcm93LmNvZGUsICduYW1lJywgdl9yb3cubmFtZSwgJ3N0YW1wcycsIHZfcm93LnN0YW1wcywKICAgICdkaXNjb3VudF91c2VkJywgdl9yb3cuZGlzY291bnRfdXNlZCwgJ2ZyZWVfdXNlZCcsIHZfcm93LmZyZWVfdXNlZCwKICAgICdjcmVhdGVkX2F0Jywgdl9yb3cuY3JlYXRlZF9hdCwgJ2V4cGlyZXNfYXQnLCB2X3Jvdy5leHBpcmVzX2F0LAogICAgJ3N0YW1wX2Z1bGxfYXQnLCB2X3Jvdy5zdGFtcF9mdWxsX2F0LAogICAgJ3Jld2FyZF9hcHAnLCB2X3Jvdy5yZXdhcmRfYXBwLAogICAgJ3Jld2FyZF9jbGFpbWVkX2F0Jywgdl9yb3cucmV3YXJkX2NsYWltZWRfYXQsCiAgICAncmV3YXJkX2V4cGlyZWQnLCB2X2hhbmd1cyk7CmVuZDsKJCQ7CgotLSBUdWthciBzdGFtcDogaGFueWEgYmVyaGFzaWwga2FsYXUgc3RhbXAgYmVuYXItYmVuYXIgOCwga2FydHUgYmVsdW0KLS0ga2VkYWx1d2Fyc2EsIGRhbiBiZWx1bSBsZXdhdCAzIGhhcmkuIFN0YW1wIGxhbmdzdW5nIGJhbGlrIDAsCi0tIGtsYWltIHRlcmNhdGF0IGJ1YXQgYWRtaW4sIGJ1eWVyIGxhbmp1dCBrbGFpbSBhcHAtbnlhIGtlIFdoYXRzQXBwLgpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMucmVkZWVtX2xveWFsdHkoCiAgcF9jb2RlIHRleHQsIHBfYXBwIHRleHQsIHBfcHJpY2UgYmlnaW50IGRlZmF1bHQgMCkKcmV0dXJucyBqc29uYgpsYW5ndWFnZSBwbHBnc3FsCnNlY3VyaXR5IGRlZmluZXIKc2V0IHNlYXJjaF9wYXRoID0gcHVibGljCmFzICQkCmRlY2xhcmUKICB2X3JvdyBwdWJsaWMubG95YWx0eV9tZW1iZXJzOwogIHZfY2xhaW0gdXVpZDsKYmVnaW4KICBpZiB0cmltKGNvYWxlc2NlKHBfYXBwLCAnJykpIG5vdCBpbiAoCiAgICAnTmV0ZmxpeCDCtyAzIGhhcmknLAogICAgJ0NhbnZhIERlc2lnbiDCtyAxIGJ1bGFuJywKICAgICdQcmltZSBWaWRlbyBTaGFyaW5nIMK3IDEgYnVsYW4gNFUnLAogICAgJ0RyYW1hQm94IMK3IDcgaGFyaScsCiAgICAnQXBwbGUgTXVzaWMgwrcgMSBidWxhbicsCiAgICAnQ2hhdEdQVCBQbHVzIMK3IDEgaGFyaSA4VScsCiAgICAnQ2FwQ3V0IFNoYXJpbmcgwrcgMyBoYXJpJywKICAgICdNZWl0dSBWSVArJwogICkgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdhcHAgdGlkYWsgdmFsaWQnOwogIGVuZCBpZjsKICBzZWxlY3QgKiBpbnRvIHZfcm93IGZyb20gcHVibGljLmxveWFsdHlfbWVtYmVycwogICAgd2hlcmUgY29kZSA9IHVwcGVyKHRyaW0oY29hbGVzY2UocF9jb2RlLCAnJykpKQogICAgZm9yIHVwZGF0ZTsKICBpZiBub3QgZm91bmQgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdrb2RlIHRpZGFrIGRpdGVtdWthbic7CiAgZW5kIGlmOwogIGlmIHZfcm93LmV4cGlyZXNfYXQgPD0gbm93KCkgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdrYXJ0dSBrZWRhbHV3YXJzYSc7CiAgZW5kIGlmOwogIGlmIHZfcm93LnN0YW1wcyA8IDggb3Igdl9yb3cuZnJlZV91c2VkIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAnc3RhbXAgYmVsdW0gZnVsbCc7CiAgZW5kIGlmOwogIGlmIHZfcm93LnN0YW1wX2Z1bGxfYXQgaXMgbm90IG51bGwKICAgICBhbmQgbm93KCkgPiB2X3Jvdy5zdGFtcF9mdWxsX2F0ICsgaW50ZXJ2YWwgJzMgZGF5cycgdGhlbgogICAgdXBkYXRlIHB1YmxpYy5sb3lhbHR5X21lbWJlcnMKICAgICAgc2V0IHN0YW1wcyA9IDAsIGRpc2NvdW50X3VzZWQgPSBmYWxzZSwgZnJlZV91c2VkID0gZmFsc2UsCiAgICAgICAgICBzdGFtcF9mdWxsX2F0ID0gbnVsbAogICAgICB3aGVyZSBpZCA9IHZfcm93LmlkOwogICAgcmFpc2UgZXhjZXB0aW9uICdoYWRpYWggaGFuZ3VzJzsKICBlbmQgaWY7CiAgaW5zZXJ0IGludG8gcHVibGljLmxveWFsdHlfY2xhaW1zCiAgICAobWVtYmVyX2NvZGUsIG1lbWJlcl9uYW1lLCBhcHAsIG5vcm1hbF9wcmljZSkKICAgIHZhbHVlcyAodl9yb3cuY29kZSwgdl9yb3cubmFtZSwgdHJpbShwX2FwcCksCiAgICAgICAgICAgIGdyZWF0ZXN0KGNvYWxlc2NlKHBfcHJpY2UsIDApLCAwKSkKICAgIHJldHVybmluZyBpZCBpbnRvIHZfY2xhaW07CiAgdXBkYXRlIHB1YmxpYy5sb3lhbHR5X21lbWJlcnMKICAgIHNldCBzdGFtcHMgPSAwLCBkaXNjb3VudF91c2VkID0gZmFsc2UsIGZyZWVfdXNlZCA9IGZhbHNlLAogICAgICAgIHN0YW1wX2Z1bGxfYXQgPSBudWxsLCByZXdhcmRfYXBwID0gdHJpbShwX2FwcCksCiAgICAgICAgcmV3YXJkX2NsYWltZWRfYXQgPSBub3coKQogICAgd2hlcmUgaWQgPSB2X3Jvdy5pZAogICAgcmV0dXJuaW5nICogaW50byB2X3JvdzsKICByZXR1cm4ganNvbmJfYnVpbGRfb2JqZWN0KAogICAgJ2NvZGUnLCB2X3Jvdy5jb2RlLCAnbmFtZScsIHZfcm93Lm5hbWUsICdzdGFtcHMnLCB2X3Jvdy5zdGFtcHMsCiAgICAnZGlzY291bnRfdXNlZCcsIHZfcm93LmRpc2NvdW50X3VzZWQsICdmcmVlX3VzZWQnLCB2X3Jvdy5mcmVlX3VzZWQsCiAgICAnY3JlYXRlZF9hdCcsIHZfcm93LmNyZWF0ZWRfYXQsICdleHBpcmVzX2F0Jywgdl9yb3cuZXhwaXJlc19hdCwKICAgICdzdGFtcF9mdWxsX2F0Jywgdl9yb3cuc3RhbXBfZnVsbF9hdCwKICAgICdyZXdhcmRfYXBwJywgdl9yb3cucmV3YXJkX2FwcCwKICAgICdyZXdhcmRfY2xhaW1lZF9hdCcsIHZfcm93LnJld2FyZF9jbGFpbWVkX2F0LAogICAgJ3Jld2FyZF9leHBpcmVkJywgZmFsc2UsICdjbGFpbV9pZCcsIHZfY2xhaW0pOwplbmQ7CiQkOwoKZ3JhbnQgZXhlY3V0ZSBvbiBmdW5jdGlvbiBwdWJsaWMuZ2V0X2xveWFsdHkodGV4dCkgdG8gYW5vbiwgYXV0aGVudGljYXRlZDsKZ3JhbnQgZXhlY3V0ZSBvbiBmdW5jdGlvbiBwdWJsaWMucmVkZWVtX2xveWFsdHkodGV4dCwgdGV4dCwgYmlnaW50KQogIHRvIGFub24sIGF1dGhlbnRpY2F0ZWQ7Cgpub3RpZnkgcGdyc3QsICdyZWxvYWQgc2NoZW1hJzsK" download="supabase-tukar-stamp.sql" style="margin-top:10px">⬇️ Download SQL Tukar Stamp</a>
     </div>
     <div id="atab-produk" hidden>
       <p class="sub" id="catalogStatus">Katalog permanen tersimpan di Supabase.</p>
@@ -817,7 +865,7 @@ buy what makes your heart happy 🍓✨</div>
       <p class="sub">Pilihan kategori di atas langsung bisa dipakai. SQL ini cukup Run <b>sekali</b> di Supabase → SQL Editor project keilyn-store biar kategorinya tersimpan rapi di kolom khusus <b>app_group</b>. Aman di-Run ulang, produk lama tidak berubah (yang belum dipilih tetap ikut aturan nama).</p>
       <textarea class="sql-box" id="setupSqlKategori" readonly aria-label="SQL kategori Supabase"></textarea>
       <button class="btn btn-ghost btn-block" id="copySqlKategoriBtn" style="margin-top:10px">Salin SQL Kategori</button>
-      <a class="btn btn-ghost btn-block" href="assets/supabase-kategori.sql" download="supabase-kategori.sql" style="margin-top:10px">⬇️ Download SQL Kategori</a>
+      <a class="btn btn-ghost btn-block" href="data:text/plain;charset=utf-8;base64,LS0ga2VpbHluIGthd2FpIHN0b3JlIC0gU1FMIEthdGVnb3JpIFByb2R1ayAodGFtYmFoYW4sIGFtYW4gZGktUnVuIHVsYW5nKQotLSBDYXJhIHBha2FpOiBTdXBhYmFzZSBEYXNoYm9hcmQgcHJvamVjdCBrZWlseW4tc3RvcmUgLT4gU1FMIEVkaXRvcgotLSAtPiBwYXN0ZSBzZW11YSAtPiBSdW4uIEN1a3VwIFNFS0FMSS4KLS0gTWVuYW1iYWgga29sb20gYXBwX2dyb3VwIGRpIHRhYmVsIHByb2R1Y3RzOiBrYXRlZ29yaSBwaWxpaGFuIHNlbGxlcgotLSBidWF0IHRvbWJvbCBmaWx0ZXIgcHJpY2VsaXN0IChTdHJlYW1pbmcgLyBNdXNpayAvIEVkaXRpbmcgLwotLSBBSSAmIExhaW5ueWEgLyBEUkFDSU4pLiBLb2xvbSBjYXRlZ29yeSBsYW1hIHRldGFwIE5BTUEgQVBMSUtBU0kKLS0gKGN0aDogTmV0ZmxpeCksIHRpZGFrIGRpdWJhaC4gQmFyaXMgbGFtYSBhcHBfZ3JvdXAtbnlhIGtvc29uZyAobnVsbCkKLS0gPSB3ZWIgdGV0YXAgcGFrYWkgYXR1cmFuIG5hbWEsIGphZGkga2F0YWxvZyBsYW1hIHRpZGFrIGJlcnViYWguCi0tIFRpZGFrIG1lbnllbnR1aCBvcmRlcnMsIGxveWFsdHlfbWVtYmVycywgc3RvcmVfc2V0dGluZ3MsIHNpdGVfc2V0dGluZ3MuCgphbHRlciB0YWJsZSBwdWJsaWMucHJvZHVjdHMgYWRkIGNvbHVtbiBpZiBub3QgZXhpc3RzIGFwcF9ncm91cCB0ZXh0OwoKZG8gJCQKYmVnaW4KICBhbHRlciB0YWJsZSBwdWJsaWMucHJvZHVjdHMgYWRkIGNvbnN0cmFpbnQgcHJvZHVjdHNfYXBwX2dyb3VwX2NoZWNrCiAgICBjaGVjayAoYXBwX2dyb3VwIGlzIG51bGwgb3IgYXBwX2dyb3VwIGluCiAgICAgICgnU3RyZWFtaW5nJywnTXVzaWsnLCdFZGl0aW5nJywnQUkgJiBMYWlubnlhJywnRFJBQ0lOJykpOwpleGNlcHRpb24gd2hlbiBkdXBsaWNhdGVfb2JqZWN0IHRoZW4gbnVsbDsKZW5kICQkOwoKbm90aWZ5IHBncnN0LCAncmVsb2FkIHNjaGVtYSc7Cg==" download="supabase-kategori.sql" style="margin-top:10px">⬇️ Download SQL Kategori</a>
     </div>
     <div id="atab-warna" hidden>
       <p class="sub">Bosen warna yang sekarang? Pilih kombinasi siap pakai atau atur sendiri — preview-nya langsung berubah di seluruh web. Kalau sudah sreg, tap <b>Simpan Warna</b> biar semua pengunjung lihat warna yang sama ♡</p>
@@ -868,7 +916,7 @@ buy what makes your heart happy 🍓✨</div>
       <p class="sub">Biar warna bisa tersimpan untuk semua pengunjung, Run SQL tema ini <b>sekali</b> di Supabase → SQL Editor project keilyn-store. Isinya cuma tabel <b>site_settings</b>: publik hanya bisa <b>membaca</b> tema, yang bisa mengubah cuma admin login. Aman di-Run ulang, katalog/rekapan/loyalty tidak disentuh.</p>
       <textarea class="sql-box" id="setupSqlTema" readonly aria-label="SQL tema Supabase"></textarea>
       <button class="btn btn-ghost btn-block" id="copySqlTemaBtn" style="margin-top:10px">Salin SQL Tema</button>
-      <a class="btn btn-ghost btn-block" href="assets/supabase-tema.sql" download="supabase-tema.sql" style="margin-top:10px">⬇️ Download SQL Tema</a>
+      <a class="btn btn-ghost btn-block" href="data:text/plain;charset=utf-8;base64,LS0ga2VpbHluIGthd2FpIHN0b3JlIC0gU1FMIFRlbWEgV2FybmEgKHRhbWJhaGFuLCBhbWFuIGRpLVJ1biB1bGFuZykKLS0gQ2FyYSBwYWthaTogU3VwYWJhc2UgRGFzaGJvYXJkIHByb2plY3Qga2VpbHluLXN0b3JlIC0+IFNRTCBFZGl0b3IKLS0gLT4gcGFzdGUgc2VtdWEgLT4gUnVuLiBDdWt1cCBTRUtBTEksIHNldGVsYWggaXR1IG1lbnUgYWRtaW4KLS0gVWJhaCBXYXJuYSBiaXNhIG1lbnlpbXBhbiB3YXJuYSB1bnR1ayBzZW11YSBwZW5ndW5qdW5nIHdlYiBsaXZlLgotLSBQdWJsaWsgKGFub24pIEhBTllBIGJpc2EgTUVNQkFDQSBiYXJpcyB0ZW1hIChpZCA9ICd0aGVtZScpLgotLSBZYW5nIGJpc2EgbWVuYW1iYWggLyBtZW5ndWJhaCB0ZW1hIGhhbnlhIGFkbWluIGxvZ2luCi0tIGtlaWx5bmtlaWx5bmtlaWx5bjE2QGdtYWlsLmNvbS4gVGlkYWsgbWVueWVudHVoIG9yZGVycywKLS0gcHJvZHVjdHMsIGxveWFsdHlfbWVtYmVycywgZGFuIHN0b3JlX3NldHRpbmdzIChRUklTKS4KCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy5zaXRlX3NldHRpbmdzICgKICBpZCB0ZXh0IHByaW1hcnkga2V5IGNoZWNrIChpZCA9ICd0aGVtZScpLAogIHZhbHVlIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ3t9Jzo6anNvbmIKICAgIGNoZWNrIChqc29uYl90eXBlb2YodmFsdWUpID0gJ29iamVjdCcpLAogIHVwZGF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwoKaW5zZXJ0IGludG8gcHVibGljLnNpdGVfc2V0dGluZ3MgKGlkLCB2YWx1ZSkgdmFsdWVzICgKICAndGhlbWUnLAogICd7InByZXNldCI6InBpbmstcHV0aWgta2VpbHluIiwibmFtZSI6IlBpbmstUHV0aWggS2VpbHluIiwiYmciOiIjZmZmNWZhIiwiYWNjZW50IjoiI2YyN2JiMCIsImNhcmQiOiIjZmZmZmZmIiwidGV4dCI6IiMzZDJiNGEiLCJ0aXRsZSI6IiNkOTRmOGMiLCJkZWVwIjoiI2U4NzliOCIsInNvZnQiOiIjZmZlMGVlIiwic2Vjb25kYXJ5IjoiIzdjYzBlZSJ9Jzo6anNvbmIKKQpvbiBjb25mbGljdCAoaWQpIGRvIG5vdGhpbmc7CgotLSBUZW1hIFBpbmstUHV0aWggbGFtYSB5YW5nIHRlcmxhbmp1ciB0ZXJzaW1wYW4gKGFrc2VuIG1hZ2VudGEgZ2VsYXApCi0tIGRpYmFsaWtrYW4ga2Ugd2FybmEgb3JpZ2luYWwgS2VpbHluLiBUZW1hIGN1c3RvbSAvIEdhbGF4eSB0aWRhayBkaXNlbnR1aC4KdXBkYXRlIHB1YmxpYy5zaXRlX3NldHRpbmdzCnNldCB2YWx1ZSA9ICd7InByZXNldCI6InBpbmstcHV0aWgta2VpbHluIiwibmFtZSI6IlBpbmstUHV0aWggS2VpbHluIiwiYmciOiIjZmZmNWZhIiwiYWNjZW50IjoiI2YyN2JiMCIsImNhcmQiOiIjZmZmZmZmIiwidGV4dCI6IiMzZDJiNGEiLCJ0aXRsZSI6IiNkOTRmOGMiLCJkZWVwIjoiI2U4NzliOCIsInNvZnQiOiIjZmZlMGVlIiwic2Vjb25kYXJ5IjoiIzdjYzBlZSJ9Jzo6anNvbmIsCiAgICB1cGRhdGVkX2F0ID0gbm93KCkKd2hlcmUgaWQgPSAndGhlbWUnIGFuZCB2YWx1ZSAtPj4gJ3ByZXNldCcgPSAncGluay1wdXRpaC1rZWlseW4nOwoKcmV2b2tlIGFsbCBvbiBwdWJsaWMuc2l0ZV9zZXR0aW5ncyBmcm9tIGFub24sIGF1dGhlbnRpY2F0ZWQ7CmdyYW50IHNlbGVjdCBvbiBwdWJsaWMuc2l0ZV9zZXR0aW5ncyB0byBhbm9uLCBhdXRoZW50aWNhdGVkOwpncmFudCBpbnNlcnQsIHVwZGF0ZSBvbiBwdWJsaWMuc2l0ZV9zZXR0aW5ncyB0byBhdXRoZW50aWNhdGVkOwoKYWx0ZXIgdGFibGUgcHVibGljLnNpdGVfc2V0dGluZ3MgZW5hYmxlIHJvdyBsZXZlbCBzZWN1cml0eTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAidGhlbWUgcHVibGljIHJlYWQiIG9uIHB1YmxpYy5zaXRlX3NldHRpbmdzOwpjcmVhdGUgcG9saWN5ICJ0aGVtZSBwdWJsaWMgcmVhZCIgb24gcHVibGljLnNpdGVfc2V0dGluZ3MKICBmb3Igc2VsZWN0IHRvIGFub24sIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAoaWQgPSAndGhlbWUnKTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAidGhlbWUgYWRtaW4gaW5zZXJ0IiBvbiBwdWJsaWMuc2l0ZV9zZXR0aW5nczsKY3JlYXRlIHBvbGljeSAidGhlbWUgYWRtaW4gaW5zZXJ0IiBvbiBwdWJsaWMuc2l0ZV9zZXR0aW5ncwogIGZvciBpbnNlcnQgdG8gYXV0aGVudGljYXRlZAogIHdpdGggY2hlY2sgKGlkID0gJ3RoZW1lJwogICAgYW5kIGxvd2VyKGF1dGguand0KCkgLT4+ICdlbWFpbCcpID0gJ2tlaWx5bmtlaWx5bmtlaWx5bjE2QGdtYWlsLmNvbScpOwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJ0aGVtZSBhZG1pbiB1cGRhdGUiIG9uIHB1YmxpYy5zaXRlX3NldHRpbmdzOwpjcmVhdGUgcG9saWN5ICJ0aGVtZSBhZG1pbiB1cGRhdGUiIG9uIHB1YmxpYy5zaXRlX3NldHRpbmdzCiAgZm9yIHVwZGF0ZSB0byBhdXRoZW50aWNhdGVkCiAgdXNpbmcgKGlkID0gJ3RoZW1lJwogICAgYW5kIGxvd2VyKGF1dGguand0KCkgLT4+ICdlbWFpbCcpID0gJ2tlaWx5bmtlaWx5bmtlaWx5bjE2QGdtYWlsLmNvbScpCiAgd2l0aCBjaGVjayAoaWQgPSAndGhlbWUnCiAgICBhbmQgbG93ZXIoYXV0aC5qd3QoKSAtPj4gJ2VtYWlsJykgPSAna2VpbHlua2VpbHlua2VpbHluMTZAZ21haWwuY29tJyk7Cgpub3RpZnkgcGdyc3QsICdyZWxvYWQgc2NoZW1hJzsK" download="supabase-tema.sql" style="margin-top:10px">⬇️ Download SQL Tema</a>
     </div>
     <div id="atab-setting" hidden>
       <h3 style="font-size:16px">Akun admin</h3>
@@ -1210,6 +1258,199 @@ create policy "theme admin update" on public.site_settings
 notify pgrst, 'reload schema';
 `;
 SETUP_SQL += "\n" + SQL_TEMA;
+/* SQL Tukar Stamp saja (menu admin Loyalty) — juga ada sebagai file
+   assets/supabase-tukar-stamp.sql. Kolom stamp_full_at + tabel
+   loyalty_claims + fungsi redeem_loyalty. Idempotent. */
+var SQL_TUKAR = `-- keilyn kawai store - SQL Tukar Stamp Loyalty (tambahan, aman di-Run ulang)
+-- Cara pakai: Supabase Dashboard project keilyn-store -> SQL Editor
+-- -> paste semua -> Run. Cukup SEKALI.
+-- Fitur: stamp full 8 = buyer pilih 1 dari 8 app gratis di web,
+-- klaim ke WhatsApp, stamp balik 0. Klaim max 3 hari sejak stamp
+-- ke-8 masuk (kolom stamp_full_at), lewat itu hadiah HANGUS dan
+-- stamp otomatis balik 0. Bukan roll/random, buyer yang milih.
+-- Member yang SUDAH full 8 sebelum SQL ini di-Run dikasih waktu
+-- 3 hari mulai dari SQL ini dijalankan (tidak langsung hangus).
+-- Tidak menghapus data lama: orders/products/tema tidak disentuh.
+
+alter table public.loyalty_members
+  add column if not exists stamp_full_at timestamptz;
+alter table public.loyalty_members
+  add column if not exists reward_app text;
+alter table public.loyalty_members
+  add column if not exists reward_claimed_at timestamptz;
+
+create table if not exists public.loyalty_claims (
+  id uuid primary key default gen_random_uuid(),
+  member_code text not null,
+  member_name text not null default '',
+  app text not null,
+  normal_price bigint not null default 0 check (normal_price >= 0),
+  status text not null default 'pending'
+    check (status in ('pending','done')),
+  created_at timestamptz not null default now()
+);
+
+alter table public.loyalty_claims enable row level security;
+revoke all on public.loyalty_claims from anon;
+grant select, update, delete on public.loyalty_claims to authenticated;
+
+drop policy if exists "claims admin read" on public.loyalty_claims;
+create policy "claims admin read" on public.loyalty_claims
+  for select to authenticated
+  using (lower(auth.jwt() ->> 'email') = 'keilynkeilynkeilyn16@gmail.com');
+drop policy if exists "claims admin update" on public.loyalty_claims;
+create policy "claims admin update" on public.loyalty_claims
+  for update to authenticated
+  using (lower(auth.jwt() ->> 'email') = 'keilynkeilynkeilyn16@gmail.com')
+  with check (lower(auth.jwt() ->> 'email') = 'keilynkeilynkeilyn16@gmail.com');
+drop policy if exists "claims admin delete" on public.loyalty_claims;
+create policy "claims admin delete" on public.loyalty_claims
+  for delete to authenticated
+  using (lower(auth.jwt() ->> 'email') = 'keilynkeilynkeilyn16@gmail.com');
+
+-- Yang sudah full sebelum fitur ini ada: hitung mundur mulai sekarang.
+update public.loyalty_members
+set stamp_full_at = now()
+where stamps >= 8 and free_used = false and stamp_full_at is null;
+
+-- Begitu stamp menyentuh 8 (admin tambah stamp), waktu full dicatat
+-- otomatis. Stamp turun di bawah 8 = hitung mundur dibatalkan.
+create or replace function public.loyalty_stamp_full_trigger()
+returns trigger
+language plpgsql
+as $$
+begin
+  if new.stamps >= 8 then
+    if new.stamp_full_at is null
+       and (tg_op = 'INSERT' or coalesce(old.stamps, 0) < 8) then
+      new.stamp_full_at := now();
+    end if;
+  else
+    new.stamp_full_at := null;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists loyalty_stamp_full on public.loyalty_members;
+create trigger loyalty_stamp_full
+  before insert or update of stamps on public.loyalty_members
+  for each row execute function public.loyalty_stamp_full_trigger();
+
+-- Cek kartu buyer: sekalian menegakkan hangus. Full 8 tapi lewat
+-- 3 hari belum diklaim = stamp balik 0 saat kartu dicek.
+create or replace function public.get_loyalty(p_code text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_row public.loyalty_members;
+  v_hangus boolean := false;
+begin
+  select * into v_row from public.loyalty_members
+    where code = upper(trim(coalesce(p_code, '')))
+    for update;
+  if not found then
+    return null;
+  end if;
+  if v_row.stamps >= 8 and not v_row.free_used
+     and v_row.stamp_full_at is not null
+     and now() > v_row.stamp_full_at + interval '3 days' then
+    update public.loyalty_members
+      set stamps = 0, discount_used = false, free_used = false,
+          stamp_full_at = null
+      where id = v_row.id
+      returning * into v_row;
+    v_hangus := true;
+  end if;
+  return jsonb_build_object(
+    'code', v_row.code, 'name', v_row.name, 'stamps', v_row.stamps,
+    'discount_used', v_row.discount_used, 'free_used', v_row.free_used,
+    'created_at', v_row.created_at, 'expires_at', v_row.expires_at,
+    'stamp_full_at', v_row.stamp_full_at,
+    'reward_app', v_row.reward_app,
+    'reward_claimed_at', v_row.reward_claimed_at,
+    'reward_expired', v_hangus);
+end;
+$$;
+
+-- Tukar stamp: hanya berhasil kalau stamp benar-benar 8, kartu belum
+-- kedaluwarsa, dan belum lewat 3 hari. Stamp langsung balik 0,
+-- klaim tercatat buat admin, buyer lanjut klaim app-nya ke WhatsApp.
+create or replace function public.redeem_loyalty(
+  p_code text, p_app text, p_price bigint default 0)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_row public.loyalty_members;
+  v_claim uuid;
+begin
+  if trim(coalesce(p_app, '')) not in (
+    'Netflix · 3 hari',
+    'Canva Design · 1 bulan',
+    'Prime Video Sharing · 1 bulan 4U',
+    'DramaBox · 7 hari',
+    'Apple Music · 1 bulan',
+    'ChatGPT Plus · 1 hari 8U',
+    'CapCut Sharing · 3 hari',
+    'Meitu VIP+'
+  ) then
+    raise exception 'app tidak valid';
+  end if;
+  select * into v_row from public.loyalty_members
+    where code = upper(trim(coalesce(p_code, '')))
+    for update;
+  if not found then
+    raise exception 'kode tidak ditemukan';
+  end if;
+  if v_row.expires_at <= now() then
+    raise exception 'kartu kedaluwarsa';
+  end if;
+  if v_row.stamps < 8 or v_row.free_used then
+    raise exception 'stamp belum full';
+  end if;
+  if v_row.stamp_full_at is not null
+     and now() > v_row.stamp_full_at + interval '3 days' then
+    update public.loyalty_members
+      set stamps = 0, discount_used = false, free_used = false,
+          stamp_full_at = null
+      where id = v_row.id;
+    raise exception 'hadiah hangus';
+  end if;
+  insert into public.loyalty_claims
+    (member_code, member_name, app, normal_price)
+    values (v_row.code, v_row.name, trim(p_app),
+            greatest(coalesce(p_price, 0), 0))
+    returning id into v_claim;
+  update public.loyalty_members
+    set stamps = 0, discount_used = false, free_used = false,
+        stamp_full_at = null, reward_app = trim(p_app),
+        reward_claimed_at = now()
+    where id = v_row.id
+    returning * into v_row;
+  return jsonb_build_object(
+    'code', v_row.code, 'name', v_row.name, 'stamps', v_row.stamps,
+    'discount_used', v_row.discount_used, 'free_used', v_row.free_used,
+    'created_at', v_row.created_at, 'expires_at', v_row.expires_at,
+    'stamp_full_at', v_row.stamp_full_at,
+    'reward_app', v_row.reward_app,
+    'reward_claimed_at', v_row.reward_claimed_at,
+    'reward_expired', false, 'claim_id', v_claim);
+end;
+$$;
+
+grant execute on function public.get_loyalty(text) to anon, authenticated;
+grant execute on function public.redeem_loyalty(text, text, bigint)
+  to anon, authenticated;
+
+notify pgrst, 'reload schema';
+`;
+SETUP_SQL += "\n" + SQL_TUKAR;
 var CATALOG = [
 ["Netflix","#e50914",[["1P1U · 1 Hari",6000],["1P1U · 3 Hari",12000],["1P1U · 7 Hari",18000],["1P1U · 14 Hari",30000],["1P1U · 1 Bulan",45000],["1P1U · 2 Bulan",85000],["1P1U · 3 Bulan",125000],["Semi Private · 1 Bulan",55000],["Anti Limit · 1 Bulan",70000],["1P2U · 1 Bulan",30000]]],
 ["Canva Pro","#7d2ae8",[["Renew · 1 Hari",3000],["Renew · 1 Minggu",7000],["Renew · 1 Bulan",10000],["Renew · 3 Bulan",20000],["Renew · 4 Bulan",25000],["Renew · 6 Bulan",30000],["Renew · 1 Tahun",40000],["No Renew · 6 Bulan",50000],["No Renew · 1 Tahun",70000]]],
@@ -1666,7 +1907,7 @@ function openAdmin(){
   $("adminOverlay").classList.add("show");
   $("adminStatus").textContent = "Login sebagai " + (adminUser ? adminUser.email : ADMIN_EMAIL);
   $("adminEmailLabel").textContent = "Login Supabase sebagai " + (adminUser ? adminUser.email : ADMIN_EMAIL);
-  loadOrders(); loadMembers(); renderDbProducts(); loadQris();
+  loadOrders(); loadMembers(); loadClaims(); renderDbProducts(); loadQris();
   if (!themeDirty()) loadThemePublik(); else syncThemeUI();
 }
 function tryLogin(){
@@ -1832,6 +2073,7 @@ function loadRemoteCatalog(){
         $("catalogStatus").textContent = "Katalog Supabase masih kosong — klik Upload katalog bawaan biar permanen.";
       }
       renderDbProducts();
+      if (typeof renderTukar === "function") renderTukar();
     });
 }
 function isMissingGroupColumn(err){
@@ -2123,7 +2365,10 @@ function mapMember(r){
   if (!r) return null;
   return { code:r.code, name:r.name, wa:r.wa || "", stamps:Number(r.stamps) || 0,
     discountUsed:!!r.discount_used, freeUsed:!!r.free_used,
-    createdAt:r.created_at, expiresAt:r.expires_at };
+    createdAt:r.created_at, expiresAt:r.expires_at,
+    stampFullAt:r.stamp_full_at || null, rewardApp:r.reward_app || "",
+    rewardClaimedAt:r.reward_claimed_at || null,
+    rewardExpired:!!r.reward_expired };
 }
 function upsertLocalMember(m){
   for (var i = 0; i < members.length; i++){
@@ -2153,7 +2398,12 @@ function stampGridHTML(stamps){
 }
 function rewardText(m){
   if (isExpired(m)) return "Kartu ini sudah lewat masa berlaku 4 bulan. Minta admin buatkan kartu baru yaa 🌸";
-  if (m.stamps >= 8 && !m.freeUsed) return "Full 8 stamp! 🎉 Kamu berhak gratis 1 apprem — klaim ke admin via WhatsApp dengan kode " + m.code + ".";
+  if (m.rewardExpired) return "Yah, hadiah gratisnya hangus karena lewat 3 hari belum diklaim 🌸 Stamp kamu balik 0 — kumpulin lagi yaa, semangat ♡";
+  if (m.stamps >= 8 && !m.freeUsed){
+    var dl = rewardDeadline(m);
+    return "Full 8 stamp! 🎉 Pilih 1 app gratis di kotak Tukar stamp di bawah, terus klaim ke WhatsApp" +
+      (dl ? " sebelum " + fmtDateTime(dl) + " — lewat itu hangus yaa." : " max 3 hari setelah stamp full — lewat itu hangus yaa.");
+  }
   if (m.stamps >= 4 && !m.discountUsed) return "Sudah " + m.stamps + " stamp — diskon 10% siap dipakai untuk order berikutnya 🎀 " + (8 - m.stamps) + " stamp lagi menuju gratis apprem.";
   if (m.stamps >= 4) return "Diskon 10% sudah dipakai. " + (8 - m.stamps) + " stamp lagi menuju full 8 & gratis apprem ♡";
   return "Baru " + m.stamps + " dari 8 stamp. " + (4 - m.stamps) + " stamp lagi buat diskon 10%, full 8 stamp gratis apprem ♡";
@@ -2164,11 +2414,12 @@ function renderPreview(){
   $("chipDiscount").classList.toggle("ready", !!(m && m.stamps >= 4 && !m.discountUsed && !isExpired(m)));
   $("chipFree").classList.toggle("ready", !!(m && m.stamps >= 8 && !m.freeUsed && !isExpired(m)));
   $("previewFoot").textContent = m
-    ? m.name + " · " + m.stamps + "/8 stamp · berlaku s/d " + fmtDate(m.expiresAt)
-    : "Berlaku 4 bulan sejak kartu dibuat";
+    ? m.name + " · " + m.stamps + "/8 stamp · kartu s/d " + fmtDate(m.expiresAt)
+    : "Kartu 4 bulan · klaim max 3 hari setelah full";
 }
 function renderMyCard(){
   renderPreview();
+  renderTukar();
   var m = myMemberCode ? findMember(myMemberCode) : null;
   $("loyalMine").hidden = !m;
   $("loyalRegister").hidden = !!m;
@@ -2218,12 +2469,17 @@ $("loyalCheckBtn").addEventListener("click", function(){
     if (!res.data){ toast("Kode kartu tidak ditemukan — cek lagi kodenya yaa 🌸"); return; }
     var m = upsertLocalMember(mapMember(res.data));
     myMemberCode = m.code;
+    selectedReward = -1;
     renderMyCard();
-    toast("Halo " + m.name + ", stamp kamu " + m.stamps + "/8 ♡");
+    if (m.rewardExpired) toast("Hadiahnya hangus lewat 3 hari, stamp balik 0 🌸");
+    else if (m.stamps >= 8 && !m.freeUsed){
+      toast("Full 8 stamp 🎉 Pilih app gratis kamu di bawah ♡");
+      setTimeout(function(){ $("tukarCard").scrollIntoView({ behavior:"smooth", block:"start" }); }, 350);
+    } else toast("Halo " + m.name + ", stamp kamu " + m.stamps + "/8 ♡");
   });
 });
 $("loyalNewBtn").addEventListener("click", function(){
-  myMemberCode = null; $("lNama").value = ""; $("lNomer").value = "";
+  myMemberCode = null; selectedReward = -1; $("lNama").value = ""; $("lNomer").value = "";
   renderMyCard();
 });
 $("copyCodeBtn").addEventListener("click", function(){
@@ -2235,6 +2491,11 @@ $("copyCodeBtn").addEventListener("click", function(){
 $("claimBtn").addEventListener("click", function(){
   var m = myMemberCode ? findMember(myMemberCode) : null;
   if (!m) return;
+  if (m.stamps >= 8 && !m.freeUsed && !isExpired(m)){
+    $("tukarCard").scrollIntoView({ behavior:"smooth", block:"start" });
+    toast("Pilih 1 app gratis kamu dulu di bawah 🎁");
+    return;
+  }
   var hadiah = (m.stamps >= 8 && !m.freeUsed) ? "gratis apprem (full 8 stamp)"
     : (m.stamps >= 4 && !m.discountUsed) ? "diskon 10% (4 stamp)"
     : "loyalty card (stamp saat ini " + m.stamps + "/8)";
@@ -2243,11 +2504,223 @@ $("claimBtn").addEventListener("click", function(){
     "berlaku s/d : " + fmtDate(m.expiresAt) + "\n\ntolong dicek yaa, makasih ୨୧";
   window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
 });
+
+/* ---------- Tukar stamp: pilih 1 dari 8 app gratis ----------
+   Harga normal diambil dari katalog yang sedang tampil (Supabase
+   kalau sudah termuat, kalau tidak katalog bawaan) biar ikut
+   pricelist Keilyn. Fallback = harga varian yang sama di katalog
+   bawaan saat fitur ini dibuat. */
+var REWARD_APPS = [
+  { label:"Netflix · 3 hari", cat:"netflix", varian:["3 hari"], harga:12000, warna:"#e50914" },
+  { label:"Canva Design · 1 bulan", cat:"canva", varian:["1 bulan"], harga:10000, warna:"#7d2ae8" },
+  { label:"Prime Video Sharing · 1 bulan 4U", cat:"prime", varian:["1 bulan","4u"], harga:15000, warna:"#00a8e1" },
+  { label:"DramaBox · 7 hari", cat:"dramabox", varian:["7 hari"], harga:15000, warna:"#7c3aed" },
+  { label:"Apple Music · 1 bulan", cat:"apple music", varian:["1 bulan"], harga:20000, warna:"#fa2d48" },
+  { label:"ChatGPT Plus · 1 hari 8U", cat:"chatgpt", varian:["8u","1 hari"], harga:12000, warna:"#10a37f" },
+  { label:"CapCut Sharing · 3 hari", cat:"capcut", varian:["sharing","3 hari"], harga:15000, warna:"#111827" },
+  { label:"Meitu VIP+", cat:"meitu", varian:["7 hari"], harga:20000, warna:"#ec4899" }
+];
+var selectedReward = -1;
+var tukarSyncing = false;
+function rewardPrice(r){
+  var sumber = [CATALOG, BUILTIN_CATALOG];
+  for (var si = 0; si < sumber.length; si++){
+    var katalog = sumber[si];
+    for (var ci = 0; ci < katalog.length; ci++){
+      if (String(katalog[ci][0]).toLowerCase().indexOf(r.cat) < 0) continue;
+      for (var vi = 0; vi < katalog[ci][2].length; vi++){
+        var namaVarian = String(katalog[ci][2][vi][0]).toLowerCase();
+        var cocok = r.varian.every(function(k){ return namaVarian.indexOf(k) > -1; });
+        if (cocok) return Number(katalog[ci][2][vi][1]) || r.harga;
+      }
+    }
+  }
+  return r.harga;
+}
+function rewardDeadline(m){
+  if (!m || !m.stampFullAt) return null;
+  var t = new Date(m.stampFullAt).getTime();
+  if (isNaN(t)) return null;
+  return new Date(t + 3 * 24 * 60 * 60 * 1000);
+}
+function fmtDateTime(d){
+  return d.toLocaleString("id-ID", { day:"numeric", month:"long", hour:"2-digit", minute:"2-digit", timeZone:"Asia/Jakarta" }) + " WIB";
+}
+function sisaWaktuText(ms){
+  if (ms <= 0) return "0 detik";
+  var detik = Math.floor(ms / 1000);
+  var hari = Math.floor(detik / 86400), jam = Math.floor(detik % 86400 / 3600),
+      menit = Math.floor(detik % 3600 / 60), dtk = detik % 60;
+  if (hari > 0) return hari + " hari " + jam + " jam " + menit + " menit";
+  if (jam > 0) return jam + " jam " + menit + " menit " + dtk + " detik";
+  if (menit > 0) return menit + " menit " + dtk + " detik";
+  return dtk + " detik";
+}
+function tukarState(m){
+  if (!m) return "belum-cek";
+  if (isExpired(m)) return "kedaluwarsa";
+  if (m.stamps >= 8 && m.freeUsed) return "sudah-dipakai";
+  if (m.stamps < 8) return "belum-full";
+  var dl = rewardDeadline(m);
+  if (dl && new Date() > dl) return "hangus";
+  return "bisa-tukar";
+}
+function renderTukar(){
+  var box = $("tukarBox");
+  if (!box) return;
+  var m = myMemberCode ? findMember(myMemberCode) : null;
+  var state = tukarState(m);
+  var bisa = state === "bisa-tukar";
+  var dl = m ? rewardDeadline(m) : null;
+  var head = "";
+  if (state === "belum-cek"){
+    head = '<div class="countdown-box locked">🔒 Masukin nomor member / kode kartu kamu di atas dulu yaa, biar stamp-nya dicek. Kalau sudah 8, pilihan app gratis ini langsung kebuka ♡</div>';
+  } else if (state === "kedaluwarsa"){
+    head = '<div class="countdown-box locked">🌸 Kartu kamu sudah lewat masa berlaku 4 bulan. Minta admin buatkan kartu baru yaa.</div>';
+  } else if (state === "sudah-dipakai"){
+    head = '<div class="countdown-box locked">🎁 Hadiah gratis kartu ini sudah dipakai. Minta admin mulai kartu baru buat kumpulin stamp lagi yaa ♡</div>';
+  } else if (state === "belum-full"){
+    head = '<div class="countdown-box locked">♥ Stamp kamu <b>' + m.stamps + '/8</b> — kurang <b>' + (8 - m.stamps) +
+      ' stamp</b> lagi buat bisa tukar. Pilihan app gratisnya ini yaa, semangat ngumpulinnya ♡</div>';
+  } else if (state === "hangus"){
+    head = '<div class="countdown-box urgent">🌸 Yah, lewat 3 hari belum diklaim — hadiahnya <b>hangus</b> dan stamp balik 0. Lagi dicek ulang ke sistem…</div>';
+    syncHangus(m);
+  } else if (dl){
+    var sisa = dl.getTime() - Date.now();
+    head = '<div class="countdown-box' + (sisa < 24 * 3600 * 1000 ? " urgent" : "") + '">🎉 Stamp kamu full 8! Klaim sebelum <b>' +
+      fmtDateTime(dl) + '</b><span class="cd-big" id="tukarCountdown">' + sisaWaktuText(sisa) + '</span>sisa waktu klaim — lewat itu hangus yaa ⏰</div>';
+  } else {
+    head = '<div class="countdown-box">🎉 Stamp kamu full 8! Pilih 1 app gratis di bawah, klaim max <b>3 hari</b> setelah stamp full — lewat itu hangus yaa ⏰</div>';
+  }
+  var grid = '<div class="reward-grid" role="radiogroup" aria-label="Pilihan app gratis">' +
+    REWARD_APPS.map(function(r, i){
+      var harga = rewardPrice(r);
+      return '<button type="button" class="reward-opt' + (bisa && selectedReward === i ? " sel" : "") +
+        '" data-reward="' + i + '" role="radio" aria-checked="' + (bisa && selectedReward === i) + '"' +
+        (bisa ? "" : " disabled") + '>' +
+        '<span class="rcek" aria-hidden="true">✓</span>' +
+        '<span class="rava" style="background:' + r.warna + '">' + esc(r.label.charAt(0)) + '</span>' +
+        '<b>' + esc(r.label) + '</b>' +
+        '<span class="rprice"><s>' + rp(harga) + '</s> · <span class="gratis">GRATIS</span></span></button>';
+    }).join("") + "</div>";
+  var foot = "";
+  if (bisa){
+    var dipilih = selectedReward > -1 ? REWARD_APPS[selectedReward] : null;
+    foot = '<button type="button" class="btn btn-primary btn-block" id="tukarClaimBtn" style="margin-top:14px"' +
+      (dipilih ? "" : " disabled") + '>' +
+      (dipilih ? "Klaim " + esc(dipilih.label) + " ke WhatsApp 🎁" : "Klik 1 app gratis dulu yaa ♡") + "</button>" +
+      '<p class="tukar-note">Sekali klik klaim, stamp kamu langsung balik 0 dan pilihan app-nya terkirim ke WhatsApp admin. Pastikan app-nya sudah bener yaa, nggak bisa ganti setelah klaim.</p>';
+  } else if (m && m.rewardApp && m.stamps < 8){
+    foot = '<p class="tukar-note">Terakhir kamu tukar stamp buat <b>' + esc(m.rewardApp) + '</b> 🎁 Stamp sekarang ' + m.stamps + '/8, kumpulin lagi yaa ♡</p>';
+  }
+  box.innerHTML = head + grid + foot;
+  box.querySelectorAll("[data-reward]").forEach(function(b){
+    b.addEventListener("click", function(){
+      selectedReward = parseInt(b.dataset.reward, 10);
+      renderTukar();
+    });
+  });
+  var claimBtn = $("tukarClaimBtn");
+  if (claimBtn) claimBtn.addEventListener("click", klaimTukarStamp);
+}
+function syncHangus(m){
+  if (tukarSyncing || !sb || !m) return;
+  tukarSyncing = true;
+  sb.rpc("get_loyalty", { p_code: m.code }).then(function(res){
+    tukarSyncing = false;
+    if (res.error || !res.data){ renderTukar(); return; }
+    upsertLocalMember(mapMember(res.data));
+    selectedReward = -1;
+    renderMyCard(); renderMemberList();
+    toast("Hadiah hangus lewat 3 hari, stamp balik 0 🌸");
+  });
+}
+/* Hitung mundur jalan tiap detik selama kartu full tampil. */
+setInterval(function(){
+  var m = myMemberCode ? findMember(myMemberCode) : null;
+  if (!m || tukarState(m) !== "bisa-tukar") return;
+  var dl = rewardDeadline(m);
+  if (!dl) return;
+  var sisa = dl.getTime() - Date.now();
+  if (sisa <= 0){ renderMyCard(); return; }
+  var el = $("tukarCountdown");
+  if (el) el.textContent = sisaWaktuText(sisa);
+}, 1000);
+function waTukarStamp(m, r, harga, tercatat){
+  var dl = rewardDeadline(m);
+  var msg = "halo admin keilyn ♡\naku mau klaim tukar stamp loyalty, pilih app gratis ini:\n\n" +
+    "🎁 " + r.label + "\nharga normal : " + rp(harga) + " jadi GRATIS\n\n" +
+    "nama : " + m.name + "\nnomor member : " + m.code + "\nstamp : 8/8 ditukar, balik 0" +
+    (dl ? "\nklaim sebelum : " + fmtDateTime(dl) : "") +
+    (tercatat ? "" : "\n\n(catatan: klaim dari web, tolong stamp-ku di-reset manual yaa kak)") +
+    "\n\ntolong dicek & dikirim app-nya yaa, makasih ୨୧";
+  return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+}
+function klaimTukarStamp(){
+  var m = myMemberCode ? findMember(myMemberCode) : null;
+  if (!m || selectedReward < 0) return;
+  if (tukarState(m) !== "bisa-tukar"){ renderTukar(); toast("Stamp belum bisa ditukar 🌸"); return; }
+  var r = REWARD_APPS[selectedReward];
+  var harga = rewardPrice(r);
+  var btn = $("tukarClaimBtn");
+  if (btn){ btn.disabled = true; btn.textContent = "Mengecek stamp kamu…"; }
+  /* Tab WA dibuka setelah sistem memastikan stamp memang full. */
+  function selesai(url){
+    var a = document.createElement("a");
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function gagal(pesan){
+    toast(pesan);
+    renderTukar();
+  }
+  if (!sb){ selesai(waTukarStamp(m, r, harga, false)); return; }
+  /* Cek ulang ke Supabase dulu: stamp beneran 8 & belum hangus. */
+  sb.rpc("get_loyalty", { p_code: m.code }).then(function(res){
+    if (res.error || !res.data){ gagal("Gagal cek stamp, coba lagi yaa 🌸"); return; }
+    var fresh = upsertLocalMember(mapMember(res.data));
+    if (tukarState(fresh) !== "bisa-tukar"){
+      selectedReward = -1; renderMyCard();
+      gagal(fresh.rewardExpired ? "Yah, hadiahnya hangus lewat 3 hari 🌸" : "Stamp kamu belum full 8 🌸");
+      return;
+    }
+    sb.rpc("redeem_loyalty", { p_code: fresh.code, p_app: r.label, p_price: harga }).then(function(res2){
+      if (!res2.error && res2.data){
+        var done = upsertLocalMember(mapMember(res2.data));
+        var url = waTukarStamp(fresh, r, harga, true);
+        selectedReward = -1;
+        renderMyCard(); renderMemberList();
+        toast("Yeay, " + r.label + " jadi milikmu 🎁 Stamp balik 0");
+        selesai(url);
+        return;
+      }
+      var pesan = String((res2.error && res2.error.message) || "");
+      if (pesan.indexOf("hangus") > -1 || pesan.indexOf("belum full") > -1 ||
+          pesan.indexOf("kedaluwarsa") > -1){
+        sb.rpc("get_loyalty", { p_code: fresh.code }).then(function(res3){
+          if (res3.data) upsertLocalMember(mapMember(res3.data));
+          selectedReward = -1; renderMyCard();
+          gagal(pesan.indexOf("hangus") > -1 ? "Yah, hadiahnya hangus lewat 3 hari 🌸" : "Stamp belum bisa ditukar 🌸");
+        });
+        return;
+      }
+      /* SQL Tukar Stamp belum di-Run admin: klaim tetap jalan lewat
+         WhatsApp, admin reset stamp manual. Loyalty lama tidak rusak. */
+      toast("Klaim terkirim ke WhatsApp, admin bantu reset stamp-nya yaa ♡");
+      selesai(waTukarStamp(fresh, r, harga, false));
+      renderTukar();
+    });
+  });
+}
 /* Admin loyalty */
 function renderMemberList(){
   $("memberEmpty").hidden = members.length > 0;
   $("memberList").innerHTML = members.map(function(m){
-    var st = isExpired(m) ? "kedaluwarsa" : (m.stamps >= 8 ? "full — gratis apprem" : (m.stamps >= 4 && !m.discountUsed ? "diskon 10% siap" : "aktif"));
+    var dlM = rewardDeadline(m);
+    var st = isExpired(m) ? "kedaluwarsa"
+      : (m.stamps >= 8 && !m.freeUsed
+          ? (dlM && new Date() > dlM ? "full tapi hangus — reset stamp" : "full 8 — bisa tukar app gratis" + (dlM ? ", klaim sebelum " + fmtDateTime(dlM) : ""))
+          : (m.stamps >= 4 && !m.discountUsed ? "diskon 10% siap" : "aktif"));
     return '<button class="member-row' + (m.code === adminMemberCode ? " on" : "") + '" data-member="' + esc(m.code) + '">' +
       '<span class="top"><span>' + esc(m.name) + " · " + esc(m.code) + "</span><span>" + m.stamps + "/8 ♥</span></span>" +
       "<span>" + st + " · berlaku s/d " + fmtDate(m.expiresAt) + "</span></button>";
@@ -2274,13 +2747,14 @@ function renderAdminMember(){
     '<span class="status ' + (expired ? "pending" : "paid") + '">' + (expired ? "Kedaluwarsa" : m.stamps + "/8 stamp") + "</span></div>" +
     "<div>" + (m.wa ? "WA " + esc(m.wa) + " · " : "") + "daftar " + fmtDate(m.createdAt) + " · berlaku s/d " + fmtDate(m.expiresAt) + "</div>" +
     "<div>" + rewardText(m) + "</div>" +
+    (m.rewardApp ? "<div>🎁 Terakhir tukar: " + esc(m.rewardApp) + (m.rewardClaimedAt ? " · " + fmtDateTime(new Date(m.rewardClaimedAt)) : "") + "</div>" : "") +
     '<div class="admin-stamps">' + stampGridHTML(m.stamps) + "</div>" +
     '<div class="order-actions"><button data-loyal="add">+1 Stamp</button><button data-loyal="sub">−1 Koreksi</button></div>' +
     '<div class="order-actions">' +
     (m.stamps >= 4 && !m.discountUsed && !expired ? '<button data-loyal="discount">Diskon 10% dipakai</button>' : "") +
     (m.stamps >= 8 && !m.freeUsed && !expired ? '<button data-loyal="free">Gratis apprem dipakai</button>' : "") +
     "</div>" +
-    (expired || (m.stamps >= 8 && m.freeUsed)
+    (expired || (m.stamps >= 8 && m.freeUsed) || tukarState(m) === "hangus"
       ? '<div class="order-actions"><button data-loyal="reset">Mulai kartu baru (reset stamp, +4 bulan)</button></div>' : "") +
     "</div>";
   box.querySelectorAll("[data-loyal]").forEach(function(b){
@@ -2292,15 +2766,16 @@ function renderAdminMember(){
         if (m.stamps >= 8) { toast("Sudah full 8 stamp 🎉"); return; }
         var next = m.stamps + 1;
         patch = { stamps: next };
-        apply = function(){ m.stamps = next; };
+        if (next >= 8) patch.stamp_full_at = new Date().toISOString();
+        apply = function(){ m.stamps = next; if (next >= 8) m.stampFullAt = patch.stamp_full_at; };
         msg = next === 8 ? m.name + " full 8 stamp — gratis apprem 🎉"
           : next === 4 ? m.name + " capai 4 stamp — diskon 10% siap 🎀"
           : "Stamp " + m.name + " sekarang " + next + "/8 ♡";
       } else if (act === "sub"){
         if (m.stamps <= 0) { toast("Stamp sudah 0"); return; }
         var prev = m.stamps - 1;
-        patch = { stamps: prev };
-        apply = function(){ m.stamps = prev; };
+        patch = { stamps: prev, stamp_full_at: null };
+        apply = function(){ m.stamps = prev; m.stampFullAt = null; };
         msg = "Stamp dikoreksi jadi " + prev + "/8";
       } else if (act === "discount"){
         patch = { discount_used: true };
@@ -2312,10 +2787,10 @@ function renderAdminMember(){
         msg = "Gratis apprem " + m.name + " ditandai dipakai 🎉";
       } else if (act === "reset"){
         var now = new Date(), exp = plus4Months(now);
-        patch = { stamps: 0, discount_used: false, free_used: false,
+        patch = { stamps: 0, discount_used: false, free_used: false, stamp_full_at: null,
           created_at: now.toISOString(), expires_at: exp.toISOString() };
         apply = function(){
-          m.stamps = 0; m.discountUsed = false; m.freeUsed = false;
+          m.stamps = 0; m.discountUsed = false; m.freeUsed = false; m.stampFullAt = null;
           m.createdAt = now.toISOString(); m.expiresAt = exp.toISOString();
         };
         msg = "Kartu baru " + m.name + " aktif 4 bulan ♡";
@@ -2323,15 +2798,82 @@ function renderAdminMember(){
       if (!patch) return;
       if (!sb || !adminUser){ toast("Login admin dulu yaa 🌸"); return; }
       b.disabled = true;
-      sb.from("loyalty_members").update(patch).eq("code", m.code).then(function(res){
-        if (res.error){ toast("Gagal simpan stamp, coba lagi 🌸"); renderAdminMember(); return; }
-        apply();
-        toast(msg);
-        syncAfterStamp(m);
-      });
+      var simpanPatch = function(patchKirim, sudahRetry){
+        sb.from("loyalty_members").update(patchKirim).eq("code", m.code).then(function(res){
+          if (res.error){
+            /* SQL Tukar Stamp belum di-Run: kolom stamp_full_at belum
+               ada. Ulangi tanpa kolom baru biar loyalty lama tetap jalan. */
+            if (!sudahRetry && /stamp_full_at|reward_/.test(String(res.error.message || ""))){
+              var bersih = {};
+              Object.keys(patchKirim).forEach(function(k){
+                if (k !== "stamp_full_at" && k.indexOf("reward_") !== 0) bersih[k] = patchKirim[k];
+              });
+              simpanPatch(bersih, true);
+              return;
+            }
+            toast("Gagal simpan stamp, coba lagi 🌸"); renderAdminMember(); return;
+          }
+          apply();
+          toast(msg);
+          syncAfterStamp(m);
+        });
+      };
+      simpanPatch(patch, false);
     });
   });
 }
+
+/* Klaim tukar stamp masuk (admin) */
+var loyaltyClaims = [];
+function loadClaims(){
+  var list = $("claimList"), empty = $("claimEmpty");
+  if (!list) return;
+  if (!sb || !adminUser){ list.innerHTML = ""; if (empty) empty.hidden = false; return; }
+  sb.from("loyalty_claims").select("*").order("created_at", { ascending:false }).limit(100)
+    .then(function(res){
+      if (res.error){
+        loyaltyClaims = [];
+        list.innerHTML = '<div class="note-box">Daftar klaim belum aktif — Run <b>SQL Tukar Stamp</b> di bawah sekali yaa. Klaim buyer tetap masuk lewat WhatsApp kok ♡</div>';
+        if (empty) empty.hidden = true;
+        return;
+      }
+      loyaltyClaims = res.data || [];
+      renderClaims();
+    });
+}
+function renderClaims(){
+  var list = $("claimList"), empty = $("claimEmpty");
+  if (!list) return;
+  if (empty) empty.hidden = loyaltyClaims.length > 0;
+  list.innerHTML = loyaltyClaims.map(function(c){
+    var done = c.status === "done";
+    return '<div class="order-row claim-row"><div class="top"><span>🎁 ' + esc(c.app) + '</span>' +
+      '<span class="status ' + (done ? "done" : "pending") + '">' + (done ? "Sudah dikirim" : "Belum dikirim") + "</span></div>" +
+      "<div>" + esc(c.member_name || "Member") + " · " + esc(c.member_code) +
+      " · harga normal " + rp(Number(c.normal_price) || 0) + " jadi GRATIS</div>" +
+      "<div>" + fmtDateTime(new Date(c.created_at)) + "</div>" +
+      (done ? "" : '<div class="order-actions"><button data-claim-done="' + esc(c.id) + '">✓ App sudah dikirim ke buyer</button></div>') +
+      "</div>";
+  }).join("");
+  list.querySelectorAll("[data-claim-done]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if (!sb || !adminUser) return;
+      b.disabled = true;
+      sb.from("loyalty_claims").update({ status:"done" }).eq("id", b.dataset.claimDone)
+        .then(function(res){
+          if (res.error){ toast("Gagal tandai klaim 🌸"); b.disabled = false; return; }
+          toast("Klaim ditandai sudah dikirim 🎁");
+          loadClaims();
+        });
+    });
+  });
+}
+$("refreshClaimsBtn").addEventListener("click", function(){ loadClaims(); toast("Klaim dimuat ulang ♡"); });
+$("copySqlTukarBtn").addEventListener("click", function(){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(SQL_TUKAR).then(function(){ toast("SQL Tukar Stamp tersalin, paste di SQL Editor Supabase ♡"); });
+  } else { toast("Blok & salin SQL Tukar Stamp-nya manual yaa 🌸"); }
+});
 $("findMemberBtn").addEventListener("click", function(){
   var code = $("aMemberCode").value.trim().toUpperCase();
   if (!code) { toast("Isi kode kartu customer dulu yaa 🌸"); return; }
@@ -2861,10 +3403,12 @@ $("setupSqlLogin").value = SETUP_SQL;
 $("setupSqlAdmin").value = SETUP_SQL;
 $("setupSqlTema").value = SQL_TEMA;
 $("setupSqlKategori").value = SQL_KATEGORI;
+$("setupSqlTukar").value = SQL_TUKAR;
 renderPresets();
 applyTheme(draftTheme);
 syncThemeUI();
 renderPreview();
+renderTukar();
 renderCatGrid();
 renderFilters();
 renderCatalog();
