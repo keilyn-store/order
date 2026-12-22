@@ -5,7 +5,7 @@
    jelek. Data katalog/rekapan/loyalty tetap langsung dari
    Supabase (tidak di-cache), dan halaman selalu diambil versi
    terbaru dulu dari jaringan supaya update toko langsung tampil. */
-var CACHE_NAME = "keilyn-store-v2";
+var CACHE_NAME = "keilyn-store-v3";
 var SHELL = [
   "./",
   "./index.html",
