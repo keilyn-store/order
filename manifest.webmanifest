@@ -1,0 +1,27 @@
+{
+  "name": "keilyn kawai store",
+  "short_name": "keilyn store",
+  "description": "keilyn tiny service land — aplikasi premium harga ramah, proses cepat, garansi dibantu sampai beres.",
+  "lang": "id",
+  "id": ".",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff0f7",
+  "theme_color": "#f27bb0",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
