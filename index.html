@@ -610,6 +610,18 @@ body:has(.overlay.show) .sound-toggle{opacity:0;pointer-events:none;transform:tr
 .testi-row .field{margin:0}
 input[type=range].testi-range{width:100%;accent-color:var(--t-accent);min-height:34px}
 textarea.testi-caption{width:100%;min-height:118px;resize:vertical;border:1.5px solid var(--t-line);border-radius:14px;padding:12px;font:inherit;font-size:13.5px;line-height:1.6;background:var(--t-card);color:var(--t-ink)}
+/* ===== Setting lengkap toko (admin) ===== */
+.pill .dot.closed{background:#e05252}
+.set-sec{margin-top:26px}
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.set-grid .field{margin:0}
+@media (max-width:420px){.set-grid{grid-template-columns:1fr}}
+.pay-toggle-row{display:flex;flex-wrap:wrap;gap:8px}
+.pay-toggle{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--t-line);background:var(--t-card-rgba);color:var(--t-text);border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:44px}
+.pay-toggle input{width:18px;height:18px;accent-color:var(--t-accent);margin:0}
+.pay-toggle:has(input:not(:checked)){opacity:.45}
+textarea.wording-box{width:100%;min-height:104px;resize:vertical;line-height:1.6;font-size:13.5px}
+.set-status{border:1.5px dashed var(--t-line);border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.6;color:var(--t-muted);background:var(--t-soft-rgba);margin-bottom:14px}
 .cleanup-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1.5px solid var(--t-line);border-radius:14px;padding:10px 12px;margin:0 0 8px;font-size:13px;line-height:1.5}
 .cleanup-row button{flex:none;border:1.5px solid var(--t-line);background:var(--t-soft);color:var(--t-accent-ink);border-radius:999px;padding:8px 14px;font-weight:800;min-height:38px}
 .cleanup-row button.yakin{background:#ffe3e3;color:#b3261e;border-color:#f3b8b8}
@@ -670,14 +682,14 @@ textarea.testi-caption{width:100%;min-height:118px;resize:vertical;border:1.5px 
             <div class="heart">♡</div>
           </div>
           <h1>keilyn <span class="accent">kawai</span> store ୨୧</h1>
-          <p class="tagline">✧ ˚₊ welcome to keilyn tiny service land ꒰ ♡ ꒱<br>aplikasi premium harga ramah, proses cepat, garansi dibantu sampai beres 🍓</p>
+          <p class="tagline" id="homeTagline">✧ ˚₊ welcome to keilyn tiny service land ꒰ ♡ ꒱<br>aplikasi premium harga ramah, proses cepat, garansi dibantu sampai beres 🍓</p>
           <div class="pills">
-            <span class="pill"><span class="dot"></span>almost 24/7 ♡</span>
+            <span class="pill" id="statusPill"><span class="dot"></span>almost 24/7 ♡</span>
             <span class="pill" id="appCountPill">26 aplikasi premium</span>
           </div>
           <div class="hero-cta">
             <button class="btn btn-primary" data-goto="1">Lihat pricelist ♡</button>
-            <a class="btn btn-ghost" href="https://t.me/keilynproof" target="_blank" rel="noopener">Testimoni</a>
+            <a class="btn btn-ghost" id="heroTestiBtn" href="https://t.me/keilynproof" target="_blank" rel="noopener">Testimoni</a>
           </div>
         </div>
         <h2 class="section-title rise d1">Pilih aplikasi favoritmu</h2>
@@ -688,7 +700,7 @@ textarea.testi-caption{width:100%;min-height:118px;resize:vertical;border:1.5px 
         <div class="steps rise d3">
           <div class="step"><div class="num">1</div><div><b>Pilih aplikasi &amp; varian</b><span>Tambahkan ke keranjang dari pricelist, boleh lebih dari satu.</span></div></div>
           <div class="step"><div class="num">2</div><div><b>Isi form &amp; checkout ke WhatsApp</b><span>Bill order + form login otomatis terkirim ke admin. Admin cek stok dulu sebelum kamu bayar.</span></div></div>
-          <div class="step"><div class="num">3</div><div><b>Bayar &amp; akun dikirim</b><span>Payment QRIS, DANA, SeaBank, Blu BCA, ShopeePay, GoPay. Jangan lupa ss bukti login maks 1x24 jam biar garansi aman.</span></div></div>
+          <div class="step"><div class="num">3</div><div><b>Bayar &amp; akun dikirim</b><span id="stepPaymentText">Payment QRIS, DANA, SeaBank, Blu BCA, ShopeePay, GoPay. Jangan lupa ss bukti login maks 1x24 jam biar garansi aman.</span></div></div>
         </div>
         <h2 class="section-title rise d3">Loyalty card ♡</h2>
         <p class="section-sub rise d3">Order makin sering, makin untung. Kumpulin stamp-nya yaa!</p>
@@ -707,7 +719,7 @@ textarea.testi-caption{width:100%;min-height:118px;resize:vertical;border:1.5px 
         <button class="btn btn-primary btn-block rise d4" data-goto="3">Daftar &amp; dapat QR kartu saya ♡</button>
         <h2 class="section-title rise d3">Payment</h2>
         <p class="section-sub rise d3">Detail nomor / QRIS dikirim admin di WhatsApp setelah stok dikonfirmasi yaa.</p>
-        <div class="pay-row rise d4">
+        <div class="pay-row rise d4" id="payRow">
           <span class="pay-chip">QRIS</span><span class="pay-chip">DANA</span><span class="pay-chip">SeaBank</span><span class="pay-chip">Blu BCA</span><span class="pay-chip">ShopeePay</span><span class="pay-chip">GoPay</span>
         </div>
         <div class="install-wrap" id="installWrap">
@@ -870,7 +882,7 @@ textarea.testi-caption{width:100%;min-height:118px;resize:vertical;border:1.5px 
           <h2>info toko ♡</h2>
           <p>Kontak, jam operasional, payment, dan syarat &amp; ketentuan keilyn kawai store.</p>
         </div>
-        <div class="info-list">
+        <div class="info-list" id="infoList">
           <a class="info-item" href="https://wa.me/62881036329850" target="_blank" rel="noopener">
             <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
             <span><b>WhatsApp order</b><span>0881-0363-29850 · chat only yaa</span></span>
@@ -1195,7 +1207,107 @@ buy what makes your heart happy 🍓✨</div>
       <a class="btn btn-ghost btn-block" href="assets/supabase-tema.sql" download="supabase-tema.sql" style="margin-top:10px">⬇️ Download SQL Tema</a>
     </div>
     <div id="atab-setting" hidden>
-      <h3 style="font-size:16px">Akun admin</h3>
+      <h3 style="font-size:16px">🏪 Setting toko</h3>
+      <p class="sub">WA, link testi, status kedai, payment, sosmed &amp; semua wording diatur di sini. Tap <b>Simpan Setting</b> biar tersimpan permanen di Supabase dan dipakai semua pengunjung ♡</p>
+      <div class="set-status" id="shopSettingStatus" role="status">Memuat setting toko…</div>
+
+      <h3 style="font-size:16px" class="set-sec">🕐 Status kedai &amp; jam buka</h3>
+      <div class="field"><label for="setMode">Status kedai</label>
+        <select id="setMode">
+          <option value="buka">Buka — selalu tampil buka</option>
+          <option value="jadwal">Ikut jam buka — buka/tutup otomatis (WIB)</option>
+          <option value="tutup">Tutup sementara</option>
+        </select>
+        <p class="field-hint">Status tutup mengganti wording home &amp; info jam operasional. Checkout tetap bisa masuk ke WhatsApp yaa, jadi order nggak hilang.</p>
+      </div>
+      <div class="set-grid">
+        <div class="field"><label for="setJamBuka">Jam buka (WIB)</label><input id="setJamBuka" type="time" value="00:00"></div>
+        <div class="field"><label for="setJamTutup">Jam tutup (WIB)</label><input id="setJamTutup" type="time" value="23:59"></div>
+      </div>
+      <div class="field" style="margin-top:14px"><label for="setJamLabel">Tulisan jam operasional</label>
+        <input id="setJamLabel" type="text" placeholder="cth: almost 24/7 ♡">
+        <p class="field-hint">Tampil di home &amp; menu Info pas kedai buka. Kalau statusnya ikut jam, tulisan ini diganti jam buka–tutup otomatis.</p>
+      </div>
+
+      <h3 style="font-size:16px" class="set-sec">💬 WhatsApp &amp; link testimoni</h3>
+      <div class="field"><label for="setWaUtama">WhatsApp utama (checkout otomatis ke sini)</label>
+        <input id="setWaUtama" type="tel" placeholder="cth: 0881036329850" autocomplete="off">
+        <p class="field-hint">Semua checkout, form garansi &amp; klaim loyalty dari web masuk ke nomor ini.</p>
+      </div>
+      <div class="field"><label for="setWaKedua">WhatsApp kedua (tombol Chat Admin 2) <small>(boleh dikosongkan)</small></label>
+        <input id="setWaKedua" type="tel" placeholder="cth: 0812xxxxxxxx" autocomplete="off">
+        <p class="field-hint">Cuma tampil di menu Info buat tanya-tanya, checkout tetap ke WA utama biar order nggak menyebar. Kosong = nggak ditampilkan.</p>
+      </div>
+      <div class="field"><label for="setLinkTesti">Link testimoni</label>
+        <input id="setLinkTesti" type="url" placeholder="cth: https://t.me/keilynproof" autocomplete="off">
+        <p class="field-hint">Tombol Testimoni di home &amp; menu Info. Kosong = tombolnya disembunyikan.</p>
+      </div>
+
+      <h3 style="font-size:16px" class="set-sec">💳 Payment yang tampil</h3>
+      <p class="sub">Centang payment yang lagi aktif. Yang nggak dicentang hilang dari home, menu Info &amp; pilihan payment di keranjang.</p>
+      <div class="pay-toggle-row" id="payToggleRow">
+        <label class="pay-toggle"><input type="checkbox" data-pay="QRIS" checked>QRIS</label>
+        <label class="pay-toggle"><input type="checkbox" data-pay="DANA" checked>DANA</label>
+        <label class="pay-toggle"><input type="checkbox" data-pay="SeaBank" checked>SeaBank</label>
+        <label class="pay-toggle"><input type="checkbox" data-pay="Blu BCA" checked>Blu BCA</label>
+        <label class="pay-toggle"><input type="checkbox" data-pay="ShopeePay" checked>ShopeePay</label>
+        <label class="pay-toggle"><input type="checkbox" data-pay="GoPay" checked>GoPay</label>
+      </div>
+
+      <h3 style="font-size:16px" class="set-sec">🌐 Sosmed</h3>
+      <p class="sub">Isi link-nya, langsung tampil di menu Info. Yang dikosongkan nggak ditampilkan.</p>
+      <div class="field"><label for="setSosX">X (Twitter)</label><input id="setSosX" type="url" placeholder="cth: https://x.com/YAPPJER" autocomplete="off"></div>
+      <div class="field"><label for="setSosX2">X kedua <small>(boleh dikosongkan)</small></label><input id="setSosX2" type="url" placeholder="cth: https://x.com/yappjer2" autocomplete="off"></div>
+      <div class="field"><label for="setSosIg">Instagram <small>(boleh dikosongkan)</small></label><input id="setSosIg" type="url" placeholder="cth: https://instagram.com/username" autocomplete="off"></div>
+      <div class="field"><label for="setSosTiktok">TikTok <small>(boleh dikosongkan)</small></label><input id="setSosTiktok" type="url" placeholder="cth: https://tiktok.com/@username" autocomplete="off"></div>
+      <div class="field"><label for="setSosTelegram">Telegram <small>(boleh dikosongkan)</small></label><input id="setSosTelegram" type="url" placeholder="cth: https://t.me/username" autocomplete="off"></div>
+      <div class="field"><label for="setSosWaChannel">WhatsApp Channel <small>(boleh dikosongkan)</small></label><input id="setSosWaChannel" type="url" placeholder="cth: https://whatsapp.com/channel/xxxx" autocomplete="off"></div>
+
+      <h3 style="font-size:16px" class="set-sec">✍️ Wording</h3>
+      <p class="sub">Isinya wording yang sekarang dipakai. Bosen? Edit aja terus Simpan. Kata di dalam kurung kurawal kayak <b>{nama}</b> itu diganti otomatis sama data buyer — jangan dihapus yaa kalau masih mau datanya muncul.</p>
+      <div class="field"><label for="word-homeBuka">Wording home saat buka</label>
+        <textarea class="wording-box" id="word-homeBuka" data-wording="homeBuka"></textarea>
+        <p class="field-hint">Tulisan di bawah nama toko di home pas kedai buka.</p></div>
+      <div class="field"><label for="word-homeTutup">Wording home saat tutup</label>
+        <textarea class="wording-box" id="word-homeTutup" data-wording="homeTutup"></textarea>
+        <p class="field-hint">Tulisan di bawah nama toko di home pas kedai tutup.</p></div>
+      <div class="field"><label for="word-checkout">Wording checkout (bill order ke WhatsApp)</label>
+        <textarea class="wording-box" id="word-checkout" data-wording="checkout" style="min-height:220px"></textarea>
+        <p class="field-hint">Otomatis: {nama} {waktu} {kode} {payment} {pesanan} {harga} {voucher} {total}</p></div>
+      <div class="field"><label for="word-loginForm">Wording login form (nempel di bawah bill checkout)</label>
+        <textarea class="wording-box" id="word-loginForm" data-wording="loginForm"></textarea>
+        <p class="field-hint">Otomatis: {device} {kota} {nomer}. Dikosongkan = login form nggak dikirim.</p></div>
+      <div class="field"><label for="word-klaimLoyalty">Wording klaim loyalty</label>
+        <textarea class="wording-box" id="word-klaimLoyalty" data-wording="klaimLoyalty"></textarea>
+        <p class="field-hint">Otomatis: {nama} {kode} {stamp} {berlaku} {hadiah}</p></div>
+      <div class="field"><label for="word-tukarStamp">Wording klaim tukar stamp (app gratis)</label>
+        <textarea class="wording-box" id="word-tukarStamp" data-wording="tukarStamp"></textarea>
+        <p class="field-hint">Otomatis: {app} {harga} {nama} {kode} {klaimSebelum} {catatan}</p></div>
+      <div class="field"><label for="word-garansi">Wording klaim garansi</label>
+        <textarea class="wording-box" id="word-garansi" data-wording="garansi"></textarea>
+        <p class="field-hint">Otomatis: {apps} {email} {durasi} {tanggal} {sisa} {kendala}</p></div>
+      <div class="field"><label for="word-pengingat">Wording pengingat expired (draft WA admin)</label>
+        <textarea class="wording-box" id="word-pengingat" data-wording="pengingat"></textarea>
+        <p class="field-hint">Otomatis: {nama} {produk} {email} {sisa} {expired} {kode}</p></div>
+      <div class="field"><label for="word-struk">Wording struk (bagian bawah struk)</label>
+        <textarea class="wording-box" id="word-struk" data-wording="struk"></textarea>
+        <p class="field-hint">Otomatis: {wa} = nomor WA utama toko.</p></div>
+      <div class="field"><label for="word-captionTesti">Wording caption testi</label>
+        <textarea class="wording-box" id="word-captionTesti" data-wording="captionTesti"></textarea>
+        <p class="field-hint">Otomatis: {buyer} {app} {payment}. Dipakai di tab 📸 Testi.</p></div>
+      <button class="btn btn-ghost btn-block" id="shopResetWordingBtn" type="button">↩️ Balikkan wording ke bawaan</button>
+
+      <button class="btn btn-primary btn-block" id="shopSaveBtn" type="button" style="margin-top:18px">💾 Simpan Setting</button>
+      <button class="btn btn-ghost btn-block" id="shopResetBtn" type="button" style="margin-top:10px">🎀 Reset semua setting ke bawaan</button>
+      <p class="sub" style="margin-top:12px">Simpan = setting dipakai semua pengunjung web live. Reset = WA, status, payment, sosmed &amp; wording balik ke bawaan awal dan langsung tersimpan.</p>
+
+      <h3 style="font-size:16px;margin-top:26px">🗄️ Sekali saja: SQL Setting</h3>
+      <p class="sub">Biar setting bisa tersimpan untuk semua pengunjung, Run SQL ini <b>sekali</b> di Supabase → SQL Editor project keilyn-store. Publik hanya bisa <b>membaca</b> setting, yang bisa mengubah cuma admin login. Aman di-Run ulang, katalog/rekapan/loyalty/tema tidak disentuh. Sebelum SQL ini di-Run, setting yang kamu simpan cuma berlaku di sesi browser ini.</p>
+      <textarea class="sql-box" id="setupSqlSetting" readonly aria-label="SQL setting Supabase"></textarea>
+      <button class="btn btn-ghost btn-block" id="copySqlSettingBtn" style="margin-top:10px">Salin SQL Setting</button>
+      <button class="btn btn-ghost btn-block" id="downloadSqlSettingBtn" style="margin-top:10px">⬇️ Download SQL Setting</button>
+
+      <h3 style="font-size:16px;margin-top:26px">Akun admin</h3>
       <p class="sub" id="adminEmailLabel">Login Supabase</p>
       <h3 style="font-size:16px;margin-top:22px">Ganti password admin</h3>
       <div class="field"><label for="pwOld">Password lama</label><input id="pwOld" type="password" autocomplete="current-password"></div>
@@ -1491,13 +1603,13 @@ var SQL_TEMA = `-- keilyn kawai store - SQL Tema Warna (tambahan, aman di-Run ul
 -- Cara pakai: Supabase Dashboard project keilyn-store -> SQL Editor
 -- -> paste semua -> Run. Cukup SEKALI, setelah itu menu admin
 -- Ubah Warna bisa menyimpan warna untuk semua pengunjung web live.
--- Publik (anon) HANYA bisa MEMBACA baris tema (id = 'theme').
+-- Publik (anon) HANYA bisa MEMBACA baris tema & setting (id 'theme'/'shop').
 -- Yang bisa menambah / mengubah tema hanya admin login
 -- keilynkeilynkeilyn16@gmail.com. Tidak menyentuh orders,
 -- products, loyalty_members, dan store_settings (QRIS).
 
 create table if not exists public.site_settings (
-  id text primary key check (id = 'theme'),
+  id text primary key check (id in ('theme', 'shop')),
   value jsonb not null default '{}'::jsonb
     check (jsonb_typeof(value) = 'object'),
   updated_at timestamptz not null default now()
@@ -1525,25 +1637,86 @@ alter table public.site_settings enable row level security;
 drop policy if exists "theme public read" on public.site_settings;
 create policy "theme public read" on public.site_settings
   for select to anon, authenticated
-  using (id = 'theme');
+  using (id in ('theme', 'shop'));
 
 drop policy if exists "theme admin insert" on public.site_settings;
 create policy "theme admin insert" on public.site_settings
   for insert to authenticated
-  with check (id = 'theme'
+  with check (id in ('theme', 'shop')
     and lower(auth.jwt() ->> 'email') = 'keilynkeilynkeilyn16@gmail.com');
 
 drop policy if exists "theme admin update" on public.site_settings;
 create policy "theme admin update" on public.site_settings
   for update to authenticated
-  using (id = 'theme'
+  using (id in ('theme', 'shop')
     and lower(auth.jwt() ->> 'email') = 'keilynkeilynkeilyn16@gmail.com')
-  with check (id = 'theme'
+  with check (id in ('theme', 'shop')
     and lower(auth.jwt() ->> 'email') = 'keilynkeilynkeilyn16@gmail.com');
 
 notify pgrst, 'reload schema';
 `;
 SETUP_SQL += "\n" + SQL_TEMA;
+
+/* SQL Setting saja (menu admin Setting) — juga ada sebagai file
+   assets/supabase-setting.sql. Baris id='shop' di tabel site_settings
+   yang sama dengan tema: publik membaca, admin login menulis. */
+var SQL_SETTING = `-- keilyn kawai store - SQL Setting Toko (tambahan, aman di-Run ulang)
+-- Cara pakai: Supabase Dashboard project keilyn-store -> SQL Editor
+-- -> paste semua -> Run. Cukup SEKALI, setelah itu menu admin
+-- Setting (WA utama/kedua, link testi, status kedai & jam buka,
+-- payment tampil, sosmed, semua wording) bisa menyimpan untuk
+-- semua pengunjung web live.
+-- Publik (anon) HANYA bisa MEMBACA baris tema & setting
+-- (id = 'theme' / 'shop'). Yang bisa mengubah hanya admin login
+-- keilynkeilynkeilyn16@gmail.com. Tidak menyentuh orders,
+-- products, loyalty_members, dan store_settings (QRIS).
+
+create table if not exists public.site_settings (
+  id text primary key check (id in ('theme', 'shop')),
+  value jsonb not null default '{}'::jsonb
+    check (jsonb_typeof(value) = 'object'),
+  updated_at timestamptz not null default now()
+);
+
+-- Tabel lama (dari SQL Tema) cuma mengizinkan id = 'theme'.
+-- Longgarkan jadi 'theme' + 'shop' tanpa menghapus isi tema.
+alter table public.site_settings
+  drop constraint if exists site_settings_id_check;
+alter table public.site_settings
+  add constraint site_settings_id_check
+  check (id in ('theme', 'shop'));
+
+insert into public.site_settings (id, value) values ('shop', '{}'::jsonb)
+on conflict (id) do nothing;
+
+revoke all on public.site_settings from anon, authenticated;
+grant select on public.site_settings to anon, authenticated;
+grant insert, update on public.site_settings to authenticated;
+
+alter table public.site_settings enable row level security;
+
+drop policy if exists "theme public read" on public.site_settings;
+create policy "theme public read" on public.site_settings
+  for select to anon, authenticated
+  using (id in ('theme', 'shop'));
+
+drop policy if exists "theme admin insert" on public.site_settings;
+create policy "theme admin insert" on public.site_settings
+  for insert to authenticated
+  with check (id in ('theme', 'shop')
+    and lower(auth.jwt() ->> 'email') = 'keilynkeilynkeilyn16@gmail.com');
+
+drop policy if exists "theme admin update" on public.site_settings;
+create policy "theme admin update" on public.site_settings
+  for update to authenticated
+  using (id in ('theme', 'shop')
+    and lower(auth.jwt() ->> 'email') = 'keilynkeilynkeilyn16@gmail.com')
+  with check (id in ('theme', 'shop')
+    and lower(auth.jwt() ->> 'email') = 'keilynkeilynkeilyn16@gmail.com');
+
+notify pgrst, 'reload schema';
+`;
+SETUP_SQL += "\n" + SQL_SETTING;
 /* SQL Tukar Stamp saja (menu admin Loyalty) — juga ada sebagai file
    assets/supabase-tukar-stamp.sql. Kolom stamp_full_at + tabel
    loyalty_claims + fungsi redeem_loyalty. Idempotent. */
@@ -2591,33 +2764,17 @@ $("checkoutBtn").addEventListener("click", function(){
       var p = key.split(":");
       return "- " + CATALOG[p[0]][0] + " " + CATALOG[p[0]][2][p[1]][0] + " x" + cart[key];
     });
-    var msg =
-  "୨ৎ *keilyn kawai store* ♡\n" +
-  "hello, thank you for ordering!\n" +
-  "hope you love your purchase ♡\n\n" +
-  "𐙚 *payment*\n" + payment + "\n\n" +
-  "𐙚 *order information*\n" +
-  "nama : " + nama + "\n" +
-  "waktu : " + waktu + "\n" +
-  "kode order : " + code + "\n\n" +
-  "𐙚 *order details*\n" +
-  "pesanan :\n" + lines.join("\n") + "\n" +
-  "harga : " + rp(subtotal) + "\n" +
-  (voucherInfo
-    ? "voucher : " + voucherInfo.code + " (" + voucherLabel(voucherInfo) + ") −" + rp(discount) + "\n"
-    : "") +
-  "♡ ───────────── ♡\n" +
-  "*total payment* : IDR " + total.toLocaleString("id-ID") + "\n\n" +
-  "*payment status* : pending\n" +
-  "♡ ───────────── ♡\n" +
-  "thank you for trusting us!\n" +
-  "have a lovely day ♡\n\n" +
-  "with love,\nKeilyn Store ୨୧\n\n" +
-  "𓂃 ࣪˖ ִֶָ *LOGIN FORM* 𐙚\n\n" +
-  "*merk device* : " + device + "\n" +
-  "*kota* : " + kota + "\n" +
-  "*nomer* : " + nomer + "\n\n" +
-  "୨୧ mohon diisi sesuai device & lokasi saat login yaa ♡";
+    var loginTpl = shopWording("loginForm");
+    var msg = fillTpl(shopWording("checkout"), {
+      nama: nama, waktu: waktu, kode: code, payment: payment,
+      pesanan: lines.join("\n"), harga: rp(subtotal),
+      voucher: voucherInfo
+        ? "voucher : " + voucherInfo.code + " (" + voucherLabel(voucherInfo) + ") −" + rp(discount) + "\n"
+        : "",
+      total: total.toLocaleString("id-ID")
+    }) + (loginTpl.trim()
+      ? "\n\n" + fillTpl(loginTpl, { device: device, kota: kota, nomer: nomer })
+      : "");
     var dbLines = Object.keys(cart).map(function(key){
       var p = key.split(":");
       return "- " + CATALOG[p[0]][0] + " " + CATALOG[p[0]][2][p[1]][0] + " x" + cart[key] +
@@ -2700,15 +2857,10 @@ $("warrantyBtn").addEventListener("click", function(){
       sisa = $("wSisa").value.trim(), kendala = $("wKendala").value.trim();
   if (!apps || !email || !durasi || !tanggal || !sisa){ toast("Lengkapi form garansinya dulu yaa 🌸"); return; }
   var tgl = new Date(tanggal + "T00:00:00").toLocaleDateString("id-ID", {day:"numeric", month:"long", year:"numeric"});
-  var msg =
-"𓈃 ⁺ 🌸🥛 warranty form ˚ ꕤ\n\n" +
-"ʚ 𓈀 apps : " + apps + "\n" +
-"ʚ 𓈀 email dan pw : " + email + "\n" +
-"ʚ 𓈀 durasi order : " + durasi + "\n" +
-"ʚ 𓈀 tanggal order : " + tgl + "\n" +
-"ʚ 𓈀 sisa durasi : " + sisa +
-(kendala ? "\nʚ 𓈀 kendala : " + kendala : "") +
-"\n\n𓇼 🌸 𝗻𝗢𝘁𝗲𝗦 1-3 days\nmassal 1-7 days\nwait for your replace acc please";
+  var msg = fillTpl(shopWording("garansi"), {
+    apps: apps, email: email, durasi: durasi, tanggal: tgl, sisa: sisa,
+    kendala: kendala ? "\nʚ 𓈀 kendala : " + kendala : ""
+  });
   window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
   toast("Form garansi terkirim ♡");
 });
@@ -2732,7 +2884,7 @@ function openAdmin(){
   $("adminOverlay").classList.add("show");
   $("adminStatus").textContent = "Login sebagai " + (adminUser ? adminUser.email : ADMIN_EMAIL);
   $("adminEmailLabel").textContent = "Login Supabase sebagai " + (adminUser ? adminUser.email : ADMIN_EMAIL);
-  loadOrders(); loadMembers(); loadClaims(); loadVouchers(); renderDbProducts(); loadQris(); loadRekapAkun();
+  loadOrders(); loadMembers(); loadClaims(); loadVouchers(); renderDbProducts(); loadQris(); loadRekapAkun(); loadShopSettings(true);
   if (!themeDirty()) loadThemePublik(); else syncThemeUI();
 }
 function tryLogin(){
@@ -3337,9 +3489,10 @@ $("claimBtn").addEventListener("click", function(){
     return;
   }
   var hadiah = "loyalty card (stamp saat ini " + m.stamps + "/8)";
-  var msg = "halo admin keilyn ♡\naku mau klaim " + hadiah + " dari loyalty card.\n\n" +
-    "nama : " + m.name + "\nkode kartu : " + m.code + "\nstamp : " + m.stamps + "/8\n" +
-    "berlaku s/d : " + fmtDate(m.expiresAt) + "\n\ntolong dicek yaa, makasih ୨୧";
+  var msg = fillTpl(shopWording("klaimLoyalty"), {
+    hadiah: hadiah, nama: m.name, kode: m.code, stamp: m.stamps,
+    berlaku: fmtDate(m.expiresAt)
+  });
   window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
 });
 
@@ -3587,12 +3740,11 @@ setInterval(function(){
 }, 1000);
 function waTukarStamp(m, r, harga, tercatat){
   var dl = rewardDeadline(m);
-  var msg = "halo admin keilyn ♡\naku mau klaim tukar stamp loyalty, pilih app gratis ini:\n\n" +
-    "🎁 " + r.label + "\nharga normal : " + rp(harga) + " jadi GRATIS\n\n" +
-    "nama : " + m.name + "\nnomor member : " + m.code + "\nstamp : 8/8 ditukar, balik 0" +
-    (dl ? "\nklaim sebelum : " + fmtDateTime(dl) : "") +
-    (tercatat ? "" : "\n\n(catatan: klaim dari web, tolong stamp-ku di-reset manual yaa kak)") +
-    "\n\ntolong dicek & dikirim app-nya yaa, makasih ୨୧";
+  var msg = fillTpl(shopWording("tukarStamp"), {
+    app: r.label, harga: rp(harga), nama: m.name, kode: m.code,
+    klaimSebelum: dl ? "\nklaim sebelum : " + fmtDateTime(dl) : "",
+    catatan: tercatat ? "" : "\n\n(catatan: klaim dari web, tolong stamp-ku di-reset manual yaa kak)"
+  });
   return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
 }
 function klaimTukarStamp(){
@@ -4162,13 +4314,7 @@ function strukText(o){
     "Stamp      : " + info.stamp,
     "Berlaku    : " + info.berlaku,
     "------------------------------",
-    "thank you for trusting us ♡",
-    "have a lovely day ୨୧",
-    "Garansi estimasi 3x24 jam,",
-    "bermasalah massal 7x24 jam.",
-    "Wajib ss bukti login maks 1x24 jam.",
-    "Kendala? Chat WA 0881-0363-29850",
-    "with love, Keilyn Store ୨୧");
+    strukFooterText());
   return L.join("\n");
 }
 function buatStruk(o){
@@ -4202,10 +4348,7 @@ function buatStruk(o){
     '<div class="row"><span>Stamp Loyalty</span><b>' + esc(info.stamp) + '</b></div>' +
     '<div class="row"><span>Berlaku</span><b>' + esc(info.berlaku) + '</b></div>' +
     strukKodeAksesHtml(o) + '<hr>' +
-    '<div class="foot">thank you for trusting us ♡<br>have a lovely day ୨୧<br>' +
-    'Garansi estimasi 3x24 jam, bermasalah massal 7x24 jam.<br>' +
-    'Wajib ss bukti login maks 1x24 jam yaa.<br>Kendala? Chat WA 0881-0363-29850<br>' +
-    'with love, Keilyn Store ୨୧</div>';
+    '<div class="foot">' + strukFooterHtml() + '</div>';
   $("strukOverlay").classList.add("show");
 }
 function closeStruk(){ $("strukOverlay").classList.remove("show"); }
@@ -4640,12 +4783,10 @@ function rkCopy(text, okMsg){
   else fallback();
 }
 function rkDraftWa(r){
-  return "Halo kak " + r.customer_name + " ♡\n" +
-    r.product + " kamu (" + r.account_email + ") " + rkSisaText(r) +
-    " — expired " + rkFmtTgl(r.expires_at) + ".\n" +
-    "Mau perpanjang biar nggak putus? Chat aku yaa, nanti aku bantu prosesnya 🌸\n" +
-    "Kode akses kamu: " + r.access_code +
-    " (cek email & sisa durasi di web menu Cek Akun Saya pakai kode ini)";
+  return fillTpl(shopWording("pengingat"), {
+    nama: r.customer_name, produk: r.product, email: r.account_email,
+    sisa: rkSisaText(r), expired: rkFmtTgl(r.expires_at), kode: r.access_code
+  });
 }
 function rkBanner(){
   var el = $("rkSqlBanner"); if (!el) return;
@@ -4914,9 +5055,7 @@ function rekapStrukText(r){
     "Cek Akun Saya (Beranda), masukin",
     "kode aksesnya aja.",
     "------------------------------",
-    "thank you for trusting us ♡",
-    "Kendala? Chat WA 0881-0363-29850",
-    "with love, Keilyn Store ୨୧"].join("\n");
+    strukFooterText()].join("\n");
 }
 function buatStrukRekap(r){
   strukAktif = { _rekap: r, wa: r.wa || "", code: r.access_code, nama: r.customer_name };
@@ -4934,9 +5073,7 @@ function buatStrukRekap(r){
     '<div class="row grand"><span>KODE AKSES</span><b>' + esc(r.access_code) + '</b></div>' +
     '<div class="foot">Simpan kode akses ini yaa ♡<br>' +
     'Cek email &amp; sisa durasi kapan aja di web menu <b>Cek Akun Saya</b> (Beranda), ' +
-    'masukin kode aksesnya aja.<br>' +
-    'thank you for trusting us ♡<br>Kendala? Chat WA 0881-0363-29850<br>' +
-    'with love, Keilyn Store ୨୧</div>';
+    'masukin kode aksesnya aja.<br>' + strukFooterHtml() + '</div>';
   $("strukOverlay").classList.add("show");
 }
 /* Struk order hanya menampilkan kode akses bila nomor WA order
@@ -5016,6 +5153,423 @@ function rkCekAkun(){
 $("cekAkunBtn").addEventListener("click", rkCekAkun);
 $("cekAkunCode").addEventListener("keydown", function(e){ if (e.key === "Enter") rkCekAkun(); });
 
+/* ---------- Setting lengkap toko: WA, testi, status kedai, payment,
+   sosmed & wording. Tersimpan di tabel site_settings baris id='shop'
+   (SQL: assets/supabase-setting.sql). Publik hanya membaca, admin
+   login yang menulis (RLS). Default di bawah = persis yang dipakai
+   web sebelum fitur ini ada, jadi sebelum SQL di-Run / sebelum
+   seller mengubah apa pun, tampilan & pesan WA tidak berubah. */
+var PAYMENT_ALL = ["QRIS", "DANA", "SeaBank", "Blu BCA", "ShopeePay", "GoPay"];
+var PAYMENT_SELECT_ORDER = ["QRIS", "DANA", "ShopeePay", "SeaBank", "Blu BCA", "GoPay"];
+var SHOP_DEFAULT = {
+  waUtama: "62881036329850",
+  waKedua: "",
+  linkTesti: "https://t.me/keilynproof",
+  mode: "buka",
+  jamBuka: "00:00",
+  jamTutup: "23:59",
+  jamLabel: "almost 24/7 ♡",
+  payments: { "QRIS": true, "DANA": true, "SeaBank": true, "Blu BCA": true, "ShopeePay": true, "GoPay": true },
+  sosmed: {
+    x: "https://x.com/YAPPJER",
+    x2: "https://x.com/yappjer2?s=11",
+    instagram: "",
+    tiktok: "",
+    telegram: "",
+    waChannel: ""
+  },
+  wording: {
+    homeBuka: "✧ ˚₊ welcome to keilyn tiny service land ꒰ ♡ ꒱\naplikasi premium harga ramah, proses cepat, garansi dibantu sampai beres 🍓",
+    homeTutup: "✧ ˚₊ keilyn kawai store lagi tutup sebentar ꒰ ♡ ꒱\nchat tetap boleh masuk yaa, dibalas pas kedai buka lagi 🍓",
+    checkout: "୨ৎ *keilyn kawai store* ♡\nhello, thank you for ordering!\nhope you love your purchase ♡\n\n𐙚 *payment*\n{payment}\n\n𐙚 *order information*\nnama : {nama}\nwaktu : {waktu}\nkode order : {kode}\n\n𐙚 *order details*\npesanan :\n{pesanan}\nharga : {harga}\n{voucher}♡ ───────────── ♡\n*total payment* : IDR {total}\n\n*payment status* : pending\n♡ ───────────── ♡\nthank you for trusting us!\nhave a lovely day ♡\n\nwith love,\nKeilyn Store ୨୧",
+    loginForm: "𓂃 ࣪˖ ִֶָ *LOGIN FORM* 𐙚\n\n*merk device* : {device}\n*kota* : {kota}\n*nomer* : {nomer}\n\n୨୧ mohon diisi sesuai device & lokasi saat login yaa ♡",
+    klaimLoyalty: "halo admin keilyn ♡\naku mau klaim {hadiah} dari loyalty card.\n\nnama : {nama}\nkode kartu : {kode}\nstamp : {stamp}/8\nberlaku s/d : {berlaku}\n\ntolong dicek yaa, makasih ୨୧",
+    tukarStamp: "halo admin keilyn ♡\naku mau klaim tukar stamp loyalty, pilih app gratis ini:\n\n🎁 {app}\nharga normal : {harga} jadi GRATIS\n\nnama : {nama}\nnomor member : {kode}\nstamp : 8/8 ditukar, balik 0{klaimSebelum}{catatan}\n\ntolong dicek & dikirim app-nya yaa, makasih ୨୧",
+    garansi: "𓈃 ⁺ 🌸🥛 warranty form ˚ ꕤ\n\nʚ 𓈀 apps : {apps}\nʚ 𓈀 email dan pw : {email}\nʚ 𓈀 durasi order : {durasi}\nʚ 𓈀 tanggal order : {tanggal}\nʚ 𓈀 sisa durasi : {sisa}{kendala}\n\n𓇼 🌸 𝗻𝗢𝘁𝗲𝗦 1-3 days\nmassal 1-7 days\nwait for your replace acc please",
+    pengingat: "Halo kak {nama} ♡\n{produk} kamu ({email}) {sisa} — expired {expired}.\nMau perpanjang biar nggak putus? Chat aku yaa, nanti aku bantu prosesnya 🌸\nKode akses kamu: {kode} (cek email & sisa durasi di web menu Cek Akun Saya pakai kode ini)",
+    struk: "thank you for trusting us ♡\nhave a lovely day ୨୧\nGaransi estimasi 3x24 jam, bermasalah massal 7x24 jam.\nWajib ss bukti login maks 1x24 jam yaa.\nKendala? Chat WA {wa}\nwith love, Keilyn Store ୨୧",
+    captionTesti: "♡ testimoni keilyn kawai store ♡\nmakasih banyak {buyer} udah order{app} di sini 🍓\naplikasi premium harga ramah, proses cepat, garansi dibantu sampai beres ♡\npayment {payment}\nmau order juga? cek link di bio yaa ୨୧\n#zonauang #zonajajan"
+  }
+};
+var shopSettings = normalizeShopSettings(null);
+var shopLoadState = "memuat"; /* memuat | online | bawaan | sql */
+var shopSaving = false;
+function shopClone(o){ return JSON.parse(JSON.stringify(o)); }
+function cleanUrl(v){
+  v = String(v || "").trim().slice(0, 300);
+  if (!v) return "";
+  if (!/^https?:\/\//i.test(v)) v = "https://" + v.replace(/^\/+/, "");
+  return /^https?:\/\/[^\s]+\.[^\s]+$/i.test(v) ? v : "";
+}
+function cleanJam(v, fallback){
+  return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(v || "")) ? String(v) : fallback;
+}
+function normalizeShopSettings(raw){
+  var d = SHOP_DEFAULT, out = shopClone(d);
+  if (!raw || typeof raw !== "object") return out;
+  var wa = normWa(raw.waUtama || "");
+  if (wa.length >= 9 && wa.length <= 15) out.waUtama = wa;
+  var wa2 = normWa(raw.waKedua || "");
+  out.waKedua = (wa2.length >= 9 && wa2.length <= 15) ? wa2 : "";
+  if (typeof raw.linkTesti === "string") out.linkTesti = cleanUrl(raw.linkTesti);
+  if (["buka", "jadwal", "tutup"].indexOf(raw.mode) > -1) out.mode = raw.mode;
+  out.jamBuka = cleanJam(raw.jamBuka, d.jamBuka);
+  out.jamTutup = cleanJam(raw.jamTutup, d.jamTutup);
+  if (typeof raw.jamLabel === "string" && raw.jamLabel.trim())
+    out.jamLabel = raw.jamLabel.trim().slice(0, 80);
+  if (raw.payments && typeof raw.payments === "object"){
+    PAYMENT_ALL.forEach(function(p){
+      if (typeof raw.payments[p] === "boolean") out.payments[p] = raw.payments[p];
+    });
+    if (!PAYMENT_ALL.some(function(p){ return out.payments[p]; }))
+      out.payments = shopClone(d.payments);
+  }
+  if (raw.sosmed && typeof raw.sosmed === "object"){
+    Object.keys(d.sosmed).forEach(function(k){
+      if (typeof raw.sosmed[k] === "string") out.sosmed[k] = cleanUrl(raw.sosmed[k]);
+    });
+  }
+  if (raw.wording && typeof raw.wording === "object"){
+    Object.keys(d.wording).forEach(function(k){
+      if (typeof raw.wording[k] === "string" && (raw.wording[k].trim() || k === "loginForm"))
+        out.wording[k] = raw.wording[k].slice(0, 4000);
+    });
+  }
+  return out;
+}
+function shopWording(key){
+  var w = shopSettings.wording[key];
+  return (typeof w === "string" && (w.trim() || key === "loginForm"))
+    ? w : SHOP_DEFAULT.wording[key];
+}
+function fillTpl(tpl, map){
+  return String(tpl || "").replace(/\{(\w+)\}/g, function(m, k){
+    return Object.prototype.hasOwnProperty.call(map, k) ? String(map[k]) : m;
+  });
+}
+function activePayments(){
+  return PAYMENT_ALL.filter(function(p){ return shopSettings.payments[p]; });
+}
+function formatWaDisplay(n){
+  var d = normWa(n);
+  if (d.indexOf("62") === 0) d = "0" + d.slice(2);
+  if (d.length <= 4) return d;
+  return d.slice(0, 4) + "-" + d.slice(4, 8) + (d.length > 8 ? "-" + d.slice(8) : "");
+}
+function toLocalWa(n){
+  var d = normWa(n);
+  return d.indexOf("62") === 0 ? "0" + d.slice(2) : d;
+}
+function jakartaMinutes(){
+  try {
+    var parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(new Date());
+    var h = 0, m = 0;
+    parts.forEach(function(p){
+      if (p.type === "hour") h = parseInt(p.value, 10) % 24;
+      if (p.type === "minute") m = parseInt(p.value, 10);
+    });
+    return h * 60 + m;
+  } catch (e) {
+    var now = new Date();
+    return now.getHours() * 60 + now.getMinutes();
+  }
+}
+function jamToMin(j){
+  var p = String(j || "00:00").split(":");
+  return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+}
+function isShopOpen(){
+  if (shopSettings.mode === "tutup") return false;
+  if (shopSettings.mode === "buka") return true;
+  var now = jakartaMinutes(), buka = jamToMin(shopSettings.jamBuka),
+      tutup = jamToMin(shopSettings.jamTutup);
+  if (buka === tutup) return true;
+  return buka < tutup ? (now >= buka && now < tutup)
+                      : (now >= buka || now < tutup); /* lewat tengah malam */
+}
+function jamOperasionalText(){
+  if (!isShopOpen())
+    return shopSettings.mode === "tutup"
+      ? "lagi tutup sementara 🌸"
+      : "lagi tutup · buka " + shopSettings.jamBuka + " WIB";
+  if (shopSettings.mode === "jadwal")
+    return "buka " + shopSettings.jamBuka + "–" + shopSettings.jamTutup + " WIB ♡";
+  return shopSettings.jamLabel;
+}
+function sosmedLabel(url, kind){
+  var clean = String(url || "").replace(/^https?:\/\//i, "").replace(/^www\./i, "");
+  var seg = clean.split("/").filter(Boolean);
+  if ((kind === "x" || kind === "instagram" || kind === "tiktok") && seg[1])
+    return "@" + seg[1].replace(/^@/, "").split("?")[0];
+  if (kind === "telegram" && seg[1]) return "t.me/" + seg[1].split("?")[0];
+  if (kind === "waChannel") return "saluran resmi toko ♡";
+  return clean.split("?")[0].replace(/\/$/, "");
+}
+var INFO_ICONS = {
+  wa: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>',
+  x: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.6 3.9H5.7L17.8 20Z"/></svg>',
+  instagram: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg>',
+  tiktok: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.3 1.9 3.8 4.4 4v3c-1.7 0-3.2-.5-4.4-1.4v6.6a6.1 6.1 0 1 1-6.1-6.1c.3 0 .7 0 1 .1v3.2a2.9 2.9 0 1 0 2 2.8V3h3.1Z"/></svg>',
+  telegram: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11.2l5.5 2L10.6 19l3-3.4 4.5 3.3L21 4Z"/><path d="m8.5 13.2 9-6.2"/></svg>',
+  channel: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 14-5v12L3 13v-2Z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.6"/><path d="M20.5 9.5a4 4 0 0 1 0 5"/></svg>',
+  heart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.7-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.7 12C19.5 16.4 12 21 12 21Z"/></svg>',
+  clock: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pay: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>'
+};
+function infoItemHtml(icon, title, sub, href){
+  var inner = '<span class="ic">' + icon + '</span><span><b>' + esc(title) +
+    '</b><span>' + esc(sub) + '</span></span>';
+  return href
+    ? '<a class="info-item" href="' + esc(href) + '" target="_blank" rel="noopener">' + inner + '</a>'
+    : '<div class="info-item">' + inner + '</div>';
+}
+function renderInfoList(){
+  var box = $("infoList"); if (!box) return;
+  var st = shopSettings, items = [];
+  items.push(infoItemHtml(INFO_ICONS.wa, "WhatsApp order",
+    formatWaDisplay(st.waUtama) + " · chat only yaa", "https://wa.me/" + st.waUtama));
+  if (st.waKedua)
+    items.push(infoItemHtml(INFO_ICONS.wa, "Chat Admin 2",
+      formatWaDisplay(st.waKedua) + " · tanya-tanya di sini yaa", "https://wa.me/" + st.waKedua));
+  if (st.sosmed.x)
+    items.push(infoItemHtml(INFO_ICONS.x, "X (Twitter)", sosmedLabel(st.sosmed.x, "x"), st.sosmed.x));
+  if (st.sosmed.x2)
+    items.push(infoItemHtml(INFO_ICONS.x, "X kedua", sosmedLabel(st.sosmed.x2, "x"), st.sosmed.x2));
+  if (st.sosmed.instagram)
+    items.push(infoItemHtml(INFO_ICONS.instagram, "Instagram", sosmedLabel(st.sosmed.instagram, "instagram"), st.sosmed.instagram));
+  if (st.sosmed.tiktok)
+    items.push(infoItemHtml(INFO_ICONS.tiktok, "TikTok", sosmedLabel(st.sosmed.tiktok, "tiktok"), st.sosmed.tiktok));
+  if (st.sosmed.telegram)
+    items.push(infoItemHtml(INFO_ICONS.telegram, "Telegram", sosmedLabel(st.sosmed.telegram, "telegram"), st.sosmed.telegram));
+  if (st.sosmed.waChannel)
+    items.push(infoItemHtml(INFO_ICONS.channel, "WhatsApp Channel", sosmedLabel(st.sosmed.waChannel, "waChannel"), st.sosmed.waChannel));
+  if (st.linkTesti)
+    items.push(infoItemHtml(INFO_ICONS.heart, "Testimoni", sosmedLabel(st.linkTesti, "telegram"), st.linkTesti));
+  items.push(infoItemHtml(INFO_ICONS.clock, "Operational hours", jamOperasionalText(), ""));
+  items.push(infoItemHtml(INFO_ICONS.pay, "Payment", activePayments().join(" · "), ""));
+  box.innerHTML = items.join("");
+}
+function strukFooterText(){
+  return fillTpl(shopWording("struk"), { wa: formatWaDisplay(shopSettings.waUtama) });
+}
+function strukFooterHtml(){
+  return esc(strukFooterText()).replace(/\n/g, "<br>");
+}
+function applyShopSettings(){
+  WA_NUMBER = shopSettings.waUtama;
+  var open = isShopOpen();
+  var tag = $("homeTagline");
+  if (tag) tag.innerHTML = esc(shopWording(open ? "homeBuka" : "homeTutup")).replace(/\n/g, "<br>");
+  var pill = $("statusPill");
+  if (pill) pill.innerHTML = '<span class="dot' + (open ? "" : " closed") + '"></span>' +
+    esc(jamOperasionalText());
+  var testiBtn = $("heroTestiBtn");
+  if (testiBtn){
+    testiBtn.hidden = !shopSettings.linkTesti;
+    if (shopSettings.linkTesti) testiBtn.href = shopSettings.linkTesti;
+  }
+  var payRow = $("payRow");
+  if (payRow) payRow.innerHTML = activePayments().map(function(p){
+    return '<span class="pay-chip">' + esc(p) + '</span>';
+  }).join("");
+  var step = $("stepPaymentText");
+  if (step) step.textContent = "Payment " + activePayments().join(", ") +
+    ". Jangan lupa ss bukti login maks 1x24 jam biar garansi aman.";
+  var sel = $("fPayment");
+  if (sel){
+    var cur = sel.value;
+    var opts = PAYMENT_SELECT_ORDER.filter(function(p){ return shopSettings.payments[p]; });
+    sel.innerHTML = opts.map(function(p){
+      return "<option" + (p === cur ? " selected" : "") + ">" + esc(p) + "</option>";
+    }).join("");
+    if (opts.indexOf(cur) === -1 && opts.length) sel.value = opts[0];
+  }
+  renderInfoList();
+  var cap = $("testiCaption");
+  if (cap && typeof testiCaptionText === "function" &&
+      (!cap.value || cap.value === cap.dataset.auto)) refreshTestiCaption();
+  syncShopSettingStatus();
+}
+function syncShopSettingStatus(){
+  var el = $("shopSettingStatus"); if (!el) return;
+  if (shopLoadState === "online")
+    el.innerHTML = "✅ Setting tersimpan online di Supabase — ini yang dipakai semua pengunjung web.";
+  else if (shopLoadState === "sql")
+    el.innerHTML = "⚠️ Setting online <b>belum aktif</b> — Run <b>SQL Setting</b> sekali di Supabase (ada di bawah), terus tap Simpan lagi. Sebelum itu web pakai setting bawaan, dan perubahan cuma berlaku di sesi browser ini.";
+  else if (shopLoadState === "bawaan")
+    el.innerHTML = "🌸 Belum ada setting tersimpan, web pakai setting bawaan. Edit seperlunya terus tap <b>Simpan Setting</b> yaa.";
+  else
+    el.textContent = "Memuat setting toko…";
+}
+function fillShopSettingForm(){
+  var st = shopSettings;
+  $("setMode").value = st.mode;
+  $("setJamBuka").value = st.jamBuka;
+  $("setJamTutup").value = st.jamTutup;
+  $("setJamLabel").value = st.jamLabel;
+  $("setWaUtama").value = toLocalWa(st.waUtama);
+  $("setWaKedua").value = st.waKedua ? toLocalWa(st.waKedua) : "";
+  $("setLinkTesti").value = st.linkTesti;
+  document.querySelectorAll("[data-pay]").forEach(function(cb){
+    cb.checked = !!st.payments[cb.dataset.pay];
+  });
+  $("setSosX").value = st.sosmed.x;
+  $("setSosX2").value = st.sosmed.x2;
+  $("setSosIg").value = st.sosmed.instagram;
+  $("setSosTiktok").value = st.sosmed.tiktok;
+  $("setSosTelegram").value = st.sosmed.telegram;
+  $("setSosWaChannel").value = st.sosmed.waChannel;
+  document.querySelectorAll("[data-wording]").forEach(function(ta){
+    ta.value = st.wording[ta.dataset.wording] || "";
+  });
+}
+function collectShopSettingForm(){
+  var payments = {};
+  document.querySelectorAll("[data-pay]").forEach(function(cb){
+    payments[cb.dataset.pay] = cb.checked;
+  });
+  var wording = {};
+  document.querySelectorAll("[data-wording]").forEach(function(ta){
+    wording[ta.dataset.wording] = ta.value;
+  });
+  return {
+    waUtama: $("setWaUtama").value,
+    waKedua: $("setWaKedua").value,
+    linkTesti: $("setLinkTesti").value,
+    mode: $("setMode").value,
+    jamBuka: $("setJamBuka").value,
+    jamTutup: $("setJamTutup").value,
+    jamLabel: $("setJamLabel").value,
+    payments: payments,
+    sosmed: {
+      x: $("setSosX").value, x2: $("setSosX2").value,
+      instagram: $("setSosIg").value, tiktok: $("setSosTiktok").value,
+      telegram: $("setSosTelegram").value, waChannel: $("setSosWaChannel").value
+    },
+    wording: wording
+  };
+}
+function loadShopSettings(fillForm){
+  if (!sb){
+    shopLoadState = "bawaan"; applyShopSettings();
+    if (fillForm) fillShopSettingForm();
+    return Promise.resolve();
+  }
+  return withTimeout(sb.from("site_settings").select("value").eq("id", "shop").maybeSingle(), 6000)
+    .then(function(res){
+      if (res.error) throw res.error;
+      if (res.data && res.data.value && Object.keys(res.data.value).length){
+        shopSettings = normalizeShopSettings(res.data.value);
+        shopLoadState = "online";
+      } else {
+        shopLoadState = "bawaan";
+      }
+      applyShopSettings();
+      if (fillForm) fillShopSettingForm();
+    }).catch(function(err){
+      shopLoadState = "sql";
+      if (window.console) console.warn("Setting Supabase belum kebaca, pakai bawaan:", err && err.message);
+      applyShopSettings();
+      if (fillForm) fillShopSettingForm();
+    });
+}
+function saveShopSettings(raw, btn){
+  var next = normalizeShopSettings(raw);
+  shopSettings = next;
+  applyShopSettings();
+  fillShopSettingForm();
+  if (!sb || !adminUser){ toast("🔐 Login admin dulu yaa 🌸"); return Promise.resolve(false); }
+  if (shopSaving) return Promise.resolve(false);
+  shopSaving = true;
+  var label = btn ? btn.textContent : "";
+  if (btn){ btn.disabled = true; btn.textContent = "⏳ Menyimpan setting…"; }
+  return withTimeout(sb.from("site_settings")
+      .upsert({ id: "shop", value: next, updated_at: new Date().toISOString() }, { onConflict: "id" })
+      .select("value").single(), 9000)
+    .then(function(res){
+      if (res.error) throw res.error;
+      shopLoadState = "online";
+      shopSettings = normalizeShopSettings(res.data && res.data.value ? res.data.value : next);
+      applyShopSettings();
+      fillShopSettingForm();
+      toast("🏪 Setting tersimpan — semua pengunjung sekarang lihat setting ini ♡");
+      return true;
+    }).catch(function(err){
+      if (window.console) console.warn("simpan setting gagal:", err && err.message);
+      shopLoadState = "sql";
+      syncShopSettingStatus();
+      toast("🏪 Setting belum tersimpan online — Run SQL Setting sekali di Supabase → SQL Editor, terus tap Simpan lagi yaa 🌸");
+      return false;
+    }).then(function(ok){
+      shopSaving = false;
+      if (btn){ btn.disabled = false; btn.textContent = label; }
+      return ok;
+    });
+}
+$("shopSaveBtn").addEventListener("click", function(){
+  var raw = collectShopSettingForm();
+  var wa = normWa(raw.waUtama);
+  if (wa.length < 9 || wa.length > 15){
+    toast("Nomor WA utama belum bener, cek lagi yaa 🌸"); return;
+  }
+  if (raw.waKedua.trim() && (normWa(raw.waKedua).length < 9 || normWa(raw.waKedua).length > 15)){
+    toast("Nomor WA kedua belum bener, cek lagi yaa 🌸"); return;
+  }
+  if (!PAYMENT_ALL.some(function(p){ return raw.payments[p]; })){
+    toast("Pilih minimal 1 payment yang tampil yaa 🌸"); return;
+  }
+  var urls = [raw.linkTesti, raw.sosmed.x, raw.sosmed.x2, raw.sosmed.instagram,
+    raw.sosmed.tiktok, raw.sosmed.telegram, raw.sosmed.waChannel];
+  if (urls.some(function(u){ return u.trim() && !cleanUrl(u); })){
+    toast("Ada link yang belum bener, cek lagi yaa 🌸"); return;
+  }
+  saveShopSettings(raw, this);
+});
+$("shopResetWordingBtn").addEventListener("click", function(){
+  document.querySelectorAll("[data-wording]").forEach(function(ta){
+    ta.value = SHOP_DEFAULT.wording[ta.dataset.wording] || "";
+  });
+  toast("✍️ Wording balik ke bawaan — tap Simpan Setting biar permanen ♡");
+});
+$("shopResetBtn").addEventListener("click", function(){
+  var btn = this;
+  if (btn.dataset.yakin !== "1"){
+    btn.dataset.yakin = "1";
+    btn.textContent = "Yakin reset semua setting ke bawaan?";
+    setTimeout(function(){
+      btn.dataset.yakin = "";
+      btn.textContent = "🎀 Reset semua setting ke bawaan";
+    }, 3500);
+    return;
+  }
+  btn.dataset.yakin = "";
+  saveShopSettings(shopClone(SHOP_DEFAULT), btn).then(function(ok){
+    btn.textContent = "🎀 Reset semua setting ke bawaan";
+    if (ok) toast("🎀 Setting sudah balik ke bawaan awal ♡");
+  });
+});
+$("copySqlSettingBtn").addEventListener("click", function(){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(SQL_SETTING).then(function(){
+      toast("SQL Setting tersalin, paste di SQL Editor Supabase ♡");
+    });
+  } else { toast("Blok & salin SQL Setting-nya manual yaa 🌸"); }
+});
+$("downloadSqlSettingBtn").addEventListener("click", function(){
+  var blob = new Blob([SQL_SETTING], { type: "text/plain;charset=utf-8" });
+  var u = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.download = "supabase-setting.sql"; a.href = u;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+  toast("⬇️ SQL Setting terdownload ♡");
+});
+$("setupSqlSetting").value = SQL_SETTING;
+fillShopSettingForm();
+applyShopSettings();
+
 $("setupSqlLogin").value = SETUP_SQL;
 $("setupSqlAdmin").value = SETUP_SQL;
 $("setupSqlTema").value = SQL_TEMA;
@@ -5036,6 +5590,7 @@ goTo(0);
 loadRemoteCatalog();
 loadQris();
 loadThemePublik();
+loadShopSettings(false);
 
 /* ---------- Upload Testi Otomatis: watermark logo Keilyn transparan ----------
    Semua proses di browser admin: foto tidak diupload ke mana-mana.
@@ -5050,14 +5605,16 @@ var testiImg = null, testiWm = null, testiWmReady = false;
 function testiCaptionText(){
   var app = ($("testiApp").value || "").trim();
   var buyer = ($("testiBuyer").value || "").trim();
-  return "♡ testimoni keilyn kawai store ♡\n" +
-    "makasih banyak " + (buyer || "kak") + " udah order" + (app ? " " + app : "") + " di sini 🍓\n" +
-    "aplikasi premium harga ramah, proses cepat, garansi dibantu sampai beres ♡\n" +
-    "payment QRIS · DANA · SeaBank · Blu BCA · ShopeePay · GoPay\n" +
-    "mau order juga? cek link di bio yaa ୨୧\n" +
-    "#zonauang #zonajajan";
+  return fillTpl(shopWording("captionTesti"), {
+    buyer: buyer || "kak", app: app ? " " + app : "",
+    payment: activePayments().join(" · ")
+  });
 }
-function refreshTestiCaption(){ $("testiCaption").value = testiCaptionText(); }
+function refreshTestiCaption(){
+  var el = $("testiCaption"); if (!el) return;
+  el.value = testiCaptionText();
+  el.dataset.auto = el.value;
+}
 function drawTesti(){
   var canvas = $("testiCanvas");
   if (!testiImg || !canvas) return;
