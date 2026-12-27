@@ -17,10 +17,10 @@ var FCM_CONFIG = {
 };
 
 var ROOT = self.registration.scope.replace(/assets\/$/, "");
-var ICON = ROOT + "assets/icon-192.png";
+var ICON = ROOT + "icon-192.png";
 // Badge status bar Android hanya membaca bentuk (alpha), jadi wajib
 // siluet putih transparan — ikon opak full-color tampil kotak putih.
-var BADGE = ROOT + "assets/badge-keilyn.png";
+var BADGE = ROOT + "icon-192.png";
 
 function tampilkanNotif(d) {
   d = d || {};
