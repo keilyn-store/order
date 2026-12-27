@@ -25,18 +25,26 @@ var BADGE = ROOT + "icon-192.png";
 function tampilkanNotif(d) {
   d = d || {};
   var badge = parseInt(d.badge, 10);
-  if (self.navigator && self.navigator.setAppBadge && badge > 0) {
-    self.navigator.setAppBadge(badge).catch(function () {});
+  if (!(badge > 0)) badge = 1;
+  var jobs = [];
+  if (self.navigator && self.navigator.setAppBadge) {
+    jobs.push(self.navigator.setAppBadge(badge).catch(function () {}));
   }
-  return self.registration.showNotification(d.title || "keilyn kawai store ♡", {
+  // Badge + notifikasi panel + getar ditunggu bareng (waitUntil di
+  // pemanggil), biar SW tidak dimatikan sebelum badge kepasang.
+  // Sama persis dengan handler foreground di index.html.
+  jobs.push(self.registration.showNotification(d.title || "keilyn kawai store ♡", {
     body: d.body || "Ada order / chat baru di keilyn kawai store.",
     icon: ICON,
     badge: BADGE,
     tag: (d.type || "order") + "-" + (d.code || d.thread || "keilyn"),
     renotify: true,
-    vibrate: [150, 70, 150],
+    silent: false,
+    vibrate: [200, 80, 200, 80, 200],
+    timestamp: Date.now(),
     data: { url: d.url || "./?admin=1", code: d.code || "", type: d.type || "order", thread: d.thread || "" }
-  });
+  }));
+  return Promise.all(jobs);
 }
 
 if (FCM_CONFIG.apiKey) {
@@ -53,13 +61,19 @@ if (FCM_CONFIG.apiKey) {
   // tidak error. Push asli baru jalan setelah config diisi.
   self.addEventListener("push", function (event) {
     var d = {};
-    try { d = (event.data && event.data.json() && event.data.json().data) || {}; } catch (e) {}
+    try {
+      var raw = (event.data && event.data.json()) || {};
+      d = Object.assign({}, raw.notification || {}, raw.data || raw);
+    } catch (e) {}
     event.waitUntil(tampilkanNotif(d));
   });
 }
 
 self.addEventListener("notificationclick", function (event) {
   event.notification.close();
+  if (self.navigator && self.navigator.clearAppBadge) {
+    self.navigator.clearAppBadge().catch(function () {});
+  }
   var target = (event.notification.data && event.notification.data.url) || "./?admin=1";
   var url = new URL(target, ROOT).href;
   event.waitUntil(
