@@ -1452,20 +1452,10 @@ buy what makes your heart happy 🍓✨</div>
 <div class="overlay" id="loginOverlay">
   <div class="sheet">
     <h3>Admin keilyn ♡</h3>
-    <p class="sub" id="loginSub">Login pakai akun Supabase admin buat buka rekapan, katalog, loyalty &amp; pengaturan toko.</p>
-    <div class="field"><label for="adminEmail">Email admin</label><input id="adminEmail" type="email" value="keilynkeilynkeilyn16@gmail.com" autocomplete="username"></div>
-    <div class="field"><label for="adminPw">Password</label><input id="adminPw" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+    <p class="sub" id="loginSub">Masukin password admin buat buka rekapan, katalog, loyalty &amp; pengaturan toko.</p>
+    <div class="field"><label for="adminPw">Password admin</label><input id="adminPw" type="password" placeholder="••••••••" autocomplete="current-password"></div>
     <button class="btn btn-primary btn-block" id="loginBtn">Masuk admin</button>
     <button class="btn btn-ghost btn-block" id="loginCancel" style="margin-top:10px">Batal</button>
-    <h3 style="font-size:16px;margin-top:26px">Setup Supabase (sekali aja)</h3>
-    <ol class="setup-steps">
-      <li>Di dashboard Supabase project <b>keilyn-store</b>: menu <b>Authentication → Users → Add user</b>, bikin user email <b>keilynkeilynkeilyn16@gmail.com</b> + password admin, centang <b>Auto Confirm User</b>.</li>
-      <li>Di <b>Authentication → Sign In / Providers → Email</b>, matikan <b>Allow new users to sign up</b>.</li>
-      <li>Salin SQL di bawah, paste di <b>SQL Editor → New query</b>, klik <b>Run</b>.</li>
-      <li>Login admin di sini, buka tab <b>Produk → Upload katalog bawaan</b>, selesai ♡</li>
-    </ol>
-    <textarea class="sql-box" id="setupSqlLogin" readonly aria-label="SQL setup Supabase"></textarea>
-    <button class="btn btn-ghost btn-block" id="copySqlLoginBtn" style="margin-top:10px">Salin SQL setup</button>
   </div>
 </div>
 
@@ -1856,8 +1846,14 @@ buy what makes your heart happy 🍓✨</div>
       <p class="sub">Cuma order, member &amp; voucher yang namanya mengandung <b>wibuyyyy / tes / test</b> yang ditampilkan di sini. Data asli pembeli nggak ditampilkan dan nggak ada yang terhapus otomatis — hapus satu-satu pakai tombolnya, ketuk 2× buat yakin.</p>
       <button class="btn btn-ghost btn-block" id="cleanupScanBtn">Cek data tes</button>
       <div id="cleanupList" style="margin-top:12px"></div>
-      <h3 style="font-size:16px;margin-top:26px">SQL setup Supabase</h3>
-      <p class="sub">Sekali jalan di SQL Editor project keilyn-store. Aman dijalankan ulang kalau perlu.</p>
+      <h3 style="font-size:16px;margin-top:26px">Setup Supabase (sekali aja)</h3>
+      <ol class="setup-steps">
+        <li>Di dashboard Supabase project <b>keilyn-store</b>: menu <b>Authentication → Users → Add user</b>, bikin user email <b>keilynkeilynkeilyn16@gmail.com</b> + password admin, centang <b>Auto Confirm User</b>.</li>
+        <li>Di <b>Authentication → Sign In / Providers → Email</b>, matikan <b>Allow new users to sign up</b>.</li>
+        <li>Salin SQL di bawah, paste di <b>SQL Editor → New query</b>, klik <b>Run</b>.</li>
+        <li>Login admin di sini, buka tab <b>Produk → Upload katalog bawaan</b>, selesai ♡</li>
+      </ol>
+      <p class="sub">SQL setup di bawah sekali jalan di SQL Editor project keilyn-store. Aman dijalankan ulang kalau perlu.</p>
       <textarea class="sql-box" id="setupSqlAdmin" readonly aria-label="SQL setup Supabase"></textarea>
       <button class="btn btn-ghost btn-block" id="copySqlAdminBtn" style="margin-top:10px">Salin SQL setup</button>
             <h3 style="font-size:16px;margin-top:26px">SQL Rekap Akun + Kode Akses</h3>
@@ -3537,17 +3533,16 @@ function openAdmin(){
   activateAdminTab(typeof pendingChatThread !== "undefined" && pendingChatThread ? "chat" : adminActiveTab);
 }
 function tryLogin(){
-  if (!sb){ toast("Koneksi Supabase gagal dimuat, coba refresh yaa 🌸"); return; }
-  var email = $("adminEmail").value.trim().toLowerCase();
+  if (!sb){ toast("Koneksi gagal dimuat, coba refresh yaa 🌸"); return; }
   var pw = $("adminPw").value;
-  if (!email || !pw){ toast("Isi email & password admin dulu yaa 🌸"); return; }
+  if (!pw){ toast("Isi password admin dulu yaa 🌸"); return; }
   $("loginBtn").disabled = true;
   $("loginBtn").textContent = "Masuk…";
-  sb.auth.signInWithPassword({ email: email, password: pw }).then(function(res){
+  sb.auth.signInWithPassword({ email: ADMIN_EMAIL, password: pw }).then(function(res){
     $("loginBtn").disabled = false;
     $("loginBtn").textContent = "Masuk admin";
     if (res.error || !res.data.user){
-      toast("Login gagal — cek email/password, atau user admin belum dibuat di Supabase 🌸");
+      toast("Login gagal — cek password admin yaa 🌸");
       return;
     }
     if (String(res.data.user.email || "").toLowerCase() !== ADMIN_EMAIL){
@@ -3984,7 +3979,6 @@ function copySetupSql(){
     toast("Blok & salin SQL-nya manual yaa 🌸");
   }
 }
-$("copySqlLoginBtn").addEventListener("click", copySetupSql);
 $("copySqlAdminBtn").addEventListener("click", copySetupSql);
 /* ---------- Loyalty card: 8 stamp, berlaku 4 bulan ---------- */
 var members = [];
@@ -6261,7 +6255,6 @@ $("downloadSqlSettingBtn").addEventListener("click", function(){
 fillShopSettingForm();
 applyShopSettings();
 
-$("setupSqlLogin").value = SETUP_SQL;
 applyTheme(draftTheme);
 syncThemeUI();
 renderPreview();
