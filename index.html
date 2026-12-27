@@ -1033,6 +1033,9 @@ body:has(.overlay.show) .chat-fab{opacity:0;pointer-events:none}
 
 /* ---------- Lovy maskot hati pink-biru (live) ---------- */
 #lovyWrap{position:fixed;left:0;top:0;z-index:71;width:112px;height:112px;pointer-events:none;will-change:transform}
+/* Dikandangin = sembunyi total dari web publik; kandangnya cuma
+   kelihatan selama panel Admin terbuka (diatur syncVisibility). */
+#lovyWrap.lovy-hidden{display:none!important}
 #lovyBubble{position:absolute;left:50%;bottom:calc(100% - 6px);transform:translate(calc(-50% + var(--bx,0px)),8px) scale(.9);width:max-content;max-width:236px;background:#fff;color:#43304a;font-weight:700;font-size:13.5px;line-height:1.45;padding:10px 14px;border-radius:18px;text-align:center;box-shadow:0 14px 30px rgba(150,70,110,.30);border:1.5px solid #f3c9da;opacity:0;transition:opacity .22s,transform .25s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
 #lovyBubble.show{opacity:1;transform:translate(calc(-50% + var(--bx,0px)),0) scale(1)}
 #lovyBubble::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:8px solid transparent;border-top-color:#fff;border-bottom:0}
@@ -2006,7 +2009,7 @@ buy what makes your heart happy 🍓✨</div>
         <button class="btn btn-ghost" type="button" id="lovyCallBtn">Panggil Lovy</button>
         <button class="btn btn-ghost" type="button" id="lovyWanderBtn">Suruh jalan-jalan</button>
       </div>
-      <p class="sub" style="margin-top:10px">Matikan toggle buat ngandangin Lovy — dia bakal sedih dan mohon-mohon, nyalakan lagi buat ngeluarin dia. Pilihan ini langsung tersimpan buat semua pengunjung.</p>
+      <p class="sub" style="margin-top:10px">Matikan toggle buat ngandangin Lovy — dia diam di kandangnya (cuma kelihatan di Admin ini, sedih mohon-mohon ke admin) dan sembunyi total dari web publik, buyer nggak lihat dia sama sekali. Nyalakan lagi buat ngeluarin dia. Pilihan ini langsung tersimpan buat semua pengunjung.</p>
 
 
       <h3 style="font-size:16px" class="set-sec">🕐 Status kedai &amp; jam buka</h3>
@@ -6402,7 +6405,7 @@ function fillShopSettingForm(){
   if (lt) lt.checked = !st.lovyCaged;
   var ls = $("lovyAdminStatusText"), lp = $("lovyAdminStatusPill");
   if (ls) ls.textContent = st.lovyCaged
-    ? "Lovy lagi dikandangin. Dia sedih dan mohon-mohon terus."
+    ? "Lovy lagi dikandangin — diam di kandangnya di sini, sembunyi total dari web publik. Dia sedih dan mohon-mohon terus ke admin."
     : "Lovy bebas keliling web nemenin buyer.";
   if (lp){ lp.textContent = st.lovyCaged ? "Status: lagi dikandangin" : "Status: bebas";
     lp.classList.toggle("caged", !!st.lovyCaged); }
@@ -8557,15 +8560,51 @@ document.addEventListener("keydown", function(e){
   var caged = !!(typeof shopSettings !== "undefined" && shopSettings.lovyCaged);
   var wandering = false, lastPage = (typeof currentPage !== "undefined" ? currentPage : 0);
   var followSeq = 0, t0 = performance.now();
+  /* Dikandangin: Lovy diam terpaku di kandangnya dan kandang itu
+     cuma kelihatan selama panel Admin terbuka. Di web publik dia
+     sembunyi total — walau admin masih login, begitu panel Admin
+     ditutup dia langsung hilang, nggak ikut-ikutan tampil.
+     Sebelum setting toko selesai dimuat Lovy ditahan dulu, biar
+     status kandang tersimpan nggak bocor tampil sekilas di publik. */
+  var settingsKnown = (typeof shopLoadState === "undefined" || shopLoadState !== "memuat");
+  var greeted = false;
+  function adminOpen(){
+    var a = $("adminOverlay");
+    return !!(a && a.classList.contains("show"));
+  }
+  function lovyVisible(){
+    return settingsKnown && (!caged || adminOpen());
+  }
+  function pinToCage(){
+    var c = cornerPos();
+    pos.x = c.x; pos.y = c.y;
+    target = { x:c.x, y:c.y };
+    vel.x = 0; vel.y = 0;
+    mode = "idle"; wandering = false;
+    squash = 0; squashVel = 0;
+  }
+  function syncVisibility(){
+    var vis = lovyVisible();
+    wrap.classList.toggle("lovy-hidden", !vis);
+    wrap.setAttribute("aria-hidden", vis ? "false" : "true");
+    if (!vis){
+      bubble.classList.remove("show");
+      clearTimeout(bubbleTimer);
+      clearGuide();
+      closeMenu();
+      document.querySelectorAll(".lovy-particle").forEach(function(el){ el.remove(); });
+    }
+  }
   function clampPos(p){
     var half = msize()/2, b = appBox();
     p.x = Math.max(b.left + half - 14, Math.min(b.right - half + 14, p.x));
     p.y = Math.max(half - 4, Math.min(window.innerHeight - half + 10, p.y));
     return p;
   }
-  function flyTo(x,y){ target = clampPos({x:x,y:y}); mode = "fly"; }
+  function flyTo(x,y){ if (caged){ pinToCage(); return; } target = clampPos({x:x,y:y}); mode = "fly"; }
   function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
   function say(text, ms){
+    if (!lovyVisible()) return;
     bubble.textContent = text;
     bubble.classList.add("show");
     clearTimeout(bubbleTimer);
@@ -8581,7 +8620,7 @@ document.addEventListener("keydown", function(e){
     }
   }
   function burst(n){
-    if (reduced) return;
+    if (reduced || !lovyVisible()) return;
     for (var k=0;k<n;k++){
       var p = document.createElement("span");
       p.className = "lovy-particle";
@@ -8647,7 +8686,11 @@ document.addEventListener("keydown", function(e){
       lastPage = currentPage;
       followPage(currentPage);
     }
-    if (mode === "free" && !caged){
+    if (caged){
+      /* Dikandangin = diam di kandang, nggak bisa ke mana-mana:
+         posisi terpaku, nggak terbang, nggak ngikut pindah menu. */
+      pinToCage();
+    } else if (mode === "free"){
       pos.x += vel.x; pos.y += vel.y;
       vel.x *= 0.94; vel.y *= 0.94; vel.y += 0.05;
       var b = appBox();
@@ -8673,12 +8716,12 @@ document.addEventListener("keydown", function(e){
     squash += squashVel;
     var speed = Math.hypot(vel.x, vel.y);
     var stretch = Math.min(0.15, speed*0.008);
-    var bob = reduced ? 0 : Math.sin(t*(caged?1.4:2.1))*(caged?2.5:7);
-    var breathe = reduced ? 0 : Math.sin(t*2.8)*0.015;
+    var bob = (reduced || caged) ? 0 : Math.sin(t*2.1)*7;
+    var breathe = (reduced || caged) ? 0 : Math.sin(t*2.8)*0.015;
     var sx = 1 - squash + stretch*0.4 + breathe;
     var sy = 1 + squash + stretch - breathe;
-    var lean = Math.max(-15, Math.min(15, vel.x*1.4));
-    var droop = caged ? Math.sin(t*1.4)*2.5 : 0;
+    var lean = caged ? 0 : Math.max(-15, Math.min(15, vel.x*1.4));
+    var droop = 0;
     wrap.style.transform = "translate("+(pos.x-half)+"px,"+(pos.y-half+bob)+"px)";
     lovy.style.transform = "scale("+sx.toFixed(3)+","+sy.toFixed(3)+") rotate("+(lean+droop).toFixed(2)+"deg)";
     bubble.classList.toggle("flip", pos.y < 185);
@@ -8950,15 +8993,18 @@ document.addEventListener("keydown", function(e){
     "aku janji nggak nakal, keluarin aku plissss"
   ];
   function plead(){
+    /* Mohon-mohonnya cuma buat admin yang lagi buka panel Admin;
+       di web publik Lovy sembunyi total, nggak bersuara sama sekali. */
+    if (!caged || !adminOpen()) return;
+    pinToCage();
     setExpr("sad");
     say(pick(pleadLines), 3400);
-    squashVel -= 0.12;
   }
   function syncAdminUI(){
     var t = $("lovyToggle"), st = $("lovyAdminStatusText"), pill = $("lovyAdminStatusPill");
     if (t) t.checked = !caged;
     if (st) st.textContent = caged
-      ? "Lovy lagi dikandangin. Dia sedih dan mohon-mohon terus."
+      ? "Lovy lagi dikandangin — diam di kandangnya di sini, sembunyi total dari web publik. Dia sedih dan mohon-mohon terus ke admin."
       : "Lovy bebas keliling web nemenin buyer.";
     if (pill){
       pill.textContent = caged ? "Status: lagi dikandangin" : "Status: bebas";
@@ -8968,16 +9014,18 @@ document.addEventListener("keydown", function(e){
     if (wb) wb.textContent = wandering ? "Berhenti jalan-jalan" : "Suruh jalan-jalan";
   }
   function setCaged(on, silent){
-    if (on === caged && !silent){ syncAdminUI(); return; }
+    if (on === caged && !silent){ syncVisibility(); syncAdminUI(); return; }
     caged = on;
     cage.classList.toggle("on", on);
     clearInterval(pleadTimer);
+    clearTimeout(wanderTimer);
     clearGuide();
+    closeMenu();
     wandering = false;
+    if (on) pinToCage();
+    syncVisibility();
     syncAdminUI();
     if (on){
-      var c = cornerPos();
-      flyTo(c.x, c.y);
       setExpr("sad");
       if (!silent) setTimeout(function(){ if (caged) say("yah… aku dikandangin. Keluarin aku plissss", 4200); }, 450);
       pleadTimer = setInterval(function(){
@@ -8997,12 +9045,48 @@ document.addEventListener("keydown", function(e){
       }, 1600);
     }
   }
+  /* Sapaan pembuka, ditahan sampai status kandang tersimpan kebaca
+     biar Lovy yang lagi dikandangin nggak sempat nongol di publik. */
+  function opening(){
+    if (greeted || !settingsKnown) return;
+    greeted = true;
+    syncVisibility();
+    if (caged){
+      pinToCage();
+      setExpr("sad");
+      clearInterval(pleadTimer);
+      pleadTimer = setInterval(function(){
+        if (caged && !document.hidden) plead();
+      }, 7000);
+      plead();
+      return;
+    }
+    setExpr("happy", 2800);
+    say("haii akak, aku Lovy ♥ Ketuk aku, aku anterin keliling web", 4400);
+    burst(8);
+  }
   /* Dipanggil applyShopSettings tiap setting dimuat/disimpan. */
   window.lovySyncCaged = function(){
+    settingsKnown = true;
     var want = !!(typeof shopSettings !== "undefined" && shopSettings.lovyCaged);
     if (want !== caged) setCaged(want, false);
-    else syncAdminUI();
+    else { syncVisibility(); syncAdminUI(); }
+    if (!greeted) setTimeout(opening, 400);
   };
+  /* Panel Admin dibuka/ditutup: kandang cuma kelihatan selama panel
+     terbuka. Tutup panel (ke web publik) = Lovy langsung sembunyi
+     total; buka lagi = dia masih diam di kandangnya, mohon-mohon. */
+  var adminOverlayEl = $("adminOverlay");
+  if (adminOverlayEl && "MutationObserver" in window){
+    new MutationObserver(function(){
+      syncVisibility();
+      if (caged && adminOpen()){
+        pinToCage();
+        setExpr("sad");
+        plead();
+      }
+    }).observe(adminOverlayEl, { attributes:true, attributeFilter:["class"] });
+  }
   var toggle = $("lovyToggle");
   if (toggle) toggle.addEventListener("change", function(){
     setCaged(!toggle.checked, false);
@@ -9054,7 +9138,8 @@ document.addEventListener("keydown", function(e){
     try { lovy.setPointerCapture(e.pointerId); } catch (err) {}
     clearTimeout(wanderTimer);
     drag = { id:e.pointerId, sx:e.clientX, sy:e.clientY, moved:0, lx:e.clientX, ly:e.clientY, vx:0, vy:0 };
-    if (!caged){ mode = "drag"; target = {x:pos.x,y:pos.y}; }
+    if (caged){ pinToCage(); setExpr("sad"); return; }
+    mode = "drag"; target = {x:pos.x,y:pos.y};
     setExpr("surprised", 8000);
     squashVel -= 0.16;
   });
@@ -9097,6 +9182,7 @@ document.addEventListener("keydown", function(e){
   lovy.addEventListener("keydown", function(e){
     if (e.key === "Enter" || e.key === " "){
       e.preventDefault();
+      if (caged){ pinToCage(); plead(); return; }
       setExpr("surprised", 8000);
       squashVel -= 0.16;
       setTimeout(function(){
@@ -9132,16 +9218,10 @@ document.addEventListener("keydown", function(e){
 
   /* pembuka sesuai status tersimpan */
   cage.classList.toggle("on", caged);
+  if (caged) pinToCage();
+  syncVisibility();
   syncAdminUI();
-  setTimeout(function(){
-    if (caged){ setExpr("sad"); plead();
-      pleadTimer = setInterval(function(){ if (caged && !document.hidden) plead(); }, 7000);
-      return;
-    }
-    setExpr("happy", 2800);
-    say("haii akak, aku Lovy ♥ Ketuk aku, aku anterin keliling web", 4400);
-    burst(8);
-  }, 700);
+  setTimeout(opening, 700);
 })();
 
 </script>
