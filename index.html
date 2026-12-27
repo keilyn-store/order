@@ -1028,8 +1028,71 @@ body:has(.overlay.show) .chat-fab{opacity:0;pointer-events:none}
 .doodle-layer{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100vw);z-index:0;pointer-events:none;overflow:hidden}
 .doodle-layer img{position:absolute;display:block;filter:drop-shadow(0 5px 7px rgba(198,100,170,.28));animation:doodleFloat 5.5s ease-in-out infinite alternate}
 @keyframes doodleFloat{from{transform:translateY(0) rotate(var(--r,0deg))}to{transform:translateY(-6px) rotate(calc(var(--r,0deg) + 3deg))}}
-.logo-wrap .heart img{width:27px;height:27px;object-fit:contain;animation:none;border:none;box-shadow:none;cursor:default}
+.logo-wrap .heart img{width:34px;height:34px;object-fit:contain;animation:none;border:none;box-shadow:none;cursor:default;filter:drop-shadow(0 4px 7px rgba(217,79,140,.45))}
 @media (prefers-reduced-motion:reduce){.doodle-layer img{animation:none}}
+
+/* ---------- Lovy maskot hati pink-biru (live) ---------- */
+#lovyWrap{position:fixed;left:0;top:0;z-index:71;width:112px;height:112px;pointer-events:none;will-change:transform}
+#lovyBubble{position:absolute;left:50%;bottom:calc(100% - 6px);transform:translate(calc(-50% + var(--bx,0px)),8px) scale(.9);width:max-content;max-width:236px;background:#fff;color:#43304a;font-weight:700;font-size:13.5px;line-height:1.45;padding:10px 14px;border-radius:18px;text-align:center;box-shadow:0 14px 30px rgba(150,70,110,.30);border:1.5px solid #f3c9da;opacity:0;transition:opacity .22s,transform .25s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+#lovyBubble.show{opacity:1;transform:translate(calc(-50% + var(--bx,0px)),0) scale(1)}
+#lovyBubble::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+#lovyBubble.flip{bottom:auto;top:calc(100% - 2px)}
+#lovyBubble.flip::after{top:auto;bottom:100%;border-top:0;border-bottom:8px solid #fff}
+#lovy{width:100%;height:100%;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 14px 18px rgba(199,93,140,.42));will-change:transform;background:none;border:0;padding:0}
+#lovy:active{cursor:grabbing}
+#lovy svg{width:100%;height:100%;display:block;overflow:visible}
+.lovy-particle{position:fixed;z-index:70;pointer-events:none;font-weight:900;line-height:1}
+#lovy .tear{opacity:0;transition:opacity .25s}
+#lovy[data-expr="sad"] .tear{opacity:1;animation:lovyTear 1.6s ease-in infinite}
+@keyframes lovyTear{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+#lovy .eyes-normal,#lovy .eyes-happy,#lovy .eyes-love,#lovy .eyes-sad,#lovy .eyes-surprised,#lovy .mouth-normal,#lovy .mouth-happy,#lovy .mouth-sad,#lovy .mouth-love,#lovy .mouth-surprised,#lovy .brows-sad,#lovy .brows-surprised{transition:opacity .12s}
+#lovy:not([data-expr="normal"]) .eyes-normal,#lovy:not([data-expr="normal"]) .mouth-normal,#lovy:not([data-expr="happy"]) .eyes-happy,#lovy:not([data-expr="happy"]) .mouth-happy,#lovy:not([data-expr="love"]) .eyes-love,#lovy:not([data-expr="love"]) .mouth-love,#lovy:not([data-expr="sad"]) .eyes-sad,#lovy:not([data-expr="sad"]) .mouth-sad,#lovy:not([data-expr="sad"]) .brows-sad,#lovy:not([data-expr="surprised"]) .eyes-surprised,#lovy:not([data-expr="surprised"]) .mouth-surprised,#lovy:not([data-expr="surprised"]) .brows-surprised{opacity:0}
+#lovy .arm-l,#lovy .arm-r{transition:transform .25s;transform-box:fill-box;transform-origin:center}
+#lovy[data-expr="happy"] .arm-l{transform:rotate(-30deg) translateY(-4px)}
+#lovy[data-expr="happy"] .arm-r{transform:rotate(30deg) translateY(-4px)}
+#lovy[data-expr="love"] .arm-l{transform:rotate(-16deg)}
+#lovy[data-expr="love"] .arm-r{transform:rotate(16deg)}
+#lovy[data-expr="sad"] .arm-l{transform:rotate(14deg) translateY(5px)}
+#lovy[data-expr="sad"] .arm-r{transform:rotate(-14deg) translateY(5px)}
+#lovy[data-expr="surprised"] .arm-l{transform:rotate(-52deg) translateY(-9px)}
+#lovy[data-expr="surprised"] .arm-r{transform:rotate(52deg) translateY(-9px)}
+#lovyCage{position:absolute;inset:-16px -12px -10px;pointer-events:none;opacity:0;transform:scale(1.12);transition:opacity .35s,transform .35s cubic-bezier(.34,1.4,.64,1)}
+#lovyCage.on{opacity:1;transform:scale(1)}
+#lovyCage .bars{position:absolute;inset:22px 4px 0;border:3px solid #8d7b96;border-radius:18px 18px 12px 12px;background:repeating-linear-gradient(90deg,transparent 0 17px,rgba(141,123,150,.95) 17px 21px)}
+#lovyCage .bars::before{content:"";position:absolute;left:-3px;right:-3px;top:38%;height:4px;background:#8d7b96}
+#lovyCage .roof{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#8d7b96;color:#fff;font-weight:800;font-size:11.5px;border-radius:999px;padding:6px 13px;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+#lovyCage .lock{position:absolute;right:-4px;bottom:26px;width:30px;height:30px;border-radius:10px;background:linear-gradient(180deg,#ffd97a,#f0b93e);display:grid;place-items:center;box-shadow:0 8px 16px rgba(0,0,0,.25)}
+#lovyCage .lock svg{width:17px;height:17px}
+.lovy-target{position:relative;z-index:5;outline:3px solid #e7548c!important;outline-offset:4px;border-radius:22px;animation:lovyPulse 1s ease-in-out infinite}
+@keyframes lovyPulse{0%,100%{box-shadow:0 0 0 0 rgba(231,84,140,.45)}50%{box-shadow:0 0 0 12px rgba(231,84,140,0)}}
+#lovyArrow{position:fixed;z-index:72;pointer-events:none;background:#43304a;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:8px 14px;transform:translate(-50%,-100%);opacity:0;transition:opacity .25s;box-shadow:0 10px 22px rgba(0,0,0,.25);white-space:nowrap}
+#lovyArrow.show{opacity:1;animation:lovyBob .8s ease-in-out infinite}
+@keyframes lovyBob{0%,100%{margin-top:0}50%{margin-top:-7px}}
+#lovyMenuOverlay{z-index:74}
+.lovy-menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.lovy-menu-item{display:flex;gap:12px;align-items:center;text-align:left;background:#fff3f8;border:1.5px solid #f3c9da;border-radius:19px;padding:14px;color:#43304a;min-height:72px;font-family:inherit}
+.lovy-menu-item:active{transform:scale(.97)}
+.lovy-menu-item:nth-child(even){background:#f2faff}
+.lovy-menu-item .ic{width:42px;height:42px;border-radius:14px;background:#fff;display:grid;place-items:center;color:#e7548c;flex:0 0 auto;box-shadow:0 5px 12px rgba(199,93,140,.14)}
+.lovy-menu-item:nth-child(even) .ic{color:#3d8fd1}
+.lovy-menu-item b{display:block;font-size:15px}.lovy-menu-item small{color:#7d6b84;font-weight:600;line-height:1.35;display:block}
+.lovy-ask-label{font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#e7548c;margin:20px 0 10px}
+.lovy-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lovy-chip{border:1.5px solid #f3c9da;background:#fff;border-radius:999px;padding:10px 14px;font-weight:700;font-size:13.5px;color:#43304a;min-height:42px;font-family:inherit}
+.lovy-chip:active{transform:scale(.95)}
+.lovy-admin-row{display:flex;align-items:center;gap:14px;background:#fff3f8;border:1.5px solid #f3c9da;border-radius:20px;padding:16px;margin:14px 0 4px}
+.lovy-admin-row b{display:block;font-size:16px}.lovy-admin-row span{color:#7d6b84;font-weight:600;font-size:13.5px;line-height:1.45;display:block}
+.lovy-switch{margin-left:auto;position:relative;width:66px;height:38px;flex:0 0 auto}
+.lovy-switch input{position:absolute;inset:0;margin:0;cursor:pointer;appearance:none;-webkit-appearance:none;border:0;border-radius:999px;background:#cbb8c6;transition:background .25s}
+.lovy-switch input::after{content:"♥";position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.22);transition:transform .25s cubic-bezier(.34,1.56,.64,1);display:grid;place-items:center;color:#e7548c;font-size:14px}
+.lovy-switch input:checked{background:linear-gradient(90deg,#ff8fb8,#7cc7ff)}
+.lovy-switch input:checked::after{transform:translateX(28px)}
+.lovy-switch input:focus-visible{outline:3px solid #7cc7ff;outline-offset:2px}
+.lovy-status-pill{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;border-radius:999px;padding:5px 11px;background:#e4f6ec;color:#2e9e6b}
+.lovy-status-pill.caged{background:#efe7f2;color:#6d5878}
+.lovy-admin-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:560px){#lovyWrap{width:100px;height:100px}.lovy-menu-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#lovyArrow.show,.lovy-target{animation:none}}
 </style>
 </head>
 <body>
@@ -1458,6 +1521,123 @@ buy what makes your heart happy 🍓✨</div>
   </nav>
 </div>
 
+
+<div id="lovyArrow" aria-hidden="true">di sini akak ↓</div>
+<div id="lovyWrap">
+  <div id="lovyBubble" role="status" aria-live="polite"></div>
+  <div id="lovyCage" aria-hidden="true">
+    <div class="roof">lagi dikandangin</div>
+    <div class="bars"></div>
+    <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="#7a5510" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2" fill="#ffe9a8"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  </div>
+  <div id="lovy" data-expr="normal" role="button" tabindex="0" aria-label="Lovy, maskot hati keilyn kawai store. Ketuk untuk membuka menu bantuan.">
+<svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="lovyHeartGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffb3cd"/>
+          <stop offset="45%" stop-color="#ff8fb8"/>
+          <stop offset="78%" stop-color="#b7a6f2"/>
+          <stop offset="100%" stop-color="#7cc7ff"/>
+        </linearGradient>
+        <radialGradient id="lovyCheekGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff6fa5" stop-opacity=".75"/>
+          <stop offset="100%" stop-color="#ff6fa5" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- kaki -->
+      <ellipse cx="76" cy="182" rx="15" ry="8" fill="#7cc7ff"/>
+      <ellipse cx="124" cy="182" rx="15" ry="8" fill="#ff8fb8"/>
+      <!-- lengan -->
+      <g class="arm-l"><ellipse cx="30" cy="112" rx="16" ry="10" fill="#ff8fb8" transform="rotate(30 30 112)"/></g>
+      <g class="arm-r"><ellipse cx="170" cy="112" rx="16" ry="10" fill="#7cc7ff" transform="rotate(-30 170 112)"/></g>
+      <!-- badan hati -->
+      <path d="M100 178C46 138 24 108 24 76 24 46 44 28 66 28c15 0 27 8 34 20 7-12 19-20 34-20 22 0 42 18 42 48 0 32-22 62-76 102Z"
+        fill="url(#lovyHeartGrad)" stroke="rgba(255,255,255,.8)" stroke-width="3"/>
+      <!-- kilau -->
+      <ellipse cx="58" cy="58" rx="17" ry="10" fill="#fff" opacity=".65" transform="rotate(-26 58 58)"/>
+      <circle cx="140" cy="50" r="5" fill="#fff" opacity=".55"/>
+      <!-- pita -->
+      <g transform="translate(142 34) rotate(16)">
+        <path d="M0 0-17-10v20Z" fill="#fff"/><path d="M0 0 17-10v20Z" fill="#dff2ff"/>
+        <circle cx="0" cy="0" r="6" fill="#e7548c"/>
+      </g>
+      <!-- pipi -->
+      <ellipse cx="56" cy="104" rx="15" ry="10" fill="url(#lovyCheekGrad)"/>
+      <ellipse cx="144" cy="104" rx="15" ry="10" fill="url(#lovyCheekGrad)"/>
+      <!-- alis sedih -->
+      <g class="brows-sad" fill="none" stroke="#43304a" stroke-width="4.5" stroke-linecap="round">
+        <path d="M62 74l20 7"/><path d="M138 74l-20 7"/>
+      </g>
+      <!-- alis kaget: naik tinggi -->
+      <g class="brows-surprised" fill="none" stroke="#43304a" stroke-width="4.5" stroke-linecap="round">
+        <path d="M60 70Q74 60 88 70"/><path d="M112 70Q126 60 140 70"/>
+      </g>
+      <!-- mata normal -->
+      <g class="eyes-normal">
+        <g class="pupil" id="lovyPupilL"><ellipse cx="74" cy="94" rx="8.5" ry="11.5" fill="#43304a"/><circle cx="77" cy="89" r="3.2" fill="#fff"/><circle cx="71" cy="98" r="1.6" fill="#fff" opacity=".9"/></g>
+        <g class="pupil" id="lovyPupilR"><ellipse cx="126" cy="94" rx="8.5" ry="11.5" fill="#43304a"/><circle cx="129" cy="89" r="3.2" fill="#fff"/><circle cx="123" cy="98" r="1.6" fill="#fff" opacity=".9"/></g>
+      </g>
+      <g class="eyes-happy" fill="none" stroke="#43304a" stroke-width="5.5" stroke-linecap="round">
+        <path d="M62 98Q74 84 86 98"/><path d="M114 98Q126 84 138 98"/>
+      </g>
+      <g class="eyes-love" fill="#e7548c">
+        <path d="M74 104c-9-7-13-11-13-16a7 7 0 0 1 13-4 7 7 0 0 1 13 4c0 5-4 9-13 16Z"/>
+        <path d="M126 104c-9-7-13-11-13-16a7 7 0 0 1 13-4 7 7 0 0 1 13 4c0 5-4 9-13 16Z"/>
+      </g>
+      <g class="eyes-sad">
+        <ellipse cx="74" cy="96" rx="8" ry="10" fill="#43304a"/><ellipse cx="126" cy="96" rx="8" ry="10" fill="#43304a"/>
+        <circle cx="77" cy="91" r="3" fill="#fff"/><circle cx="129" cy="91" r="3" fill="#fff"/>
+        <path class="tear" d="M58 104c4 6 4 10 0 13-4-3-4-7 0-13Z" fill="#7cc7ff"/>
+      </g>
+      <!-- mata kaget: melotot, pupil kecil -->
+      <g class="eyes-surprised">
+        <ellipse cx="74" cy="94" rx="11.5" ry="13.5" fill="#fff" stroke="#43304a" stroke-width="3"/>
+        <ellipse cx="126" cy="94" rx="11.5" ry="13.5" fill="#fff" stroke="#43304a" stroke-width="3"/>
+        <circle cx="74" cy="96" r="4.6" fill="#43304a"/><circle cx="126" cy="96" r="4.6" fill="#43304a"/>
+        <circle cx="72.4" cy="94.2" r="1.5" fill="#fff"/><circle cx="124.4" cy="94.2" r="1.5" fill="#fff"/>
+      </g>
+      <!-- mulut -->
+      <path class="mouth-normal" d="M90 112Q100 120 110 112" fill="none" stroke="#43304a" stroke-width="4.5" stroke-linecap="round"/>
+      <g class="mouth-happy">
+        <path d="M84 110Q100 132 116 110Q100 118 84 110Z" fill="#8c2f56"/>
+        <path d="M92 120Q100 126 108 120Q100 123 92 120Z" fill="#ff9dbd"/>
+      </g>
+      <path class="mouth-sad" d="M89 122Q100 113 111 122" fill="none" stroke="#43304a" stroke-width="4.5" stroke-linecap="round"/>
+      <path class="mouth-love" d="M100 122c-8-6-11-9.5-11-13.5a6 6 0 0 1 11-3.4 6 6 0 0 1 11 3.4c0 4-3 7.5-11 13.5Z" fill="#e7548c"/>
+      <!-- mulut kaget: O kecil -->
+      <g class="mouth-surprised">
+        <ellipse cx="100" cy="117" rx="7.5" ry="9.5" fill="#8c2f56"/>
+        <ellipse cx="100" cy="121.5" rx="4.2" ry="3.4" fill="#ff9dbd"/>
+      </g>
+    </svg>
+  </div>
+</div>
+<div class="overlay" id="lovyMenuOverlay" role="dialog" aria-modal="true" aria-label="Menu bantuan Lovy">
+  <div class="sheet">
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <div><h3 style="margin:0 0 5px">Haii, mau dibantu apa?</h3><p class="sub" style="margin:0 0 18px">Pilih aja akak, nanti aku anterin langsung ke tombolnya.</p></div>
+      <button class="add-btn" type="button" id="lovyMenuClose" aria-label="Tutup menu Lovy" style="margin-left:auto">×</button>
+    </div>
+    <div class="lovy-menu-grid">
+      <button class="lovy-menu-item" type="button" data-lovy-guide="cek"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span><b>Cek Akun</b><small>Status &amp; tanggal expired</small></span></button>
+      <button class="lovy-menu-item" type="button" data-lovy-guide="garansi"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Klaim Garansi</b><small>Akun bermasalah? Sini</small></span></button>
+      <button class="lovy-menu-item" type="button" data-lovy-guide="guide"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></span><span><b>Guide</b><small>Cara order step by step</small></span></button>
+      <button class="lovy-menu-item" type="button" data-lovy-guide="promo"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l9 9-8 8Z"/><circle cx="8" cy="9" r="1.8"/></svg></span><span><b>Promo &amp; Loyalty</b><small>Stamp, voucher, app gratis</small></span></button>
+      <button class="lovy-menu-item" type="button" data-lovy-guide="chat"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><span><b>Chat Admin</b><small>Tanya langsung ke admin</small></span></button>
+      <button class="lovy-menu-item" type="button" data-lovy-guide="katalog"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><span><b>Lihat Pricelist</b><small>App premium &amp; variannya</small></span></button>
+    </div>
+    <div class="lovy-ask-label">Tanya cepat ke Lovy</div>
+    <div class="lovy-chips">
+      <button class="lovy-chip" type="button" data-lovy-ask="varian">Beda varian apa?</button>
+      <button class="lovy-chip" type="button" data-lovy-ask="loyalty">Loyalty gimana?</button>
+      <button class="lovy-chip" type="button" data-lovy-ask="expired">Cek expired</button>
+      <button class="lovy-chip" type="button" data-lovy-ask="stok">Stok aman?</button>
+      <button class="lovy-chip" type="button" data-lovy-ask="payment">Bayar gimana?</button>
+      <button class="lovy-chip" type="button" data-lovy-ask="promo">Ada promo?</button>
+    </div>
+  </div>
+</div>
+
 <button class="chat-fab" id="chatFab" type="button" aria-label="Chat admin keilyn di web">
   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>
   Chat Admin<span class="cf-badge" id="chatFabBadge">0</span>
@@ -1811,6 +1991,23 @@ buy what makes your heart happy 🍓✨</div>
       <h3 style="font-size:16px">🏪 Setting toko</h3>
       <p class="sub">WA, link testi, status kedai, payment, sosmed &amp; semua wording diatur di sini. Tap <b>Simpan Setting</b> biar tersimpan permanen di Supabase dan dipakai semua pengunjung ♡</p>
       <div class="set-status" id="shopSettingStatus" role="status">Memuat setting toko…</div>
+      <h3 style="font-size:16px" class="set-sec">💗 Maskot Lovy</h3>
+      <div class="lovy-admin-row">
+        <div>
+          <b>Maskot Lovy</b>
+          <span id="lovyAdminStatusText">Lovy bebas keliling web nemenin buyer.</span>
+          <span class="lovy-status-pill" id="lovyAdminStatusPill">Status: bebas</span>
+        </div>
+        <label class="lovy-switch" aria-label="Nyalakan atau kandangin maskot Lovy">
+          <input type="checkbox" id="lovyToggle" checked aria-label="Maskot Lovy aktif — matikan untuk mengandangin">
+        </label>
+      </div>
+      <div class="lovy-admin-actions">
+        <button class="btn btn-ghost" type="button" id="lovyCallBtn">Panggil Lovy</button>
+        <button class="btn btn-ghost" type="button" id="lovyWanderBtn">Suruh jalan-jalan</button>
+      </div>
+      <p class="sub" style="margin-top:10px">Matikan toggle buat ngandangin Lovy — dia bakal sedih dan mohon-mohon, nyalakan lagi buat ngeluarin dia. Pilihan ini langsung tersimpan buat semua pengunjung.</p>
+
 
       <h3 style="font-size:16px" class="set-sec">🕐 Status kedai &amp; jam buka</h3>
       <div class="field"><label for="setMode">Status kedai</label>
@@ -5943,6 +6140,7 @@ var SHOP_DEFAULT = {
   jamBuka: "00:00",
   jamTutup: "23:59",
   jamLabel: "almost 24/7 ♡",
+  lovyCaged: false,
   payments: { "QRIS": true, "DANA": true, "SeaBank": true, "Blu BCA": true, "ShopeePay": true, "GoPay": true },
   sosmed: {
     x: "https://x.com/YAPPJER",
@@ -5991,6 +6189,7 @@ function normalizeShopSettings(raw){
   out.jamTutup = cleanJam(raw.jamTutup, d.jamTutup);
   if (typeof raw.jamLabel === "string" && raw.jamLabel.trim())
     out.jamLabel = raw.jamLabel.trim().slice(0, 80);
+  if (typeof raw.lovyCaged === "boolean") out.lovyCaged = raw.lovyCaged;
   if (raw.payments && typeof raw.payments === "object"){
     PAYMENT_ALL.forEach(function(p){
       if (typeof raw.payments[p] === "boolean") out.payments[p] = raw.payments[p];
@@ -6161,6 +6360,7 @@ function applyShopSettings(){
     if (opts.indexOf(cur) === -1 && opts.length) sel.value = opts[0];
   }
   renderInfoList();
+  if (typeof lovySyncCaged === "function") lovySyncCaged();
   var cap = $("testiCaption");
   if (cap && typeof testiCaptionText === "function" &&
       (!cap.value || cap.value === cap.dataset.auto)) refreshTestiCaption();
@@ -6198,6 +6398,14 @@ function fillShopSettingForm(){
   document.querySelectorAll("[data-wording]").forEach(function(ta){
     ta.value = st.wording[ta.dataset.wording] || "";
   });
+  var lt = $("lovyToggle");
+  if (lt) lt.checked = !st.lovyCaged;
+  var ls = $("lovyAdminStatusText"), lp = $("lovyAdminStatusPill");
+  if (ls) ls.textContent = st.lovyCaged
+    ? "Lovy lagi dikandangin. Dia sedih dan mohon-mohon terus."
+    : "Lovy bebas keliling web nemenin buyer.";
+  if (lp){ lp.textContent = st.lovyCaged ? "Status: lagi dikandangin" : "Status: bebas";
+    lp.classList.toggle("caged", !!st.lovyCaged); }
 }
 function collectShopSettingForm(){
   var payments = {};
@@ -6216,6 +6424,7 @@ function collectShopSettingForm(){
     jamBuka: $("setJamBuka").value,
     jamTutup: $("setJamTutup").value,
     jamLabel: $("setJamLabel").value,
+    lovyCaged: $("lovyToggle") ? !$("lovyToggle").checked : false,
     payments: payments,
     sosmed: {
       x: $("setSosX").value, x2: $("setSosX2").value,
@@ -8319,6 +8528,621 @@ document.addEventListener("keydown", function(e){
   if ($("chatOverlay").classList.contains("show")) closeBuyerChat();
   if ($("guideOverlay").classList.contains("show")) closeGuide();
 });
+
+
+/* ================= Lovy maskot hati — live di web Keilyn =================
+   Baca data asli web: CATALOG, cart, loyalty, payment & setting toko.
+   Toggle kandangin di Admin > Setting tersimpan di site_settings
+   baris 'shop' (shopSettings.lovyCaged), sama kayak setting lain. */
+(function(){
+  var wrap = $("lovyWrap"), lovy = $("lovy"), bubble = $("lovyBubble"),
+      cage = $("lovyCage"), arrow = $("lovyArrow"), menu = $("lovyMenuOverlay");
+  if (!wrap || !lovy) return;
+  var pupilL = document.getElementById("lovyPupilL"), pupilR = document.getElementById("lovyPupilR");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function msize(){ return wrap.offsetWidth || 100; }
+  function appBox(){
+    var app = document.querySelector(".app");
+    var r = app ? app.getBoundingClientRect() : { left:0, right:window.innerWidth };
+    return { left: Math.max(0, r.left), right: Math.min(window.innerWidth, r.right) };
+  }
+  function cornerPos(){
+    var b = appBox(), half = msize()/2;
+    return { x: b.left + half + 8, y: window.innerHeight - half - 176 };
+  }
+  var pos = cornerPos(), target = { x:pos.x, y:pos.y }, vel = { x:0, y:0 };
+  var mode = "idle", squash = 0, squashVel = 0;
+  var pointer = { x:window.innerWidth/2, y:200, seen:false };
+  var exprTimer = null, bubbleTimer = null, pleadTimer = null, wanderTimer = null, guideTimer = null;
+  var caged = !!(typeof shopSettings !== "undefined" && shopSettings.lovyCaged);
+  var wandering = false, lastPage = (typeof currentPage !== "undefined" ? currentPage : 0);
+  var followSeq = 0, t0 = performance.now();
+  function clampPos(p){
+    var half = msize()/2, b = appBox();
+    p.x = Math.max(b.left + half - 14, Math.min(b.right - half + 14, p.x));
+    p.y = Math.max(half - 4, Math.min(window.innerHeight - half + 10, p.y));
+    return p;
+  }
+  function flyTo(x,y){ target = clampPos({x:x,y:y}); mode = "fly"; }
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function say(text, ms){
+    bubble.textContent = text;
+    bubble.classList.add("show");
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(function(){ bubble.classList.remove("show"); }, ms || 3000);
+  }
+  function setExpr(name, holdMs){
+    lovy.setAttribute("data-expr", name);
+    clearTimeout(exprTimer);
+    if (name !== "normal" && name !== "sad"){
+      exprTimer = setTimeout(function(){
+        if (lovy.getAttribute("data-expr") === name) setExpr(caged ? "sad" : "normal");
+      }, holdMs || 2400);
+    }
+  }
+  function burst(n){
+    if (reduced) return;
+    for (var k=0;k<n;k++){
+      var p = document.createElement("span");
+      p.className = "lovy-particle";
+      p.textContent = pick(["♥","✦","♥"]);
+      p.style.left = pos.x+"px"; p.style.top = (pos.y - msize()*0.3)+"px";
+      p.style.fontSize = (13+Math.random()*15)+"px";
+      p.style.color = pick(["#e7548c","#ff8fb8","#3d8fd1","#7cc7ff"]);
+      document.body.appendChild(p);
+      var ang = -Math.PI/2 + (Math.random()-0.5)*1.9, dist = 55+Math.random()*85;
+      var dx = Math.cos(ang)*dist, dy = Math.sin(ang)*dist - 26;
+      p.animate([
+        { transform:"translate(-50%,-50%) scale(.6)", opacity:1 },
+        { transform:"translate(calc(-50% + "+dx+"px), calc(-50% + "+dy+"px)) scale(1.15) rotate("+((Math.random()-0.5)*70)+"deg)", opacity:0 }
+      ], { duration:800+Math.random()*420, easing:"cubic-bezier(.22,.8,.36,1)" }).onfinish =
+        (function(el){ return function(){ el.remove(); }; })(p);
+    }
+  }
+  function stamps(){
+    var el = $("loyalCount");
+    var n = el ? parseInt(el.textContent, 10) : 0;
+    return isNaN(n) ? 0 : n;
+  }
+  function cartQty(){ return (typeof cartCount === "function") ? cartCount() : 0; }
+  function pageLine(i){
+    var st = stamps(), q = cartQty();
+    if (i === 0) return pick(["balik ke beranda~ mau cari app apa?","haii, ketuk aku kalau mau dianterin yaa"]);
+    if (i === 1) return "ini pricelist-nya! Bingung beda varian? Ketuk app-nya, aku jelasin";
+    if (i === 2) return q > 0
+      ? "keranjangmu ada " + q + " item. Isi form terus checkout yaa, admin cek stok dulu sebelum bayar"
+      : "keranjangmu masih kosong akak. Yuk lihat pricelist, aku anterin";
+    if (i === 3) return st > 0
+      ? "stamp kamu " + st + " dari 8" + (st >= 8 ? " — full! Pilih 1 app gratisnya yaa" : st >= 4 ? " — sudah bisa tukar voucher diskon 10% loh" : " — " + (8-st) + " lagi gratis app, semangat!")
+      : "loyalty-nya gratis akak: 4 stamp diskon 10%, 8 stamp pilih 1 app gratis";
+    if (i === 4) return "akun bermasalah? Isi warranty form di sini, admin bantu sampai beres";
+    return "ini info toko: kontak, payment, sama syaratnya ada di sini akak";
+  }
+  function followPage(i){
+    var seq = ++followSeq;
+    clearGuide();
+    if (caged){
+      setExpr("sad");
+      say(pick(["keluarin aku plissss","aku mau ikut pindah menu… keluarin aku plissss","jangan tinggalin aku di kandang…"]), 3000);
+      return;
+    }
+    if (mode === "drag") return;
+    /* Pindah menu: sedih takut ditinggal dulu, terbang ngikut,
+       baru seneng lagi setelah sampai menu baru. */
+    var b = appBox(), c = cornerPos();
+    flyTo(Math.min(b.right - 80, b.left + (b.right-b.left)*0.72), Math.max(150, c.y - 140));
+    setExpr("sad");
+    say("jangan tinggalin akuuu~", 1700);
+    setTimeout(function(){
+      if (seq !== followSeq) return;
+      if (caged){ setExpr("sad"); return; }
+      setExpr("happy", 2800);
+      if (mode !== "drag"){ var c2 = cornerPos(); flyTo(c2.x, c2.y); }
+      say(pageLine(i), 3400);
+    }, 1150);
+  }
+  function frame(now){
+    var t = (now - t0)/1000, half = msize()/2;
+    if (typeof currentPage !== "undefined" && currentPage !== lastPage){
+      lastPage = currentPage;
+      followPage(currentPage);
+    }
+    if (mode === "free" && !caged){
+      pos.x += vel.x; pos.y += vel.y;
+      vel.x *= 0.94; vel.y *= 0.94; vel.y += 0.05;
+      var b = appBox();
+      if (pos.x < b.left + half - 14){ pos.x = b.left + half - 14; vel.x = Math.abs(vel.x)*0.7; squashVel -= 0.15; }
+      if (pos.x > b.right - half + 14){ pos.x = b.right - half + 14; vel.x = -Math.abs(vel.x)*0.7; squashVel -= 0.15; }
+      if (pos.y < half - 4){ pos.y = half - 4; vel.y = Math.abs(vel.y)*0.7; squashVel -= 0.15; }
+      if (pos.y > window.innerHeight - half + 10){ pos.y = window.innerHeight - half + 10; vel.y = -Math.abs(vel.y)*0.7; squashVel -= 0.18; }
+      if (Math.hypot(vel.x, vel.y) < 0.55){ mode = "idle"; target = {x:pos.x,y:pos.y}; }
+    } else {
+      var stiff = mode === "drag" ? 0.22 : (mode === "fly" ? 0.05 : 0.03);
+      var damp = mode === "drag" ? 0.62 : 0.80;
+      vel.x += (target.x - pos.x)*stiff;
+      vel.y += (target.y - pos.y)*stiff;
+      vel.x *= damp; vel.y *= damp;
+      pos.x += vel.x; pos.y += vel.y;
+      clampPos(pos);
+      if (mode === "fly" && Math.hypot(target.x-pos.x, target.y-pos.y) < 12 && Math.hypot(vel.x, vel.y) < 1.4){
+        mode = wandering && !caged ? "wander" : "idle";
+        if (mode === "wander") scheduleWander(1500);
+      }
+    }
+    squashVel += (-squash*0.16 - squashVel*0.14);
+    squash += squashVel;
+    var speed = Math.hypot(vel.x, vel.y);
+    var stretch = Math.min(0.15, speed*0.008);
+    var bob = reduced ? 0 : Math.sin(t*(caged?1.4:2.1))*(caged?2.5:7);
+    var breathe = reduced ? 0 : Math.sin(t*2.8)*0.015;
+    var sx = 1 - squash + stretch*0.4 + breathe;
+    var sy = 1 + squash + stretch - breathe;
+    var lean = Math.max(-15, Math.min(15, vel.x*1.4));
+    var droop = caged ? Math.sin(t*1.4)*2.5 : 0;
+    wrap.style.transform = "translate("+(pos.x-half)+"px,"+(pos.y-half+bob)+"px)";
+    lovy.style.transform = "scale("+sx.toFixed(3)+","+sy.toFixed(3)+") rotate("+(lean+droop).toFixed(2)+"deg)";
+    bubble.classList.toggle("flip", pos.y < 185);
+    var bw = bubble.offsetWidth || 200, bx = 0;
+    if (pos.x - bw/2 < 8) bx = 8 - (pos.x - bw/2);
+    else if (pos.x + bw/2 > window.innerWidth - 8) bx = (window.innerWidth-8) - (pos.x + bw/2);
+    bubble.style.setProperty("--bx", bx.toFixed(0)+"px");
+    if (pointer.seen && !caged && pupilL && pupilR){
+      var dx = pointer.x-pos.x, dy = pointer.y-pos.y;
+      var d = Math.max(1, Math.hypot(dx,dy)), look = Math.min(6, d/28);
+      var tr = "translate("+((dx/d)*look).toFixed(1)+"px,"+((dy/d)*look*0.8).toFixed(1)+"px)";
+      pupilL.style.transform = tr; pupilR.style.transform = tr;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- anterin nunjuk tombol asli ---------- */
+  function clearGuide(){
+    document.querySelectorAll(".lovy-target").forEach(function(el){ el.classList.remove("lovy-target"); });
+    arrow.classList.remove("show");
+    clearTimeout(guideTimer);
+  }
+  function guideTarget(key){
+    if (key === "cek") return { page:0, el:$("cekAkunCode") ? $("cekAkunCode").closest(".form-card") : null,
+      line:"ini Cek Akun Saya! Masukin kode akses dari strukmu, email akun & sisa durasi langsung kelihatan" };
+    if (key === "garansi") return { page:4, el:$("warrantyBtn"),
+      line:"klaim garansi di sini akak. Isi form-nya, terkirim ke WhatsApp admin. Estimasi 1–3 hari, dibantu sampai beres" };
+    if (key === "promo") return { page:3, el:$("voucherCard"),
+      line:"promo loyalty di sini: 4 stamp tukar voucher diskon 10%, full 8 stamp pilih 1 app gratis. Voucher dari admin juga dipakai di keranjang yaa" };
+    if (key === "loyalty") return { page:3, el:$("loyalRegister"),
+      line:"daftar loyalty gratis di sini akak. Tiap order dibayar dapat 1 stamp, tunjukkan QR-nya ke admin yaa" };
+    if (key === "katalog" || key === "varian") return { page:1, el:$("catalog"),
+      line:"ini pricelist-nya. Ketuk nama app-nya, pilih varian — nanti aku jelasin bedanya, bukan cuma harganya" };
+    if (key === "payment") return cartQty() > 0
+      ? { page:2, el:$("checkoutBtn"), line:"checkout di sini akak. Admin konfirmasi stok dulu, jangan bayar sebelum dibalas yaa" }
+      : { page:0, el:$("payRow"), line:"payment yang aktif ada di sini. Detail nomor / QRIS dikirim admin setelah stok dikonfirmasi" };
+    if (key === "stok") return { page:1, el:$("catalog"),
+      line:"pilih app-nya di sini yaa. Stok selalu dikonfirmasi admin dulu sebelum kamu bayar, jadi aman" };
+    if (key === "expired") return guideTarget("cek");
+    return null;
+  }
+  function closeMenu(){ menu.classList.remove("show"); }
+  function guideTo(key){
+    closeMenu();
+    if (typeof closeVariantSheet === "function") closeVariantSheet();
+    if (typeof closeGuide === "function") closeGuide();
+    if (caged){ plead(); return; }
+    if (key === "chat"){
+      setExpr("happy", 2000);
+      say("chat admin di sini akak, tanya stok / varian / garansi langsung yaa", 3200);
+      if (typeof openBuyerChat === "function") openBuyerChat();
+      return;
+    }
+    if (key === "guide"){
+      setExpr("happy", 2000);
+      say("ini panduan ordernya, gampang kok akak", 3000);
+      if (typeof openGuide === "function") openGuide();
+      return;
+    }
+    var g = guideTarget(key);
+    if (!g || !g.el) return;
+    clearGuide();
+    followSeq++; /* anterin bukan pindah menu biasa */
+    if (typeof goTo === "function") goTo(g.page);
+    lastPage = g.page;
+    setExpr("happy", 2800);
+    say("sini akak, aku anterin~", 1500);
+    setTimeout(function(){
+      g.el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block:"center" });
+      setTimeout(function(){
+        var r = g.el.getBoundingClientRect();
+        g.el.classList.add("lovy-target");
+        arrow.textContent = "di sini akak ↓";
+        arrow.style.left = Math.max(70, Math.min(window.innerWidth-70, r.left + r.width/2)) + "px";
+        arrow.style.top = Math.max(56, r.top - 8) + "px";
+        arrow.classList.add("show");
+        var half = msize()/2, b = appBox();
+        flyTo(b.right - half - 10, Math.max(half+50, Math.min(window.innerHeight-half-176, r.top + 30)));
+        squashVel -= 0.18;
+        say(g.line, 5200);
+        burst(5);
+        guideTimer = setTimeout(clearGuide, 5600);
+      }, reduced ? 60 : 520);
+    }, 60);
+  }
+
+  /* ---------- kecerdasan: jawab dari data & aturan toko asli ---------- */
+  function variantExplain(appName, variantName){
+    var v = String(variantName || "").toLowerCase(), bits = [];
+    if (/1p1u/.test(v)) bits.push("1 profil khusus buat kamu di akun bersama — profilmu sendiri, tapi akunnya berbagi, kadang screen bisa penuh kalau semua nonton bareng");
+    else if (/1p2u/.test(v)) bits.push("1 profil dipakai berdua, lebih hemat tapi profilnya gantian sama satu orang lain");
+    else if (/semi private/.test(v)) bits.push("semi private, lebih lega daripada sharing biasa tapi belum full akun sendiri");
+    else if (/anti limit|anlim/.test(v)) bits.push("varian anti limit, lebih aman dari drama screen penuh / limit perangkat");
+    else if (/private/.test(v)) bits.push("private itu full punyamu sendiri, bebas atur, nggak berbagi sama siapa-siapa");
+    else if (/sharing/.test(v)) bits.push("sharing itu berbagi akun/profil sama orang lain — lebih hemat, ikuti aturan pakainya yaa");
+    if (/famplan/.test(v)) bits.push("famplan invite: kamu diundang ke family plan, akun & playlist tetap punyamu");
+    if (/indplan/.test(v)) bits.push("indplan akun seller: login pakai akun dari seller, bukan emailmu sendiri");
+    if (/no renew/.test(v)) bits.push("no renew: sekali pakai sampai habis masa aktifnya, nggak diperpanjang seller di tengah jalan");
+    else if (/renew/.test(v)) bits.push("renew: masa aktifnya diperpanjang berkala sama seller selama durasi yang kamu beli");
+    if (/invite/.test(v) && !/famplan/.test(v)) bits.push("invite: kamu diundang masuk, jadi tetap pakai akunmu sendiri");
+    if (/all device/.test(v)) bits.push("bisa dipakai di semua device, termasuk TV");
+    else if (/mobile/.test(v)) bits.push("khusus HP / mobile aja yaa, nggak bisa di TV");
+    if (/\btv\b/.test(v)) bits.push("varian khusus TV");
+    if (/lifetime/.test(v)) bits.push("lifetime, sekali beli pakai terus sesuai garansinya");
+    if (!bits.length) bits.push("cek durasinya yaa akak — makin panjang biasanya makin hemat per bulannya");
+    return appName + " " + variantName + ": " + bits.join("; ") + ".";
+  }
+  function answerText(topic){
+    var st = stamps();
+    if (topic === "varian"){
+      if (typeof vsCat !== "undefined" && vsCat !== null && CATALOG[vsCat])
+        return variantExplain(CATALOG[vsCat][0], CATALOG[vsCat][2][vsSel][0]) +
+          " Harganya " + rp(CATALOG[vsCat][2][vsSel][1]) + " yaa.";
+      return "Sharing itu akun/profil berbagi — lebih hemat, kadang screen penuh. Private itu full punyamu sendiri, bebas atur. Ketuk app di pricelist, aku jelasin varian pilihannya satu-satu.";
+    }
+    if (topic === "loyalty")
+      return "Tiap order yang sudah dibayar dapat 1 stamp. 4 stamp bisa tukar voucher diskon 10%, full 8 stamp pilih 1 app gratis (klaim max 3 hari setelah full yaa)." +
+        (st > 0 ? " Stamp kamu sekarang " + st + " dari 8." : " Daftarnya gratis di menu Loyalty.");
+    if (topic === "expired" || topic === "cek")
+      return "Buat cek expired, masukin kode akses dari struk di Cek Akun Saya yaa. Email akun & sisa durasimu langsung kelihatan.";
+    if (topic === "stok")
+      return "Stok selalu dikonfirmasi admin dulu sebelum kamu bayar akak, jadi jangan transfer sebelum dibalas yaa. Pilih app-nya, checkout, admin cek stoknya buat kamu.";
+    if (topic === "payment"){
+      var pays = (typeof activePayments === "function") ? activePayments().join(", ") : "QRIS, DANA, SeaBank, Blu BCA, ShopeePay, GoPay";
+      return "Bayar bisa " + pays + ". Detail nomor / QRIS dikirim admin setelah stok dikonfirmasi — jangan bayar sebelum dibalas yaa.";
+    }
+    if (topic === "garansi")
+      return "Akun bermasalah? Isi warranty form di menu Garansi, terkirim ke WhatsApp admin. Estimasi 1–3 hari, bermasalah massal 1–7 hari. Jangan lupa ss bukti login maks 1x24 jam biar garansi aman.";
+    if (topic === "promo")
+      return "Promonya lewat loyalty akak: 4 stamp voucher diskon 10%, 8 stamp pilih 1 app gratis. Punya kode voucher dari admin / giveaway? Masukin di keranjang, totalnya langsung kepotong.";
+    if (topic === "guide")
+      return "Cara order: pilih app & varian, masukin keranjang, isi form, checkout Chat Web / WhatsApp, admin konfirmasi stok, baru bayar. Aku bukain panduannya yaa.";
+    if (topic === "chat")
+      return "Chat admin langsung di web ini bisa akak, tanpa pindah aplikasi. Aku bukain yaa.";
+    return "";
+  }
+  var ANSWER_GUIDE = { expired:"cek", cek:"cek", garansi:"garansi", payment:"payment",
+    promo:"promo", guide:"guide", varian:"katalog", loyalty:"loyalty", stok:"stok", chat:"chat" };
+  function answerTopic(topic){
+    var text = answerText(topic);
+    if (!text) return;
+    if (caged){ plead(); return; }
+    closeMenu();
+    setExpr(topic === "promo" || topic === "loyalty" ? "love" : "happy", 2800);
+    say(text, 6000);
+    burst(4);
+    var dest = ANSWER_GUIDE[topic];
+    if (dest) setTimeout(function(){ if (!caged) guideTo(dest); }, 1700);
+  }
+  document.addEventListener("click", function(e){
+    if (!e.target.closest) return;
+    var g = e.target.closest("[data-lovy-guide]");
+    if (g){ guideTo(g.getAttribute("data-lovy-guide")); return; }
+    var a = e.target.closest("[data-lovy-ask]");
+    if (a){ answerTopic(a.getAttribute("data-lovy-ask")); }
+  });
+  $("lovyMenuClose").addEventListener("click", closeMenu);
+  menu.addEventListener("click", function(e){ if (e.target === menu) closeMenu(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeMenu(); });
+
+  /* ---------- reaksi ke aksi buyer asli ---------- */
+  document.addEventListener("click", function(e){
+    if (caged || !e.target.closest) return;
+    if (e.target.closest(".vs-opt")){
+      setTimeout(function(){
+        if (caged || typeof vsCat === "undefined" || vsCat === null || !CATALOG[vsCat]) return;
+        setExpr("happy", 2400);
+        say(variantExplain(CATALOG[vsCat][0], CATALOG[vsCat][2][vsSel][0]) +
+          " " + rp(CATALOG[vsCat][2][vsSel][1]) + " yaa akak.", 5600);
+      }, 30);
+      return;
+    }
+    if (e.target.closest("[data-head]")){
+      setTimeout(function(){
+        if (caged || typeof vsCat === "undefined" || vsCat === null || !CATALOG[vsCat]) return;
+        setExpr("love", 2400);
+        say(CATALOG[vsCat][0] + " ada " + CATALOG[vsCat][2].length + " varian. Ketuk variannya, aku jelasin bedanya yaa", 4200);
+        burst(4);
+      }, 60);
+    }
+  });
+  var vsAdd = $("vsAddBtn");
+  if (vsAdd) vsAdd.addEventListener("click", function(){
+    setTimeout(function(){
+      if (caged) return;
+      setExpr("happy", 2600);
+      say("masuk keranjang! Total " + cartQty() + " item. Checkout yuk — admin cek stok dulu sebelum kamu bayar yaa", 4600);
+      burst(8);
+    }, 80);
+  });
+  ["checkoutBtn","checkoutChatBtn"].forEach(function(id){
+    var b = $(id);
+    if (b) b.addEventListener("click", function(){
+      if (caged) return;
+      setExpr("love", 3000);
+      say("makacih akak sudah order ♥ Tunggu admin konfirmasi stok dulu yaa, jangan bayar sebelum dibalas", 5200);
+      burst(10);
+    });
+  });
+  var wBtn = $("warrantyBtn");
+  if (wBtn) wBtn.addEventListener("click", function(){
+    if (caged) return;
+    setExpr("happy", 2800);
+    say("form garansinya terkirim ke admin akak. Dibantu sampai beres yaa, estimasi 1–3 hari", 5000);
+    burst(5);
+  });
+  var cekBtn = $("cekAkunBtn");
+  if (cekBtn) cekBtn.addEventListener("click", function(){
+    if (caged) return;
+    if (!$("cekAkunCode").value.trim()){
+      setExpr("surprised", 2000);
+      say("kode aksesnya mana akak? Ada di struk kamu, masukin dulu yaa", 3600);
+    } else {
+      setExpr("happy", 2400);
+      say("sebentar yaa, aku cekin akunmu…", 3000);
+    }
+  });
+  var cekRes = $("cekAkunResult");
+  if (cekRes && "MutationObserver" in window){
+    new MutationObserver(function(){
+      if (caged || !cekRes.textContent.trim()) return;
+      var txt = cekRes.textContent.toLowerCase();
+      if (/expired|kadaluarsa|habis/.test(txt) && !/sisa/.test(txt)){
+        setExpr("sad"); say("yah, akunnya sudah expired akak. Mau perpanjang? Chat admin yaa, aku anterin", 5200);
+        setTimeout(function(){ if (!caged) setExpr("normal"); }, 4200);
+      } else {
+        setExpr("love", 3000);
+        say("ketemu akak! Itu email akun & sisa durasimu. Nanti jangan lupa perpanjang sebelum expired yaa", 5200);
+        burst(7);
+      }
+    }).observe(cekRes, { childList:true, subtree:true });
+  }
+  var searchTimer = null, searchEl = $("searchInput");
+  if (searchEl) searchEl.addEventListener("input", function(){
+    clearTimeout(searchTimer);
+    var q = searchEl.value.trim().toLowerCase();
+    if (q.length < 3 || caged) return;
+    searchTimer = setTimeout(function(){
+      if (caged || typeof CATALOG === "undefined") return;
+      var hit = null;
+      for (var i=0;i<CATALOG.length;i++){
+        if (CATALOG[i][0].toLowerCase().indexOf(q) > -1){ hit = CATALOG[i]; break; }
+      }
+      if (hit){
+        var min = Math.min.apply(null, hit[2].map(function(v){ return v[1]; }));
+        setExpr("happy", 2400);
+        say("ketemu! " + hit[0] + " ada " + hit[2].length + " varian, mulai " + rp(min) + ". Ketuk app-nya yaa", 4600);
+      } else {
+        setExpr("surprised", 2200);
+        say("hmm, " + searchEl.value.trim() + " belum ada di pricelist akak. Tanya admin di chat yaa, siapa tau bisa dicarikan", 5000);
+      }
+    }, 750);
+  });
+  var chatForm = $("chatForm");
+  if (chatForm) chatForm.addEventListener("submit", function(){
+    if (caged) return;
+    setTimeout(function(){
+      setExpr("happy", 2400);
+      say("pesanmu sudah masuk ke admin akak, ditunggu balasannya yaa ♥", 4200);
+    }, 900);
+  });
+
+  /* ---------- admin: kandangin / keluarin ---------- */
+  var pleadLines = [
+    "keluarin aku plissss",
+    "akak… keluarin aku plissss, aku mau nemenin buyer",
+    "di kandang dingin… keluarin aku plissss",
+    "aku janji nggak nakal, keluarin aku plissss"
+  ];
+  function plead(){
+    setExpr("sad");
+    say(pick(pleadLines), 3400);
+    squashVel -= 0.12;
+  }
+  function syncAdminUI(){
+    var t = $("lovyToggle"), st = $("lovyAdminStatusText"), pill = $("lovyAdminStatusPill");
+    if (t) t.checked = !caged;
+    if (st) st.textContent = caged
+      ? "Lovy lagi dikandangin. Dia sedih dan mohon-mohon terus."
+      : "Lovy bebas keliling web nemenin buyer.";
+    if (pill){
+      pill.textContent = caged ? "Status: lagi dikandangin" : "Status: bebas";
+      pill.classList.toggle("caged", caged);
+    }
+    var wb = $("lovyWanderBtn");
+    if (wb) wb.textContent = wandering ? "Berhenti jalan-jalan" : "Suruh jalan-jalan";
+  }
+  function setCaged(on, silent){
+    if (on === caged && !silent){ syncAdminUI(); return; }
+    caged = on;
+    cage.classList.toggle("on", on);
+    clearInterval(pleadTimer);
+    clearGuide();
+    wandering = false;
+    syncAdminUI();
+    if (on){
+      var c = cornerPos();
+      flyTo(c.x, c.y);
+      setExpr("sad");
+      if (!silent) setTimeout(function(){ if (caged) say("yah… aku dikandangin. Keluarin aku plissss", 4200); }, 450);
+      pleadTimer = setInterval(function(){
+        if (caged && !document.hidden) plead();
+      }, 7000);
+    } else {
+      if (silent){ setExpr("normal"); return; }
+      setExpr("happy", 3400);
+      squashVel -= 0.42;
+      vel.y = -7;
+      mode = "free";
+      burst(18);
+      if (typeof playSound === "function") playSound("success");
+      say("makacih akakkkk ♥ aku bebas lagi!", 4200);
+      setTimeout(function(){
+        if (!caged && mode !== "drag"){ var c2 = cornerPos(); flyTo(c2.x, c2.y); }
+      }, 1600);
+    }
+  }
+  /* Dipanggil applyShopSettings tiap setting dimuat/disimpan. */
+  window.lovySyncCaged = function(){
+    var want = !!(typeof shopSettings !== "undefined" && shopSettings.lovyCaged);
+    if (want !== caged) setCaged(want, false);
+    else syncAdminUI();
+  };
+  var toggle = $("lovyToggle");
+  if (toggle) toggle.addEventListener("change", function(){
+    setCaged(!toggle.checked, false);
+    if (typeof collectShopSettingForm === "function" && typeof saveShopSettings === "function"){
+      var raw = collectShopSettingForm();
+      raw.lovyCaged = !toggle.checked;
+      saveShopSettings(raw, null);
+    }
+  });
+  var callBtn = $("lovyCallBtn");
+  if (callBtn) callBtn.addEventListener("click", function(){
+    if (caged){ plead(); return; }
+    var b = appBox();
+    flyTo(b.left + (b.right-b.left)/2, Math.max(170, window.innerHeight*0.42));
+    setExpr("happy", 2200);
+    say("aku datang akak~!", 2600);
+    burst(6);
+  });
+  function scheduleWander(delay){
+    clearTimeout(wanderTimer);
+    if (!wandering || caged) return;
+    wanderTimer = setTimeout(wanderStep, delay || (2800 + Math.random()*2000));
+  }
+  function wanderStep(){
+    if (!wandering || caged || mode === "drag" || mode === "free") return;
+    var half = msize()/2, b = appBox();
+    flyTo(
+      b.left + half + 16 + Math.random()*Math.max(60, (b.right-b.left) - msize() - 32),
+      half + 80 + Math.random()*Math.max(60, window.innerHeight - msize() - 230)
+    );
+    mode = "wander";
+    if (Math.random() < 0.6)
+      say(pick(["jalan-jalan dulu~","aku keliling web ya","eh, ada apa di sini?","halo pembeli~","promo loyalty mau lihat?"]), 2400);
+    scheduleWander();
+  }
+  var wanderBtn = $("lovyWanderBtn");
+  if (wanderBtn) wanderBtn.addEventListener("click", function(){
+    if (caged){ plead(); return; }
+    wandering = !wandering;
+    syncAdminUI();
+    if (wandering){ setExpr("happy", 1800); say("oke, aku keliling web dulu ya~", 2600); wanderStep(); }
+    else { clearTimeout(wanderTimer); mode = "idle"; target = {x:pos.x,y:pos.y}; say("aku diam di sini dulu deh", 2200); }
+  });
+
+  /* ---------- sentuh, tarik, lempar ---------- */
+  var drag = null;
+  lovy.addEventListener("pointerdown", function(e){
+    e.preventDefault();
+    try { lovy.setPointerCapture(e.pointerId); } catch (err) {}
+    clearTimeout(wanderTimer);
+    drag = { id:e.pointerId, sx:e.clientX, sy:e.clientY, moved:0, lx:e.clientX, ly:e.clientY, vx:0, vy:0 };
+    if (!caged){ mode = "drag"; target = {x:pos.x,y:pos.y}; }
+    setExpr("surprised", 8000);
+    squashVel -= 0.16;
+  });
+  lovy.addEventListener("pointermove", function(e){
+    pointer.x = e.clientX; pointer.y = e.clientY; pointer.seen = true;
+    if (!drag || e.pointerId !== drag.id || caged) return;
+    drag.moved = Math.max(drag.moved, Math.hypot(e.clientX-drag.sx, e.clientY-drag.sy));
+    drag.vx = e.clientX - drag.lx; drag.vy = e.clientY - drag.ly;
+    drag.lx = e.clientX; drag.ly = e.clientY;
+    target = clampPos({x:e.clientX, y:e.clientY});
+  });
+  function endDrag(e){
+    if (!drag || e.pointerId !== drag.id) return;
+    var wasTap = drag.moved < 9, vx = drag.vx, vy = drag.vy;
+    drag = null;
+    if (caged){
+      setTimeout(function(){ if (caged) plead(); }, 480);
+      return;
+    }
+    if (wasTap){
+      mode = "idle"; target = {x:pos.x,y:pos.y};
+      squashVel -= 0.3;
+      burst(6);
+      setTimeout(function(){
+        if (caged){ plead(); return; }
+        setExpr("happy", 2200);
+        menu.classList.add("show");
+        say(pick(["haii, mau cari app apa? Ketuk menunya yaa","cek akun? Klaim garansi? Aku anterin","promo loyalty mau lihat?"]), 3400);
+      }, 480);
+    } else {
+      vel = { x:Math.max(-24, Math.min(24, vx*1.15)), y:Math.max(-24, Math.min(24, vy*1.15)) };
+      mode = "free";
+      squashVel += 0.12;
+      if (Math.hypot(vel.x, vel.y) > 9){ setExpr("happy", 2000); say("wheee~!", 1800); }
+      else { setExpr("normal"); say("aku ditaruh di sini ya", 1800); }
+    }
+  }
+  lovy.addEventListener("pointerup", endDrag);
+  lovy.addEventListener("pointercancel", endDrag);
+  lovy.addEventListener("keydown", function(e){
+    if (e.key === "Enter" || e.key === " "){
+      e.preventDefault();
+      setExpr("surprised", 8000);
+      squashVel -= 0.16;
+      setTimeout(function(){
+        if (caged){ plead(); return; }
+        setExpr("happy", 2200);
+        menu.classList.add("show");
+      }, 480);
+    }
+  });
+  window.addEventListener("pointermove", function(e){
+    pointer.x = e.clientX; pointer.y = e.clientY; pointer.seen = true;
+  }, { passive:true });
+  window.addEventListener("resize", function(){
+    clampPos(pos);
+    if (mode === "idle"){ var c = cornerPos(); target = c; }
+  });
+
+  /* sapaan idle — pakai data asli, bukan angka contoh */
+  setInterval(function(){
+    if (document.hidden || caged || mode !== "idle") return;
+    if (Math.random() < 0.45 && lovy.getAttribute("data-expr") === "normal"){
+      var st = stamps(), lines = [
+        "haii, mau cari app apa? Ketuk aku yaa",
+        "cek akun? Klaim garansi? Aku anterin",
+        "bingung beda sharing & private? Tanya aku yaa"
+      ];
+      if (st > 0 && st < 8) lines.push("stamp kamu " + st + " loh, " + (8-st) + " lagi gratis app");
+      if (st >= 8) lines.push("stamp kamu full 8! Jangan lupa klaim app gratisnya yaa");
+      if (cartQty() > 0) lines.push("keranjangmu ada " + cartQty() + " item, checkout yuk");
+      say(pick(lines), 3400);
+    }
+  }, 16000);
+
+  /* pembuka sesuai status tersimpan */
+  cage.classList.toggle("on", caged);
+  syncAdminUI();
+  setTimeout(function(){
+    if (caged){ setExpr("sad"); plead();
+      pleadTimer = setInterval(function(){ if (caged && !document.hidden) plead(); }, 7000);
+      return;
+    }
+    setExpr("happy", 2800);
+    say("haii akak, aku Lovy ♥ Ketuk aku, aku anterin keliling web", 4400);
+    burst(8);
+  }, 700);
+})();
 
 </script>
 </body>
