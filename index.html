@@ -1096,6 +1096,101 @@ body:has(.overlay.show) .chat-fab{opacity:0;pointer-events:none}
 .lovy-admin-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 @media(max-width:560px){#lovyWrap{width:100px;height:100px}.lovy-menu-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#lovyArrow.show,.lovy-target{animation:none}}
+
+/* ============================================================
+   SISTEM EASING (28 Des) — kosakata gerak satu bahasa:
+   masuk = ease-out (cepat datang, melambat mendarat),
+   keluar = ease-in (pelan mulai, cepat pergi),
+   modal / bottom sheet / slider = ease-in-out (halus dua ujung),
+   tombol = overshoot halus (kebablasan dikit lalu balik),
+   Lovy = elastic/bounce secukupnya (maskot boleh lebih main).
+   Linear tidak dipakai di mana pun kecuali gerak loader.
+   Blok ini cuma menimpa timing; fitur & logic tidak berubah.
+   ============================================================ */
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-in:cubic-bezier(.64,0,.78,0);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --ease-overshoot:cubic-bezier(.34,1.38,.64,1);
+  --ease-elastic:cubic-bezier(.34,1.56,.64,1);
+}
+
+/* --- Elemen masuk: ease-out --- */
+.rise{animation:popIn .55s var(--ease-out) both}
+.app-card.open .variants{animation:popIn .32s var(--ease-out) both}
+.app-head .chev{transition:transform .32s var(--ease-in-out)}
+.vs-opt{animation:popIn .35s var(--ease-out) both}
+.chat-row{animation:chatIn .35s var(--ease-out) both}
+.guide-slide{animation:guideIn .45s var(--ease-out) both}
+.fly-heart{animation:flyHeart .8s var(--ease-out) both}
+.tab.on::before{animation:tabSparkle .65s var(--ease-out) .05s both}
+.tab.on::after{animation:tabSparkle .65s var(--ease-out) .16s both}
+.tabs.lens-moving .tab-indicator::after{animation:lensShine .55s var(--ease-out) both}
+.btn .ripple{animation:btnRipple .55s var(--ease-out) both}
+.btn::after{transition:transform .6s var(--ease-out)}
+.cute-loader .cl-heart{animation:clHeart 1.9s var(--ease-out) infinite}
+.loyal-progress .lp-fill{transition:width 1s var(--ease-out)}
+
+/* --- Modal, bottom sheet & slider: ease-in-out --- */
+.sheet{animation:sheetUp .42s var(--ease-in-out) both}
+.vs-sheet,.chat-sheet{animation:sheetUp .42s var(--ease-in-out) both}
+#adminOverlay .sheet{animation:none}
+.overlay.show{animation:overlayIn .28s var(--ease-out) both}
+#adminOverlay.show{animation:none}
+@keyframes overlayIn{from{opacity:0}to{opacity:1}}
+.track{transition:transform .48s var(--ease-in-out)}
+.track.dragging{transition:none}
+.guide-dots i{transition:all .35s var(--ease-in-out)}
+/* Indikator tab tetap lens jelly, overshoot-nya dilunakkan */
+.tab-indicator{transition:transform .55s cubic-bezier(.3,1.32,.45,1)}
+.tabs.dragging .tab-indicator{transition:none}
+.struk{animation:strukIn .5s var(--ease-overshoot) both}
+
+/* --- Tombol & chip: overshoot halus pas ditekan/dilepas --- */
+.btn{transition:transform .2s var(--ease-overshoot),box-shadow .2s var(--ease-out)}
+.add-btn,.fchip,.cat-chip,.qty button,.gchip,.preset,.reward-opt,.vs-opt{
+  transition:transform .2s var(--ease-overshoot),background .18s var(--ease-out),color .18s var(--ease-out),border-color .18s var(--ease-out),box-shadow .18s var(--ease-out)}
+.chat-send{transition:transform .2s var(--ease-overshoot)}
+.sound-toggle{transition:transform .2s var(--ease-overshoot),opacity .25s var(--ease-out),color .2s var(--ease-out)}
+.sound-toggle.pop{animation:sndPop .38s var(--ease-overshoot)}
+.install-pill{transition:transform .2s var(--ease-overshoot)}
+.by-wb,.wb-choice{transition:transform .22s var(--ease-overshoot),box-shadow .2s var(--ease-out),border-color .2s var(--ease-out)}
+.admin-tabs button{transition:all .2s var(--ease-out)}
+.tab svg,.tab .tab-label{transition:transform .3s var(--ease-overshoot),opacity .25s var(--ease-out)}
+.tab{transition:color .25s var(--ease-out)}
+.tab .badge.bump,.chat-fab .cf-badge.show{animation:bounceBadge .45s var(--ease-overshoot)}
+.vs-opt .radio i{transition:all .25s var(--ease-overshoot)}
+.field input,.field select,.field textarea{transition:border-color .18s var(--ease-out)}
+
+/* --- Elemen keluar: ease-in (state sembunyi yang menentukan) --- */
+.toast{transition:transform .26s var(--ease-in),opacity .26s var(--ease-in)}
+.toast.show{transition:transform .34s var(--ease-out),opacity .34s var(--ease-out)}
+.push-popup{transition:transform .3s var(--ease-in)}
+.push-popup.show{transition:transform .5s var(--ease-overshoot)}
+.chat-fab{transition:transform .22s var(--ease-overshoot),opacity .25s var(--ease-out),visibility 0s}
+.chat-fab.fab-away{transition:transform .25s var(--ease-in),opacity .25s var(--ease-in),visibility 0s linear .25s}
+body:has(.overlay.show) .chat-fab,body:has(.overlay.show) .sound-toggle{
+  transition:transform .25s var(--ease-in),opacity .25s var(--ease-in)}
+.cute-loader{transition:opacity .45s var(--ease-in),visibility .45s var(--ease-in)}
+
+/* --- Lovy: elastic/bounce secukupnya, keluar tetap ease-in --- */
+#lovyBubble{transition:opacity .2s var(--ease-in),transform .22s var(--ease-in)}
+#lovyBubble.show{transition:opacity .22s var(--ease-out),transform .38s var(--ease-elastic)}
+#lovy .arm-l,#lovy .arm-r{transition:transform .32s var(--ease-elastic)}
+#lovy .tear{transition:opacity .25s var(--ease-out)}
+#lovyCage{transition:opacity .28s var(--ease-in),transform .28s var(--ease-in)}
+#lovyCage.on{transition:opacity .3s var(--ease-out),transform .45s var(--ease-elastic)}
+#lovyArrow{transition:opacity .22s var(--ease-in)}
+#lovyArrow.show{transition:opacity .25s var(--ease-out);animation:lovyBob .8s var(--ease-in-out) infinite}
+.lovy-menu-item,.lovy-chip{transition:transform .2s var(--ease-overshoot)}
+.lovy-switch input{transition:background .25s var(--ease-in-out)}
+.lovy-switch input::after{transition:transform .3s var(--ease-elastic)}
+
+/* Hormati prefers-reduced-motion: semua gerak di atas mati,
+   elemen langsung tampil di posisi akhir. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
@@ -7352,14 +7447,7 @@ $("refreshChatBtn").addEventListener("click", function(){
    (sama persis dengan firebase-messaging-sw.js). Config publik
    memang aman tampil di web. Yang rahasia cuma service account
    JSON di secret FIREBASE_SERVICE_ACCOUNT Supabase. */
-var FCM_CONFIG = {
-  apiKey: "AIzaSyCU8kgZiQPZ_NkSFVpWlpi_QNqpA_0GxXg",
-  authDomain: "keilyn-3ba76.firebaseapp.com",
-  projectId: "keilyn-3ba76",
-  storageBucket: "keilyn-3ba76.firebasestorage.app",
-  messagingSenderId: "867594709228",
-  appId: "1:867594709228:web:bf717bee17c1b5b65b1dc9"
-};
+var FCM_CONFIG = {apiKey:"AIzaSyCU8kgZiQPZ_NkSFVpWlpi_QNqpA_0GxXg",authDomain:"keilyn-3ba76.firebaseapp.com",projectId:"keilyn-3ba76",storageBucket:"keilyn-3ba76.firebasestorage.app",messagingSenderId:"867594709228",appId:"1:867594709228:web:bf717bee17c1b5b65b1dc9"};
 var FCM_VAPID_KEY = "BKNr2wyC3fOodD4U1rphRQd7dgIaGUkv5z8DB-AjE8mlc_Z_oelTJpfOUfPt0H9u9zmUJWUDx4CVsdop8AcMbY8";
 var fcmMessaging = null, fcmToken = null, fcmSwReg = null;
 var FCM_BELUM = "Config Firebase belum diisi di file web ini, jadi push panel HP belum bisa jalan. Chat web + checkout Chat Web tetap jalan setelah SQL di-Run, dan order/chat baru tetap muncul di tab Chat ini. Langkah isi config ada di panduan setup di bawah ♡";
